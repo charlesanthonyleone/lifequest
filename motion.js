@@ -179,95 +179,193 @@ if (banner && bsvg) {
 }
 
 
-/* ---------- cinematic hero: aurora, bright bloom stars, a skill-tree constellation, level-up ---------- */
+/* ---------- r8 cinematic hero: shader nebula, parallax world, living sigil, bloom stars ---------- */
 const hero = $(".hero"), h1 = $("#hero-title");
 if (hero && h1) {
-  const au = document.createElement("div"); au.className = "lq-aurora"; au.setAttribute("aria-hidden", "true");
-  au.innerHTML = "<i></i><i></i><i></i>";
+  let hVis = true;
+  new IntersectionObserver(e => hVis = e[0].isIntersecting).observe(hero);
+
+  // 1) hand-written fbm nebula (WebGL), drawn at reduced resolution and ~30 fps
+  const gl0 = $("#heroGL");
+  let mx = 0, my = 0, tmx = 0, tmy = 0;
+  if (gl0 && !reduce) {
+    const gl = gl0.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power", preserveDrawingBuffer: false });
+    if (gl) {
+      const VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+      const FS = `precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+void main(){vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p+=m*.05;float tt=t*.025;
+vec2 q=vec2(fbm(p*1.5+vec2(tt,0.)),fbm(p*1.5-vec2(0.,tt)+3.1));
+vec2 w=vec2(fbm(p*1.9+q*1.7+vec2(tt*.8,-tt)),fbm(p*1.9+q*1.7+5.2));
+float f=fbm(p*2.1+w*1.6);
+vec3 col=mix(vec3(.025,.018,.05),vec3(.30,.12,.52),smoothstep(.28,.82,f));
+col=mix(col,vec3(.06,.42,.46),smoothstep(.5,.95,w.y)*.5);
+col+=vec3(1.,.5,.2)*pow(smoothstep(.5,1.,f),3.)*1.1;
+col+=vec3(1.,.62,.3)*exp(-5.5*length(p-vec2(0.,.06)))*.5;
+float ray=pow(max(0.,1.-abs(p.x)*1.4),3.)*smoothstep(-.2,.6,p.y)*.18;col+=vec3(1.,.8,.55)*ray*(.7+.3*sin(t*.6+p.x*9.));
+col*=smoothstep(1.35,.15,length(p*vec2(.85,1.15)));
+gl_FragColor=vec4(col,1.);}`;
+      const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+      if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+        gl.useProgram(pr);
+        const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        const uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t"), uM = gl.getUniformLocation(pr, "m");
+        const SC = small ? .28 : .42;
+        const size = () => { gl0.width = Math.max(2, Math.round(gl0.clientWidth * SC)); gl0.height = Math.max(2, Math.round(gl0.clientHeight * SC)); gl.viewport(0, 0, gl0.width, gl0.height); };
+        size(); addEventListener("resize", size);
+        let lastG = 0, on = false;
+        jobs.add(t => {
+          if (!hVis || t - lastG < 33) return; lastG = t;
+          gl.uniform2f(uR, gl0.width, gl0.height); gl.uniform1f(uT, (t - T0) / 1000 + 20); gl.uniform2f(uM, mx, -my);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          if (!on) { on = true; gl0.classList.add("is-on"); }
+        });
+      }
+    }
+  }
+
+  // 2) parallax: scroll depth + pointer drift on every world layer, the sigil and the title block
+  const pars = $$(".hw-par", hero), sig = $(".hero__sigil", hero), stage = $(".hero__stage", hero), rays = $(".hw-rays", hero);
+  if (!reduce) {
+    if (!coarse) addEventListener("pointermove", e => { tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; }, { passive: true });
+    jobs.add(() => {
+      if (!hVis) return;
+      mx += (tmx - mx) * .06; my += (tmy - my) * .06;
+      const y = scrollY;
+      pars.forEach(p => { const d = +p.dataset.depth || .2; p.style.transform = `translate3d(${(-mx * d * 90).toFixed(1)}px,${(y * d).toFixed(1)}px,0)`; });
+      if (sig) { sig.style.transform = `translate3d(${(mx * 26).toFixed(1)}px,${(y * .42 + my * 18).toFixed(1)}px,0) scale(${(1 + y / 2600).toFixed(4)})`; sig.style.opacity = Math.max(0, 1 - y / (innerHeight * .9)).toFixed(3); }
+      if (stage) { stage.style.transform = `translate3d(0,${(y * .18).toFixed(1)}px,0)`; stage.style.opacity = Math.max(0, 1 - y / (innerHeight * .8)).toFixed(3); }
+      if (rays) rays.style.translate = `${(mx * -40).toFixed(1)}px 0`;
+    });
+  }
+
+  // 3) the sigil comes alive: energy climbs the branches, nodes breathe, sparks ride the rings
+  const sf = $("#sigilFX");
+  if (sf && sig) {
+    const c = sf.getContext("2d"), SD = Math.min(DPR, 1.5);
+    const N = [[0,165,15],[0,92,11],[-82,42,9],[82,42,9],[0,22,9],[-134,-18,7],[-58,-40,7],[58,-40,7],[134,-18,7],[0,-62,7],[-156,-92,5],[-98,-114,5],[-32,-134,5],[32,-134,5],[98,-114,5],[156,-92,5]];
+    const E = [[0,1],[1,2],[1,3],[1,4],[2,5],[2,6],[3,7],[3,8],[4,9],[5,10],[6,11],[9,12],[9,13],[7,14],[8,15]];
+    const COL = i => i < 5 ? "255,214,140" : i < 10 ? "120,240,220" : "190,165,255";
+    let S = 0, k = 1;
+    const size = () => { S = sig.clientWidth; sf.width = S * SD; sf.height = S * SD; c.setTransform(SD, 0, 0, SD, 0, 0); k = S / 800; };
+    size(); addEventListener("resize", size);
+    const P = (x, y) => [(x + 400) * k, (y + 400) * k];
+    // pulses start at the root and pass to children when they arrive
+    let pulses = [];
+    const kids = i => E.filter(e => e[0] === i).map(e => e[1]);
+    const spawn = () => kids(0).length && pulses.push({ a: 0, b: 1, t: 0 });
+    const sparks = [{ r: 374, a: 0, v: .35, c: "255,220,150" }, { r: 374, a: Math.PI, v: .35, c: "255,220,150" }, { r: 300, a: 1, v: -.5, c: "200,170,255" }, { r: 240, a: 2, v: .7, c: "120,240,220" }, { r: 240, a: 5, v: .7, c: "120,240,220" }, { r: 324, a: 4, v: -.28, c: "255,200,120" }];
+    let nextP = 0, lastS = 0;
+    const draw = (t, dt) => {
+      if (!hVis) return;
+      const s = (t - T0) / 1000;
+      c.clearRect(0, 0, S, S);
+      c.globalCompositeOperation = "lighter";
+      const intro = ease((s - 1.1) / 1.4);
+      // node breathing
+      N.forEach(([x, y, r], i) => {
+        if (intro <= 0) return;
+        const [X, Y] = P(x, y), b = .5 + .5 * Math.sin(t / 700 + i * .9);
+        glow(c, COL(i), X, Y, (r * 3.2 + b * r * 1.6) * k * 1.4, (.45 + .35 * b) * intro);
+      });
+      // pulses along the branches
+      if (s > 1.6 && t > nextP) { spawn(); nextP = t + (small ? 900 : 520); }
+      const next = [];
+      for (const p of pulses) {
+        p.t += dt / 520;
+        const A = N[p.a], B = N[p.b], q = Math.min(1, p.t);
+        const [x1, y1] = P(A[0], A[1]), [x2, y2] = P(B[0], B[1]);
+        const x = x1 + (x2 - x1) * q, y = y1 + (y2 - y1) * q;
+        glow(c, "255,240,200", x, y, 16 * k * 1.6, .95);
+        glow(c, COL(p.b), x, y, 34 * k * 1.6, .35);
+        if (p.t >= 1) { glow(c, COL(p.b), x2, y2, 60 * k * 1.6, .6); const ks = kids(p.b); if (ks.length) next.push({ a: p.b, b: ks[(Math.random() * ks.length) | 0], t: 0 }); }
+        else next.push(p);
+      }
+      pulses = next.slice(-24);
+      // ring sparks with short trails
+      if (s > 1.8) for (const sp of sparks) {
+        sp.a += sp.v * dt / 1000;
+        for (let j = 0; j < 6; j++) {
+          const a = sp.a - Math.sign(sp.v) * j * .025, [X, Y] = P(Math.cos(a) * sp.r, Math.sin(a) * sp.r);
+          glow(c, sp.c, X, Y, (14 - j * 1.8) * k * 1.6, (1 - j / 6) * .8);
+        }
+      }
+      c.globalCompositeOperation = "source-over";
+    };
+    if (!reduce) jobs.add(draw);
+  }
+
+  // 4) bloom stars across the sky, kept off the copy
   const hc = document.createElement("canvas"); hc.className = "lq-herocv"; hc.setAttribute("aria-hidden", "true");
-  const emb = $("#embers", hero);
-  (emb ? emb.after.bind(emb) : hero.prepend.bind(hero))(au, hc);
-  requestAnimationFrame(() => au.classList.add("is-on"));
-  const c = hc.getContext("2d"), HD = DPR;
-  let HW = 0, HH = 0, hs = [], cons = [], hVis = true;
-  const NODES = [[.60, 1.08], [.70, .74], [.54, .44], [.84, .40], [.46, .10], [.62, .02], [.77, -.02], [.95, .14], [1.04, .52]];
-  const EDGES = [[0, 1], [1, 2], [1, 3], [2, 4], [2, 5], [3, 6], [3, 7], [1, 8]];
+  const world = $(".hero__world", hero); world && world.insertBefore(hc, $(".hw-par", world));
+  const c2 = hc.getContext("2d");
+  let HW = 0, HH = 0, hs = [];
   const layout = () => {
     const r = hero.getBoundingClientRect(); HW = r.width; HH = r.height;
-    hc.width = HW * HD; hc.height = HH * HD; c.setTransform(HD, 0, 0, HD, 0, 0);
-    const b = h1.getBoundingClientRect(), ox = b.left - r.left, oy = b.top - r.top;
-    const w = small ? b.width * .9 : b.width * .78, x0 = small ? ox + b.width * .06 : ox + b.width * .3;
-    cons = NODES.map(([fx, fy], i) => ({ x: x0 + (fx - .45) * w * 1.1, y: oy + fy * b.height * .95, r: i === 0 ? 2.2 : i < 4 ? 1.8 : 1.4, d: .15 + i * .1 }));
-    // the big bloom stars, kept off the copy: top band and the gutters
-    const n = small ? 8 : 16, cp = ($(".hero__copy", hero) || h1).getBoundingClientRect();
-    const cx0 = cp.left - r.left - 18, cx1 = cp.right - r.left + 18, cy0 = cp.top - r.top - 14, cy1 = cp.bottom - r.top + 14;
-    hs = Array.from({ length: n }, (_, i) => {
-      let x, y, tries = 0;
-      // phones: only the band above the copy; desktop: anywhere that is not behind copy
-      do { x = rnd(10, HW - 10); y = small ? rnd(6, Math.max(20, cy0 + 8)) : rnd(10, HH * .92); tries++; }
-      while (!small && tries < 30 && x > cx0 && x < cx1 && y > cy0 && y < cy1);
-      return { x, y, r: rnd(1.1, 1.6), p: rnd(0, 6.28), s: rnd(.5, 1.3), d: .2 + i / n * 1.1, hue: Math.random() < .3 ? "190,215,255" : "255,232,190" };
-    });
+    hc.width = HW * DPR; hc.height = HH * DPR; c2.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const n = small ? 14 : 30;
+    hs = Array.from({ length: n }, (_, i) => ({ x: rnd(8, HW - 8), y: rnd(8, HH * .62), r: rnd(1, 1.7), p: rnd(0, 6.28), s: rnd(.5, 1.4), d: .15 + i / n * 1.3, hue: Math.random() < .35 ? "190,215,255" : "255,232,190" }));
   };
-  layout(); addEventListener("resize", layout); setTimeout(layout, 900);
-  new IntersectionObserver(e => hVis = e[0].isIntersecting).observe(hero);
+  layout(); addEventListener("resize", layout);
   const star = (x, y, r, a, rgb, bloom) => {
-    glow(c, rgb, x, y, r * bloom, a * .55);
-    c.globalAlpha = a; c.fillStyle = `rgb(${rgb})`; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill();
-    c.globalAlpha = a * .5; c.fillRect(x - r * 6, y - .5, r * 12, 1); c.fillRect(x - .5, y - r * 6, 1, r * 12); c.globalAlpha = 1;
+    glow(c2, rgb, x, y, r * bloom, a * .55);
+    c2.globalAlpha = a; c2.fillStyle = `rgb(${rgb})`; c2.beginPath(); c2.arc(x, y, r, 0, 6.283); c2.fill();
+    c2.globalAlpha = a * .5; c2.fillRect(x - r * 6, y - .5, r * 12, 1); c2.fillRect(x - .5, y - r * 6, 1, r * 12); c2.globalAlpha = 1;
   };
-  const drawHero = t => {
+  const drawStars = t => {
     if (!hVis) return;
     const s = (t - T0) / 1000;
-    c.clearRect(0, 0, HW, HH);
-    c.globalCompositeOperation = "lighter";
+    c2.clearRect(0, 0, HW, HH); c2.globalCompositeOperation = "lighter";
     for (const h of hs) {
       const ign = reduce ? 1 : ease((s - h.d) / .5), flash = reduce ? 0 : Math.max(0, 1 - Math.abs(s - h.d - .35) * 3);
       if (ign <= 0) continue;
       const tw = .65 + .35 * Math.sin(t / 1000 * h.s + h.p);
-      star(h.x, h.y, h.r * (1 + flash * .8), Math.min(1, (.55 + .45 * tw) * ign + flash * .4), h.hue, 9 + flash * 10);
+      star(h.x, h.y - scrollY * .06, h.r * (1 + flash * .8), Math.min(1, (.5 + .5 * tw) * ign + flash * .4), h.hue, 9 + flash * 10);
     }
-    // constellation: edges draw in one after another, nodes ignite as the line reaches them
-    c.lineWidth = 1.1;
-    EDGES.forEach(([a, b], i) => {
-      const k = reduce ? 1 : ease((s - .35 - i * .14) / .45);
-      if (k <= 0) return;
-      const A = cons[a], B = cons[b], x = A.x + (B.x - A.x) * k, y = A.y + (B.y - A.y) * k;
-      c.strokeStyle = `rgba(248,214,150,${.16 + .06 * Math.sin(t / 1400 + i)})`;
-      c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(x, y); c.stroke();
-      if (k < 1) glow(c, "255,236,190", x, y, 9, .9);
-    });
-    cons.forEach((n, i) => {
-      const k = reduce ? 1 : ease((s - .3 - i * .12) / .3);
-      if (k <= 0) return;
-      star(n.x, n.y, n.r, (.55 + .3 * Math.sin(t / 900 + i)) * k, "255,226,170", 7);
-    });
-    c.globalCompositeOperation = "source-over";
+    c2.globalCompositeOperation = "source-over";
   };
-  if (reduce) drawHero(T0 + 1e5); else jobs.add(drawHero);
+  if (reduce) drawStars(T0 + 1e5); else jobs.add(drawStars);
 
+  // 5) the title catches the light every few seconds
+  const ht = $(".ht", hero);
+  if (ht && !reduce) setInterval(() => { if (hidden || !hVis) return; ht.classList.remove("is-sweep"); void ht.offsetWidth; ht.classList.add("is-sweep"); }, 6500);
+
+  // 6) level-up beat on the character sheet the first time it is on screen
   if (!reduce) {
-    // the beat: rays sweep in, the sheet bars flare, then Wren levels up
-    const fxEl = $(".sheet__banner .lq-fx"), sh = $(".sheet");
-    if (fxEl) fxEl.classList.add("is-intro");
-    setTimeout(() => sh && sh.classList.add("lq-flare"), 700);
-    // fire once, when the banner is actually on screen (on phones it sits below the fold)
-    const ban0 = $(".sheet__banner"); let banVis = false, fired = false, armed = false;
-    const fire = () => { if (fired || !armed || !banVis) return; fired = true; levelUp(); };
-    if (ban0) new IntersectionObserver(e => { banVis = e[0].intersectionRatio >= .5; fire(); }, { threshold: [0, .5, 1] }).observe(ban0);
-    setTimeout(() => { armed = true; fire(); }, 1500);
-    const levelUp = () => {
-      const ban = $(".sheet__banner"); if (!ban) return;
-      if (sh) { sh.classList.remove("lq-flare"); void sh.offsetWidth; sh.classList.add("lq-flare"); }
-      const r = ban.getBoundingClientRect(), cx = r.left + r.width * .76, cy = r.top + r.height * .62;
-      burst(cx, cy, "#ffd98a", small ? 26 : 40, small ? 110 : 160);
-      setTimeout(() => burst(cx, cy, "#8fd2ee", small ? 12 : 18, small ? 70 : 100), 140);
-      const up = document.createElement("div"); up.className = "lq-bigup"; up.setAttribute("aria-hidden", "true");
-      up.innerHTML = "<b>Level up</b><small>Cooking · demo</small>"; ban.append(up);
-      setTimeout(() => up.remove(), 2600);
-    };
+    const sh = $(".sheet"); let fired = false;
+    if (sh) new IntersectionObserver((e, o) => {
+      if (fired || e[0].intersectionRatio < .5) return; fired = true; o.disconnect();
+      setTimeout(() => {
+        sh.classList.remove("lq-flare"); void sh.offsetWidth; sh.classList.add("lq-flare");
+        const cr = $(".sheet__crest", sh) || sh, r = cr.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        burst(cx, cy, "#ffd98a", small ? 26 : 40, small ? 110 : 160);
+        setTimeout(() => burst(cx, cy, "#8fd2ee", small ? 12 : 18, small ? 70 : 100), 140);
+        const up = document.createElement("div"); up.className = "lq-bigup"; up.setAttribute("aria-hidden", "true");
+        up.innerHTML = "<b>Level up</b><small>Cooking · demo</small>"; sh.append(up);
+        setTimeout(() => up.remove(), 2600);
+      }, 350);
+    }, { threshold: [0, .5, 1] }).observe(sh);
   }
 }
+
+/* ---------- section ambience: drifting arcane fog and a slow rune circle behind every screen ---------- */
+const secs = $$("main > section:not(.hero)");
+secs.forEach(s => { const fx = document.createElement("div"); fx.className = "sec-fx"; fx.setAttribute("aria-hidden", "true"); fx.innerHTML = "<i></i><i></i><i></i>"; s.prepend(fx); });
+if (!reduce) {
+  let sq = 0;
+  const parSec = () => {
+    sq = 0; const H = innerHeight;
+    secs.forEach(s => { if (!s.classList.contains("lq-live")) return; const r = s.getBoundingClientRect(), fx = s.firstElementChild; if (fx && fx.classList.contains("sec-fx")) fx.style.transform = `translate3d(0,${((r.top + r.height / 2 - H / 2) * -.18).toFixed(1)}px,0)`; });
+  };
+  addEventListener("scroll", () => { if (!sq) sq = requestAnimationFrame(parSec); }, { passive: true });
+}
+
+
 
 /* ---------- character sheet: XP pops, level-up bursts ---------- */
 const sheet = $("#sheetSkills");
@@ -419,10 +517,27 @@ $$(".pcard__stats strong, .hero__facts strong").forEach(el => { if (/\d/.test(el
 const kio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { kio.unobserve(e.target); e.target.classList.add("is-in"); } }), { threshold: .2 });
 $$(".col-card").forEach(c => kio.observe(c));
 
+/* ---------- loot: light beams on legendary and mythic drops, achievement toasts ---------- */
+whenEl("#badges .badge", () => {
+  $$("#badges .badge--legendary, #badges .badge--mythic").forEach(b => { if (!$(".lq-beam", b)) b.insertAdjacentHTML("afterbegin", '<span class="lq-beam" aria-hidden="true"></span>'); });
+  const host = $("#rewards .wrap"), sec = $("#rewards");
+  if (!host || reduce) return;
+  const toast = document.createElement("div"); toast.className = "lq-ach"; toast.setAttribute("aria-hidden", "true"); host.append(toast);
+  const list = $$("#badges .badge"); let i = 0;
+  setInterval(() => {
+    if (hidden || !sec.classList.contains("lq-live")) return;
+    const b = list[i++ % list.length], em = $("svg.emblem", b), r = getComputedStyle(b).getPropertyValue("--r");
+    toast.style.setProperty("--r", r);
+    toast.innerHTML = `${em ? em.outerHTML : ""}<div><b>Achievement unlocked</b><strong>${$("h3", b).textContent}</strong><small>Demo preview</small></div>`;
+    toast.classList.remove("is-on"); void toast.offsetWidth; toast.classList.add("is-on");
+    const br = b.getBoundingClientRect(); if (br.top < innerHeight && br.bottom > 0) burst(br.left + br.width / 2, br.top + br.height * .3, r.trim() || "#f0b95e", 14, 70);
+  }, 5200);
+
+});
 /* pause every CSS loop in sections that are off screen */
 document.documentElement.classList.add("lq-m");
 // finer gates on top of the per-section ones app.js sets up
-if (window.LQGate) $$(".col-card,.device,.pcard,.master,.tree-demo,.prestige,.sheet__banner").forEach(window.LQGate);
+if (window.LQGate) $$(".col-card,.device,.pcard,.master,.tree-demo,.prestige,.sheet,.hero__sigil").forEach(window.LQGate);
 };
 const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "motion.css";
 css.onload = () => requestAnimationFrame(() => setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 1)))(start, { timeout: 1000 }), 0)); document.head.append(css);

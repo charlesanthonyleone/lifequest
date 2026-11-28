@@ -286,7 +286,7 @@ if (cv && !reduce) {
   const ctx = cv.getContext("2d"); let W, H, P = [], vis = true;
   const size = () => { const d = Math.min(devicePixelRatio || 1, matchMedia("(max-width:640px)").matches ? 1.25 : 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
   const spawn = () => ({ x: Math.random() * W, y: H + Math.random() * H * .4, r: Math.random() * 1.6 + .4, v: Math.random() * .35 + .12, s: Math.random() * 6.28, a: Math.random() * .5 + .2 });
-  size(); P = Array.from({ length: Math.round(Math.min(46, W / 28)) }, () => { const p = spawn(); p.y = Math.random() * H; return p; });
+  size(); P = Array.from({ length: Math.round(Math.min(matchMedia("(max-width:640px)").matches ? 40 : 90, W / 16)) }, () => { const p = spawn(); p.y = Math.random() * H; return p; });
   addEventListener("resize", size);
   // a pre-blurred ember sprite replaces per-particle shadowBlur
   const spr = document.createElement("canvas"); spr.width = spr.height = 32;
