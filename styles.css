@@ -3467,3 +3467,69 @@ body > .lq-bigup,
   }
   .hero__treelight{ transform: none !important; }
 }
+
+/* === r20-carved ===
+   Reserved on the visible rock in the first fold, clear of typography
+   (including the facts line). Incised into the paint, following the ridge. */
+
+.page-home .hero__place,
+.hero__place{
+  position: absolute !important;
+  top: 12px !important;
+  right: 14px !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 5;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: max-content;
+  max-width: min(16rem, 58vw);
+  color: #e8d4b0;
+  text-align: right;
+  pointer-events: none;
+  transform-origin: right top;
+  transform: rotate(-18deg);
+}
+
+.page-home .hero__place span,
+.hero__place span{
+  display: inline-block;
+  padding: 0 !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #e8d4b0 !important;
+  text-shadow:
+    -0.8px -0.8px 0 rgba(255, 244, 220, .72),
+     1px  1.2px 0 rgba(16, 10, 4, .88),
+     0 1px 1px rgba(0, 0, 0, .35) !important;
+}
+
+@media (min-width: 641px){
+  /* tablet and desktop: on the schist to the right of the pine */
+  .page-home .hero__place,
+  .hero__place{
+    top: 6.4rem !important;
+    right: 6% !important;
+    transform: rotate(-16deg);
+  }
+  .page-home .hero__place span,
+  .hero__place span{
+    font-size: 13px;
+    letter-spacing: .16em;
+  }
+}
+
+@media (min-width: 769px){
+  .page-home .hero__place,
+  .hero__place{
+    top: 8.2rem !important;
+    right: 11% !important;
+    transform: rotate(-16deg);
+  }
+}

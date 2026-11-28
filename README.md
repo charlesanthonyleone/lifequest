@@ -1,3 +1,9 @@
+## r20 — carved Raven Stair
+
+Marker: `r20-carved`.
+
+- "The Raven Stair" is reserved on typography-free rock in the first fold (the padding band on phones; the schist under the pine on tablet and desktop), so it can never cross the facts line. It is incised into the paint (highlight lip, cut shade, following the ridge angle). No other change; no motion reduced.
+
 ## r19 — rooted in the Raven Stair
 
 Marker: `r19-rooted`.
