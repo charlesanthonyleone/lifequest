@@ -1,5 +1,73 @@
-# LifeQuest
+# LifeQuest landing page (local preview, r4)
+Static site: index.html + styles.css + app.js + fonts/ (self-hosted Fraunces, Inter, Geist Mono) + assets/favicon.svg.
+Run: `python3 -m http.server 8765 --bind 127.0.0.1 -d /workspace/lifequest` → http://127.0.0.1:8765/
+Screenshots: `python3 shot.py` → /workspace/qualor-lifequest/r4/
+Research & sources: RESEARCH.md. Not published or pushed anywhere. All player data is demo.
 
-Landing page for LifeQuest, a real-life skill system.
+## r4 changes
+- art.js: 8 unique badge emblems + 5 rarity frames (LQArt.badge). Wren hero banner + avatar are original SVG (source: assets/wren-source.svgfrag, inlined in index.html defs).
+- Mobile: signals accordion, phases accordion, integrations fold, watch/glasses detail folds, trophy-case and collections swipe shelves, selected-node dock under the tree.
+- Claims: "Sensors work today", page-turn caveat, live XP = preview SDK, no "richest dataset".
+- Lighthouse (local, Chrome 13.6 CLI): mobile perf 66 / a11y 100 / BP 100 / SEO 100; desktop perf 97 / 100 / 100 / 100. Safari not testable on this box.
 
-Live site: https://charlesanthonyleone.github.io/lifequest/
+## r4 changes
+- Wren: deeper face (shading, rim light, iris/lid/lash, lips, freckles, braid, earring), banner uses `meet` with an extended background so she is never cropped at any width; chip removed.
+- Total level is the sum of the six shown skills; all six show on phone.
+- Fonts subset (Latin + used glyphs, axes pinned/limited): 828 KB -> 156 KB; only Fraunces roman preloaded.
+- Tablet (641-980) now shares the phone folds in columns; no clamps, nothing hidden at 390 apart from recipes beyond the sixth in the demo card.
+- Lighthouse mobile 85-92 across runs (median ~87), desktop 100; a11y/BP/SEO 100.
+
+## r5 changes
+- First-fold text (H1, lede, actions, facts, sheet) no longer uses `.reveal` (no opacity 0).
+- Preload Fraunces roman and italic.
+- Critical first-fold CSS is inlined; `styles.css` loads non-blocking (`media=print` then `all`).
+- Below-fold SVGs (watch, glasses, trails, late icon sprite, badges, tree) hydrate after first paint via requestIdleCallback + IntersectionObserver.
+- app.js is deferred; art.js loads only when badges are drawn.
+- Mobile Lighthouse LCP 1.4–1.6s (was 3.2s).
+
+## r6 — motion & spectacle pass
+Everything new lives in `motion.css` + `motion.js`. app.js injects motion.js after `load` + idle and motion.js injects motion.css, so first paint, the H1 and LCP are untouched (no motion work happens before load).
+- **Site-wide sky** (`#lqSky` canvas, fixed behind content): twinkling stars with glints, faint constellation lines, shooting stars every 2.6–7 s, drifting cloud sprites, scroll parallax. `#lqDusk` crossfades dusk → night → dawn with scroll progress.
+- **Hero:** H1 em shimmer (desktop/tablet), rotating rune, gold CTA sheen. Wren banner gets light rays, three drifting clouds, a breathing halo and cloak glow, and a canvas mapped onto the SVG (getScreenCTM) with breathing node glows, energy pulses running along every branch, rising fireflies and a shooting star.
+- **Sheet:** each live XP tick floats a "+N min" chip at the end of the bar and sparks; a level change fires a "Level up" burst.
+- **Tree:** nodes stagger in, connectors grow and carry flowing light, the selected crest pulses, clicks bloom particles + a ring.
+- **Flagships:** watch ring fills and drains in a loop, heart rate drifts 143–153, a demo-labelled XP toast pops every 4.6 s; glasses HUD gets a scan line, corner reticle and progress bar.
+- **Mastery:** prestige tiers auto-cycle (with a burst) while on screen until the visitor touches them; active ring pulses out; bar sheen.
+- **Badges:** 3D pointer tilt with a moving foil highlight, periodic foil sweeps, floating emblems, orbiting sparkles on legendary + mythic.
+- **Collections / resume:** cards bob, book spines rise in, recipe checks pop, profile card tilts, stats count up once seen.
+- **Reveals** now have depth (perspective, rotateX, scale, blur → none).
+- **Perf rules:** one rAF loop, paused when the tab is hidden; banner canvas pauses offscreen; every CSS loop pauses in sections that are off screen (`.lq-live`); phones draw canvases at ~30 fps with ~65 stars, no rays and no H1 shimmer; sprite-based glows.
+- **Reduced motion:** static star field drawn once, no banner FX, toasts, orbits, tilt or loops.
+- **Bug fix (latent since r5):** badges are drawn after the icon sprite arrives, so the reveal observer never saw them and they stayed invisible for real visitors (screenshots forced them). A MutationObserver now observes late `.reveal` content.
+
+## r7 — Qualor r6 fixes
+1. **TBT:** the afterPaint init is now async and yields (`scheduler.yield()`, idle fallback) between all 11 blocks (tree, signals, mastery, collections, badges, resume, quests, roadmap, permissions, ladder, reveal). The JS slices now run 0–22 ms each at 4× throttle. Below-fold sections use `content-visibility:auto; contain-intrinsic-size:auto 1100px` (inline critical CSS), which halves the first full style and layout. Phone canvases are capped at DPR 1.25. The embers use a sprite instead of `shadowBlur`. Nav and hash jumps settle onto the target after the skipped sections render (`settleOn`). shot.py forces `content-visibility:visible` for its stitched full-page capture only.
+2. **Hero beat (first ~3 s):**
+   - The aurora or nebula band fades in behind the headline.
+   - 16 bloom stars (8 on phones, kept in the band above the copy) ignite one by one with a flash, then twinkle with cross flares. The stars are 2.2–3.2 px cores with bloom.
+   - A skill-tree constellation draws edge by edge behind the H1.
+   - The site-wide constellation links sweep in from left to right.
+   - The banner rays sweep in, scaling and brightening, then keep turning. Ray alpha is now .19, up from .13.
+   - The sheet bars flare in sequence.
+   - A large "Level up · Cooking · demo" fires with gold and blue bursts once the banner is at least 50% on screen, so it waits for phones to scroll to it.
+   - The H1 shimmer runs once on phones.
+   - The H1 still paints immediately, because none of this exists until after load.
+3. **Gating:** app.js puts `lq-gate` on every section and badge at startup. motion.js adds the cards, devices, tree, mastery and banner. `html.lq-g .lq-gate:not(.lq-live)` pauses all CSS animations inside. At load, 20 animations are running (17 on phones), down from ~161. The embers rAF loop now stops completely off screen or when the tab is hidden, and restarts when the hero is visible again.
+4. **Touch badges:** on coarse pointers, badges tilt with scroll position as they cross the screen (rotateX ±14°, alternating rotateY ±9°) and the foil highlight tracks the scroll. Where `deviceorientation` needs no permission (Android), device tilt adds ±10°. iOS is never prompted.
+5. **Reveals:** section eyebrows are now `.reveal`. Heading blocks (`.section__head`, `.resume__copy`, `.privacy__copy`) reveal together top to bottom with 70 ms steps. On phones the blur-in is shorter (1.5 px, .45 s).
+
+## r8 — AAA game redesign (2026-11-28)
+- No characters: Wren and the illustrated resume avatar are removed; the resume and sheet use a rune crest sigil.
+- Cinematic hero: CSS nebula sky (first paint) + WebGL fbm nebula (after load), god rays, 3 parallax silhouette layers (ridges, ruined spires, cliffs), fog, embers, bloom stars, and a 4-ring rune sigil with a 16-node skill constellation (energy pulses on a canvas). Metallic Cinzel LIFEQUEST title with light sweep; chamfered gold game CTAs; scroll rune.
+- Game UI throughout (game.css appended to styles.css): ornate corner frames, beveled panels, rune dividers, HUD devices, hex rank emblems, loot-rarity badges with legendary beams, achievement toasts (fixed bottom-right), codex slots, quest-log phases, "Enlist" waitlist, section fog + rune-circle ambience.
+- Character sheet moved to its own section (#sheet) with a level-up burst.
+- Perf: Cinzel subset (17 KB) preloaded; metric-matched Inter fallback ("InterFB") and nav critical CSS keep CLS at 0.
+- Builders: tools/build_hero.py -> tools/hero_art.json; tools/cssprune.py; tools/hero-critical.css.
+
+## r9 — real talent tree, full-bleed scenes, loot cards (2026-11-28)
+- Skill tree is now a node-and-edge graph (app.js "r9: a real branching talent tree"): socketed nodes with level rings, lit path to the selected node with flowing energy, nodes fly out of their parent when a branch opens, locked "next branch" socket. Wide panels lay out top-down (auto-fit zoom); narrow ones (<540px) switch to vertical branches. Rendered lazily when the section nears the viewport.
+- Scenes: flagships vault with lit plinths and spotlights; loot altar under the badges; roadmap as an arcane map with a marching path and quest pins ("You are here"); Enlist as a swirling portal. Alternating left/right section heads and per-section hues.
+- Badges: fixed the rarity colour bug (frames were invisible), persistent rarity frames, rising light columns, rim-lit epic/legendary/mythic emblems, rainbow mythic frame.
+- Hero: boot sequence (rings spin up, title ignites, shockwave), paragraph scrim, stats plate. Level-up banner anchored to the sheet header.
+- TBT: motion.js start() yields between blocks, forced reflows replaced by double-rAF replays, sheet init deferred, tree lazy.
+- CSS source: tools/base-r8.css + tools/r9.css -> styles.css; tools/hero-r9.css is inlined in index.html.

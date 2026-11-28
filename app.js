@@ -164,6 +164,7 @@ menuBtn.addEventListener("click", () => {
 });
 $$("#navlinks a").forEach(a => a.addEventListener("click", () => { links.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", false); menuBtn.innerHTML = ico("u-menu"); }));
 
+const initSheet = () => {
 /* ---------------- hero sheet ---------------- */
 const heroIds = ["cooking", "coding", "running", "reading", "music", "languages"];
 const sheet = $("#sheetSkills");
@@ -217,6 +218,7 @@ showFeed();
 if (!reduce) setInterval(showFeed, 3600);
 
 
+};
 // hand the main thread back between init slices so no single task runs long
 const yieldNow = () => (window.scheduler && scheduler.yield) ? scheduler.yield()
   : new Promise(r => ("requestIdleCallback" in window) ? requestIdleCallback(() => r(), { timeout: 120 }) : setTimeout(r, 0));
@@ -279,6 +281,10 @@ const withArt = fn => {
 
 afterPaint(async () => {
   hydrateSvg();
+  await yieldNow();
+  initSheet();
+  await yieldNow();
+  await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
 
 /* ---------------- embers ---------------- */
 const cv = $("#embers");
@@ -316,43 +322,102 @@ await yieldNow();
 const tabs = $("#rootTabs"), treeEl = $("#tree"), card = $("#nodeCard"), crumbs = $("#crumbs");
 let current = ROOTS[0], selected = null;
 tabs.innerHTML = ROOTS.map(r => `<button class="root-tab" role="tab" id="tab-${r.id}" aria-controls="tree" aria-selected="false" data-id="${r.id}" style="--c:${r.c}"><span class="crest" style="--c:${r.c}">${ico(r.ic)}</span><span>${r.n}<br><small>${fmt(r.tot)} h</small></span></button>`).join("");
-const nodeHTML = (n, isRoot) => {
-  const has = n.kids && n.kids.length, L = lvlf(n.tot), frac = (L % 1) * 100;
-  const tier = isRoot ? "Root" : "Tier " + (n.depth + 1);
-  return `<li role="treeitem" aria-level="${n.depth + 1}" ${has ? `aria-expanded="false"` : ""} data-uid="${n.uid}">
-    <button class="tnode${isRoot ? " tnode--root" : ""}" type="button" data-uid="${n.uid}">
-      <span class="tnode__chev${has ? "" : " is-leaf"}">${ico("u-chev")}</span>
-      <span class="crest${isRoot ? "" : " crest--sm"}">${ico(n.ic)}</span>
-      <span class="tnode__main"><span class="tnode__name">${esc(n.n)} <span class="tier">${tier}</span></span>
-        <span class="tnode__barrow"><span class="bar"><span class="bar__fill" style="width:${frac.toFixed(1)}%"></span></span><small>${fmt(n.tot)} h</small></span></span>
-      <span class="tnode__lvl"><span>Lv</span> <b>${Math.floor(L)}</b></span>
-    </button>
-    ${has ? `<div class="kids"><ul role="group">${n.kids.map(k => nodeHTML(k)).join("")}${ghost(n)}</ul></div>` : ""}
-  </li>`;
+/* r9: a real branching talent tree, drawn as a node-and-edge graph */
+const TSVG = "http://www.w3.org/2000/svg";
+const open = new Set();
+let fresh = new Set();
+const phoneTree = () => { const v = treeEl.clientWidth < 540; treeEl.classList.toggle("is-v", v); return v; };
+const visKids = n => (open.has(n.uid) && n.kids) ? n.kids : [];
+const layoutTree = r => {
+  const out = [], ph = phoneTree();
+  if (ph) {
+    let row = 0;
+    const walk = n => { out.push({ n, x: 30 + n.depth * 34, y: 34 + row * 70 }); row++; visKids(n).forEach(walk); };
+    walk(r);
+    if (selected && selected.next && rootOf(selected) === r) { const s = out.find(o => o.n === selected); if (s) { const idx = out.indexOf(s) + 1 + countVis(selected) - 1; out.splice(idx, 0, null); } }
+    // ghost slot after the selected subtree
+    let y = 34; out.forEach(o => { if (o) { o.y = y; } y += 70; });
+    const gi = out.indexOf(null);
+    if (gi > -1) out[gi] = { ghost: selected, x: 30 + (selected.depth + 1) * 34, y: 34 + gi * 70 };
+    return { list: out, W: 0, H: 34 + out.length * 70 - 16, ph };
+  }
+  const COL = 116, ROW = 118; let leaf = 0;
+  const place = n => {
+    const ks = visKids(n), withGhost = selected === n && n.next;
+    const o = { n, y: 56 + n.depth * ROW }; out.push(o);
+    if (!ks.length && !withGhost) { o.x = 70 + leaf++ * COL; return o; }
+    const xs = ks.map(k => place(k).x);
+    if (withGhost) { const g = { ghost: n, x: 70 + leaf++ * COL, y: 56 + (n.depth + 1) * ROW }; out.push(g); xs.push(g.x); }
+    o.x = (Math.min(...xs) + Math.max(...xs)) / 2; return o;
+  };
+  place(r);
+  const maxD = Math.max(...out.map(o => o.y));
+  return { list: out, W: 70 + Math.max(0, leaf - 1) * COL + 70, H: maxD + 74, ph };
 };
-const ghost = n => `<li class="ghost" role="none">${ico("u-plus")}<span>New branch grows when you start: <b>${esc(n.next || "a specialty of your own")}</b></span></li>`;
+const countVis = n => 1 + visKids(n).reduce((s, k) => s + countVis(k), 0);
+const onPath = n => { for (let p = selected; p; p = p.parent) if (p === n) return true; return false; };
+const nodeBtn = (o, root) => {
+  const n = o.n, has = n.kids && n.kids.length, L = lvlf(n.tot), isRoot = !n.depth;
+  const lab = `, ${isRoot ? "root skill" : "tier " + (n.depth + 1)}, level ${Math.floor(L)}${has ? `, ${n.kids.length} ${n.kids.length === 1 ? "branch" : "branches"}` : ""}`;
+  const par = n.parent && fresh.has(n.uid) ? layoutCache.get(n.parent.uid) : null;
+  const fly = par ? `--fx:${(par.x - o.x).toFixed(0)}px;--fy:${(par.y - o.y).toFixed(0)}px;--d:${(n.depth * 40) % 200}ms;` : "";
+  return `<button type="button" class="tn${isRoot ? " tn--root" : ""}${selected === n ? " is-sel" : ""}${onPath(n) ? " is-path" : ""}${fresh.has(n.uid) ? " is-new" : ""}" data-uid="${n.uid}"
+    style="left:${o.x}px;top:${o.y}px;--p:${((L % 1) * 100).toFixed(0)};${fly}" aria-pressed="${selected === n}"${has ? ` aria-expanded="${open.has(n.uid)}"` : ""}>
+    <span class="tn__sock" aria-hidden="true"><span class="tn__ring"></span>${ico(n.ic)}<span class="tn__lv">${Math.floor(L)}</span>${has ? `<span class="tn__pip">${open.has(n.uid) ? "−" : "+"}</span>` : ""}</span>
+    <span class="tn__txt"><span class="tn__name">${esc(n.n)}</span><span class="tn__h">${fmt(n.tot)} h</span><span class="lq-sr">${esc(lab)}</span></span></button>`;
+};
+const layoutCache = new Map();
+const edgePath = (a, b, ph) => ph
+  ? `M${a.x} ${a.y + 18}V${b.y - 14}Q${a.x} ${b.y} ${a.x + 14} ${b.y}H${b.x - 18}`
+  : `M${a.x} ${a.y + 26}C${a.x} ${(a.y + b.y) / 2} ${b.x} ${(a.y + b.y) / 2} ${b.x} ${b.y - 26}`;
+const drawTree = () => {
+  const r = current, L = layoutTree(r), pos = new Map();
+  L.list.forEach(o => { if (o && o.n) pos.set(o.n.uid, o); });
+  const edges = [];
+  L.list.forEach(o => {
+    if (!o) return;
+    const child = o.n || null, par = child ? child.parent : o.ghost;
+    if (!par || !pos.get(par.uid)) return;
+    const a = pos.get(par.uid), d = edgePath(a, o, L.ph);
+    if (o.ghost) { edges.push(`<path class="te te--ghost" d="${d}" pathLength="1"/>`); return; }
+    const lit = onPath(child), nw = fresh.has(child.uid);
+    edges.push(`<path class="te${lit ? " is-lit" : ""}${nw ? " is-new" : ""}" d="${d}" pathLength="1"/>${lit ? `<path class="te-flow" d="${d}"/>` : ""}`);
+  });
+  const cw = treeEl.clientWidth, z = L.ph ? 1 : Math.min(1, Math.max(.74, cw / L.W));
+  const W = L.ph ? cw : Math.max(L.W, cw / z), H = L.H;
+  treeEl.innerHTML = `<div class="ttree__stage" style="zoom:${z.toFixed(3)};width:${W}px;height:${H}px${L.ph ? "" : `;--ox:${Math.max(0, (W - L.W) / 2)}px`}">
+    <svg class="ttree__edges" width="${W}" height="${H}" aria-hidden="true"><g style="transform:translateX(var(--ox,0))">${edges.join("")}</g></svg>
+    <div class="ttree__nodes">${L.list.map(o => !o ? "" : o.ghost
+      ? `<div class="tn tn--ghost" style="left:${o.x}px;top:${o.y}px"><span class="tn__sock" aria-hidden="true">${ico("u-lock")}</span><span class="tn__txt"><span class="tn__name">${esc(o.ghost.next)}</span><span class="tn__h">Locked · grows when you start</span></span></div>`
+      : nodeBtn(o, r)).join("")}</div></div>`;
+  layoutCache.clear(); pos.forEach((v, k) => layoutCache.set(k, v));
+  fresh = new Set();
+  // keep the selected node in view on wide trees
+  const sel = $(".tn.is-sel", treeEl);
+  if (sel && !L.ph && treeEl.scrollWidth > treeEl.clientWidth) {
+    const x = z * parseFloat(sel.style.left) + z * (parseFloat(getComputedStyle($(".ttree__stage", treeEl)).getPropertyValue("--ox")) || 0);
+    treeEl.scrollTo({ left: Math.max(0, x - treeEl.clientWidth / 2), behavior: reduce ? "auto" : "smooth" });
+  }
+};
 const renderTree = r => {
-  current = r;
+  current = r; open.clear();
   $$(".root-tab", tabs).forEach(t => t.setAttribute("aria-selected", t.dataset.id === r.id));
   treeEl.style.setProperty("--c", r.c);
   card.style.setProperty("--c", r.c);
-  treeEl.innerHTML = nodeHTML(r, true);
-  // open the root and the deepest showcase path
-  const li = $(`li[data-uid="${r.uid}"]`, treeEl);
-  setOpen(li, true);
   let deepest = r, walk = n => { if (n.depth > deepest.depth) deepest = n; (n.kids || []).forEach(walk); }; walk(r);
-  if (matchMedia("(max-width:640px)").matches) while (deepest.depth > 2) deepest = deepest.parent;
-  let p = deepest.parent; const chain = []; while (p) { chain.unshift(p); p = p.parent; }
-  chain.forEach(n => setOpen($(`li[data-uid="${n.uid}"]`, treeEl), true));
-  select(deepest);
+  if (phoneTree()) while (deepest.depth > 3) deepest = deepest.parent;
+  for (let p = deepest.parent; p; p = p.parent) open.add(p.uid);
+  open.add(r.uid);
+  const all = []; const w2 = n => { all.push(n.uid); visKids(n).forEach(w2); }; w2(r);
+  fresh = new Set(all.filter(u => u !== r.uid));
+  select(deepest, true);
 };
-const setOpen = (li, open) => {
-  if (!li || !li.hasAttribute("aria-expanded")) return;
-  li.classList.toggle("is-open", open); li.setAttribute("aria-expanded", open);
+const expandTo = (n, on) => {
+  if (on) { open.add(n.uid); const w2 = k => { fresh.add(k.uid); visKids(k).forEach(w2); }; (n.kids || []).forEach(w2); }
+  else open.delete(n.uid);
 };
-const select = n => {
+const select = (n, redraw = true) => {
   selected = n;
-  $$(".tnode", treeEl).forEach(b => b.classList.toggle("is-sel", b.dataset.uid === n.uid));
   const path = []; let p = n; while (p) { path.unshift(p); p = p.parent; }
   crumbs.innerHTML = path.map(x => `<span>${esc(x.n)}</span>`).join(ico("u-chev"));
   const root = rootOf(n), L = lvl(n.tot), prog = Math.min(100, n.tot / MASTER * 100);
@@ -367,8 +432,9 @@ const select = n => {
     <div class="nc__verif"><div class="nc__label">Verified by</div><div class="nc__src">${root.src.map(s => `<span>${esc(s)}</span>`).join("")}</div></div>
     <div class="nc__ai">${ico("u-spark")}<span>${n.next ? `<b>AI suggestion:</b> your recent sessions look like ${esc(n.next)}. Add it as a new branch?` : `<b>AI watch:</b> a few sessions in a new direction and a sub-specialty of ${esc(n.n)} will be proposed here.`}</span></div>
     <button type="button" class="nc__more" aria-expanded="${card.classList.contains("is-more")}">${card.classList.contains("is-more") ? "Hide details" : "Collections &amp; AI suggestion"}</button>`;
+  if (redraw) drawTree();
 };
-card.addEventListener("click", e => { if (!e.target.closest(".nc__more")) return; card.classList.toggle("is-more"); select(selected); });
+card.addEventListener("click", e => { if (!e.target.closest(".nc__more")) return; card.classList.toggle("is-more"); select(selected, false); });
 tabs.addEventListener("click", e => { const b = e.target.closest(".root-tab"); if (b) renderTree(byId[b.dataset.id]); });
 tabs.addEventListener("keydown", e => {
   if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
@@ -376,17 +442,19 @@ tabs.addEventListener("keydown", e => {
   const r = ROOTS[(i + ROOTS.length) % ROOTS.length]; renderTree(r); $("#tab-" + r.id).focus();
 });
 treeEl.addEventListener("click", e => {
-  const b = e.target.closest(".tnode"); if (!b) return;
-  const li = b.parentElement, n = nodes[b.dataset.uid];
-  if (li.hasAttribute("aria-expanded")) {
-    const open = !li.classList.contains("is-open");
-    if (!(selected !== n && open === false)) setOpen(li, selected === n ? open : true);
-  }
+  const b = e.target.closest("button.tn"); if (!b) return;
+  const n = nodes[b.dataset.uid], has = n.kids && n.kids.length;
+  if (has) { if (selected === n) expandTo(n, !open.has(n.uid)); else if (!open.has(n.uid)) expandTo(n, true); }
   select(n);
+  const nb = $(`button.tn[data-uid="${n.uid}"]`, treeEl); if (nb) { nb.focus({ preventScroll: true }); nb.classList.add("is-bloom"); }
 });
-$("#expandAll").addEventListener("click", () => $$("li[aria-expanded]", treeEl).forEach(li => setOpen(li, true)));
-$("#collapseAll").addEventListener("click", () => { $$("li[aria-expanded]", treeEl).forEach(li => setOpen(li, false)); setOpen(treeEl.firstElementChild, true); select(current); });
-renderTree(ROOTS[0]);
+$("#expandAll").addEventListener("click", () => { const w2 = n => { if ((n.kids || []).length && !open.has(n.uid)) expandTo(n, true); (n.kids || []).forEach(w2); }; w2(current); drawTree(); });
+$("#collapseAll").addEventListener("click", () => { open.clear(); open.add(current.uid); select(current); });
+let tw = 0; addEventListener("resize", () => { const w = innerWidth; if (Math.abs(w - tw) > 40) { tw = w; drawTree(); } }, { passive: true });
+tw = innerWidth;
+const tio = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; tio.disconnect(); renderTree(ROOTS[0]); }, { rootMargin: "1400px 0px" });
+tio.observe(treeEl);
+
 
 await yieldNow();
 /* ---------------- signals ---------------- */
@@ -450,6 +518,7 @@ const SIG = [
 const ST = { live: ["Source works today", "status--live"], preview: ["Developer preview", "status--preview"], next: ["Coming next", "status--next"], manual: ["Manual evidence", ""] };
 const CATS = [["all", "All", "u-app"], ["wrist", "Wrist & ring", "u-watch"], ["eyes", "Glasses & headsets", "u-glasses"], ["home", "Phone, home & instruments", "u-phone"], ["apps", "Apps & people", "i-coding"]];
 $("#sigFilter").innerHTML = CATS.map(([id, t, ic], i) => `<button role="tab" aria-selected="${i === 0}" data-cat="${id}">${ico(ic)}${t}</button>`).join("");
+await yieldNow();
 $("#signalGrid").innerHTML = SIG.map(s => `
   <article class="sig" data-cat="${s.cat}">
     <button type="button" class="sig__head" aria-expanded="false"><span class="sig__icon">${ico(s.ic)}</span><span class="sig__id"><span class="sig__name">${esc(s.n)}</span><span class="sig__kind">${esc(s.k)}</span></span><span class="tag status ${ST[s.st][1]}">${ST[s.st][0]}</span><span class="sig__chev">${ico("u-chev")}</span></button>
@@ -460,6 +529,7 @@ $("#signalGrid").innerHTML = SIG.map(s => `
     ${s.url.startsWith("http") ? `<a class="sig__link" href="${s.url}" target="_blank" rel="noopener">Source ${ico("u-ext")}</a>` : `<a class="sig__link" href="${s.url}">See guilds</a>`}
     </div>
   </article>`).join("") + `<button type="button" class="sig__more" id="sigMore">Show all ${SIG.length} sources</button>`;
+await yieldNow();
 const sigGrid = $("#signalGrid"), LIMIT = 6;
 function sigLayout() {
   let n = 0;
@@ -517,7 +587,7 @@ await yieldNow();
 /* ---------------- badges ---------------- */
 withArt(() => {
 
-const RAR = (window.LQArt && window.LQArt.RARITY) || { common: "#c98a4b", rare: "#8fd2ee", epic: "#b48cff", legendary: "#f0b95e", mythic: "#ff6f8e" };
+const RAR = { common: "#b9b2a6", rare: "#5fb8ff", epic: "#b48cff", legendary: "#f0b95e", mythic: "#ff6f8e" };
 const BADGES = [
   ["first-loaf", "common", "First Loaf", "Bake your first verified loaf of bread."],
   ["hundred", "rare", "Hundred-Mile Club", "Run 100 verified miles."],
@@ -530,6 +600,7 @@ const BADGES = [
 ];
 $("#badges").innerHTML = BADGES.map(([id, r, t, d]) => `
   <article class="badge badge--${r} reveal" style="--r:${RAR[r]}">
+    <span class="badge__col" aria-hidden="true"><i></i></span><span class="badge__halo" aria-hidden="true"></span>
     ${window.LQArt.badge(id, r)}
     <div class="badge__rar">${r}</div><h3>${esc(t)}</h3><p>${esc(d)}</p>
   </article>`).join("");
@@ -586,8 +657,9 @@ const PHASES = [
     ["Opt-in, de-identified research on how people learn", "A public atlas of skill depth", "Verified resume export for schools and employers"],
     "Only after an independent privacy review."]
 ];
-$("#phases").innerHTML = PHASES.map(([k, t, sub, c, now, items, gate]) => `
+$("#phases").innerHTML = PHASES.map(([k, t, sub, c, now, items, gate], qi) => `
   <li class="phase reveal${now ? " is-now is-open" : ""}" style="--c:${c}">
+    <span class="phase__pin" aria-hidden="true"><i>${qi + 1}</i>${now ? "<em>You are here</em>" : ""}</span>
     <button type="button" class="phase__tog" aria-expanded="${!!now}" aria-label="Toggle ${esc(t)} details"><svg class="ic"><use href="#u-chev"/></svg></button>
     <div class="phase__n"><b>${k}</b>${now ? `<span class="tag status--live">Building first</span>` : ""}</div>
     <h3>${t}</h3><p class="phase__sub">${sub}</p>

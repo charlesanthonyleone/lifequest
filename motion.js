@@ -1,7 +1,8 @@
 /* LifeQuest motion layer. Loaded after first paint. Pauses when hidden. */
 (() => {
 "use strict";
-const start = () => {
+const replay = (el, c) => { el.classList.remove(c); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add(c))); };
+const start = async () => {
 const T0 = performance.now();
 const ease = k => 1 - Math.pow(1 - Math.max(0, Math.min(1, k)), 3);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -27,6 +28,7 @@ const loop = t => {
 };
 if (!reduce) requestAnimationFrame(loop);
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* ---------- site-wide sky: dusk -> night -> dawn, stars, constellations, shooting stars, clouds ---------- */
 const dusk = document.createElement("div"); dusk.id = "lqDusk"; dusk.setAttribute("aria-hidden", "true");
 const sky = document.createElement("canvas"); sky.id = "lqSky"; sky.setAttribute("aria-hidden", "true");
@@ -102,6 +104,7 @@ addEventListener("scroll", scrollSky, { passive: true }); scrollSky();
 if (reduce) { drawSky(0, 0); } else jobs.add(drawSky);
 requestAnimationFrame(() => sky.classList.add("is-on"));
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* ---------- bursts ---------- */
 const burst = (x, y, color = "#f8dfa8", n = 16, spread = 70) => {
   if (reduce) return;
@@ -118,6 +121,7 @@ const burst = (x, y, color = "#f8dfa8", n = 16, spread = 70) => {
 };
 document.addEventListener("animationend", e => { const c = e.target.classList; if (c && (c.contains("lq-p") || c.contains("lq-ring") || c.contains("lq-xp") || c.contains("lq-lvlup"))) e.target.remove(); });
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* ---------- hero banner world ---------- */
 const banner = $(".sheet__banner"), bsvg = banner && $("svg", banner);
 if (banner && bsvg) {
@@ -179,6 +183,7 @@ if (banner && bsvg) {
 }
 
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* ---------- r8 cinematic hero: shader nebula, parallax world, living sigil, bloom stars ---------- */
 const hero = $(".hero"), h1 = $("#hero-title");
 if (hero && h1) {
@@ -229,6 +234,7 @@ gl_FragColor=vec4(col,1.);}`;
     }
   }
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
   // 2) parallax: scroll depth + pointer drift on every world layer, the sigil and the title block
   const pars = $$(".hw-par", hero), sig = $(".hero__sigil", hero), stage = $(".hero__stage", hero), rays = $(".hw-rays", hero);
   if (!reduce) {
@@ -244,6 +250,7 @@ gl_FragColor=vec4(col,1.);}`;
     });
   }
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
   // 3) the sigil comes alive: energy climbs the branches, nodes breathe, sparks ride the rings
   const sf = $("#sigilFX");
   if (sf && sig) {
@@ -300,6 +307,7 @@ gl_FragColor=vec4(col,1.);}`;
     if (!reduce) jobs.add(draw);
   }
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
   // 4) bloom stars across the sky, kept off the copy
   const hc = document.createElement("canvas"); hc.className = "lq-herocv"; hc.setAttribute("aria-hidden", "true");
   const world = $(".hero__world", hero); world && world.insertBefore(hc, $(".hw-par", world));
@@ -331,17 +339,19 @@ gl_FragColor=vec4(col,1.);}`;
   };
   if (reduce) drawStars(T0 + 1e5); else jobs.add(drawStars);
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
   // 5) the title catches the light every few seconds
   const ht = $(".ht", hero);
-  if (ht && !reduce) setInterval(() => { if (hidden || !hVis) return; ht.classList.remove("is-sweep"); void ht.offsetWidth; ht.classList.add("is-sweep"); }, 6500);
+  if (ht && !reduce) setInterval(() => { if (hidden || !hVis) return; replay(ht, "is-sweep"); }, 6500);
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
   // 6) level-up beat on the character sheet the first time it is on screen
   if (!reduce) {
     const sh = $(".sheet"); let fired = false;
     if (sh) new IntersectionObserver((e, o) => {
       if (fired || e[0].intersectionRatio < .5) return; fired = true; o.disconnect();
       setTimeout(() => {
-        sh.classList.remove("lq-flare"); void sh.offsetWidth; sh.classList.add("lq-flare");
+        replay(sh, "lq-flare");
         const cr = $(".sheet__crest", sh) || sh, r = cr.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         burst(cx, cy, "#ffd98a", small ? 26 : 40, small ? 110 : 160);
         setTimeout(() => burst(cx, cy, "#8fd2ee", small ? 12 : 18, small ? 70 : 100), 140);
@@ -353,6 +363,7 @@ gl_FragColor=vec4(col,1.);}`;
   }
 }
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* ---------- section ambience: drifting arcane fog and a slow rune circle behind every screen ---------- */
 const secs = $$("main > section:not(.hero)");
 secs.forEach(s => { const fx = document.createElement("div"); fx.className = "sec-fx"; fx.setAttribute("aria-hidden", "true"); fx.innerHTML = "<i></i><i></i><i></i>"; s.prepend(fx); });
@@ -367,6 +378,7 @@ if (!reduce) {
 
 
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* ---------- character sheet: XP pops, level-up bursts ---------- */
 const sheet = $("#sheetSkills");
 if (sheet) {
@@ -394,16 +406,19 @@ if (sheet) {
   })).observe(sheet, { subtree: true, childList: true, characterData: true });
 }
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* ---------- skill tree: click blooms ---------- */
 const treeEl = $("#tree");
 if (treeEl) treeEl.addEventListener("click", e => {
-  const b = e.target.closest(".tnode"); if (!b) return;
-  const cr = $(".crest", b), r = (cr || b).getBoundingClientRect();
+  const b0 = e.target.closest("button.tn"); if (!b0) return;
+  const b = $(`button.tn[data-uid="${b0.dataset.uid}"]`, treeEl) || b0;
+  const cr = $(".tn__sock", b), r = (cr || b).getBoundingClientRect();
   const col = getComputedStyle(treeEl).getPropertyValue("--c").trim() || "#f8dfa8";
   burst(r.left + r.width / 2, r.top + r.height / 2, col, 18, 64);
-  b.classList.remove("is-bloom"); void b.offsetWidth; b.classList.add("is-bloom");
+  replay(b, "is-bloom");
 });
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* ---------- flagships: live watch, toast, glasses HUD scan ---------- */
 const whenEl = (sel, fn) => { const el = $(sel); if (el) return fn(el); const mo = new MutationObserver(() => { const e2 = $(sel); if (e2) { mo.disconnect(); fn(e2); } }); mo.observe(document.body, { childList: true, subtree: true }); };
 whenEl(".watch-svg", w => {
@@ -414,7 +429,7 @@ whenEl(".watch-svg", w => {
     const toast = document.createElement("div"); toast.className = "lq-toast"; toast.setAttribute("aria-hidden", "true"); stage.append(toast);
     const msgs = ["+1 min · Running › Trail", "Heart zone 2–3 · agrees", "+1 min · Running › Trail", "Cadence 164 · agrees"];
     let i = 0;
-    const show = () => { if (hidden) return; toast.innerHTML = `<i></i>${msgs[i++ % msgs.length]} <span style="color:var(--dim)">· demo</span>`; toast.classList.remove("is-on"); void toast.offsetWidth; toast.classList.add("is-on"); };
+    const show = () => { if (hidden) return; toast.innerHTML = `<i></i>${msgs[i++ % msgs.length]} <span style="color:var(--dim)">· demo</span>`; replay(toast, "is-on"); };
     setTimeout(show, 1200); setInterval(show, 4600);
   }
 });
@@ -428,6 +443,7 @@ whenEl(".glasses-svg", g => {
   hud.append(mk("path", { class: "lq-ret", d: "M338 122v-6h8 M422 122v-6h-8 M338 172v6h8 M422 172v6h-8", fill: "none", stroke: "#66d9c6", "stroke-width": "1.2" }));
 });
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* ---------- mastery: prestige colours cycle while in view ---------- */
 const tiers = $("#tiers");
 if (tiers && !reduce) {
@@ -443,6 +459,7 @@ if (tiers && !reduce) {
   }, 2400);
 }
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* ---------- 3D tilt (badges, profile card) ---------- */
 const tilt = (el, max = 12) => {
   if (reduce || coarse) return;
@@ -467,6 +484,7 @@ whenEl("#badges .badge", () => {
 });
 const pc = $("#pcard"); if (pc) tilt(pc, 6);
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* ---------- touch: badges tilt as they cross the screen, plus device tilt where no prompt is needed ---------- */
 if (coarse && !reduce) whenEl("#badges .badge", () => {
   const bs = $$("#badges .badge");
@@ -502,6 +520,7 @@ if (coarse && !reduce) whenEl("#badges .badge", () => {
   }
 });
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* ---------- counters count up when seen ---------- */
 const countUp = el => {
   const txt = el.textContent, m = txt.match(/[\d,]+/); if (!m || reduce) return;
@@ -517,23 +536,25 @@ $$(".pcard__stats strong, .hero__facts strong").forEach(el => { if (/\d/.test(el
 const kio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { kio.unobserve(e.target); e.target.classList.add("is-in"); } }), { threshold: .2 });
 $$(".col-card").forEach(c => kio.observe(c));
 
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* ---------- loot: light beams on legendary and mythic drops, achievement toasts ---------- */
 whenEl("#badges .badge", () => {
   $$("#badges .badge--legendary, #badges .badge--mythic").forEach(b => { if (!$(".lq-beam", b)) b.insertAdjacentHTML("afterbegin", '<span class="lq-beam" aria-hidden="true"></span>'); });
   const host = $("#rewards .wrap"), sec = $("#rewards");
   if (!host || reduce) return;
-  const toast = document.createElement("div"); toast.className = "lq-ach"; toast.setAttribute("aria-hidden", "true"); host.append(toast);
+  const toast = document.createElement("div"); toast.className = "lq-ach"; toast.setAttribute("aria-hidden", "true"); document.body.append(toast);
   const list = $$("#badges .badge"); let i = 0;
   setInterval(() => {
     if (hidden || !sec.classList.contains("lq-live")) return;
     const b = list[i++ % list.length], em = $("svg.emblem", b), r = getComputedStyle(b).getPropertyValue("--r");
     toast.style.setProperty("--r", r);
     toast.innerHTML = `${em ? em.outerHTML : ""}<div><b>Achievement unlocked</b><strong>${$("h3", b).textContent}</strong><small>Demo preview</small></div>`;
-    toast.classList.remove("is-on"); void toast.offsetWidth; toast.classList.add("is-on");
+    replay(toast, "is-on");
     const br = b.getBoundingClientRect(); if (br.top < innerHeight && br.bottom > 0) burst(br.left + br.width / 2, br.top + br.height * .3, r.trim() || "#f0b95e", 14, 70);
   }, 5200);
 
 });
+await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* pause every CSS loop in sections that are off screen */
 document.documentElement.classList.add("lq-m");
 // finer gates on top of the per-section ones app.js sets up
