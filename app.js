@@ -619,9 +619,7 @@ const runMaster = () => {
   const fill = $("#mbarFill"), el = $("#masterHours");
   if (masterDone || !fill || !el) return; masterDone = true;
   fill.style.width = (ck.tot / MASTER * 100) + "%";
-  const t0 = performance.now(), D = reduce ? 1 : 2000;
-  const step = t => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(ck.tot * e); if (k < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
+  el.textContent = fmt(ck.tot);
 };
 
 await yieldNow();

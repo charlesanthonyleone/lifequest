@@ -1,8 +1,18 @@
-# LifeQuest (multi-page preview, r12)
+# LifeQuest (multi-page preview, r13)
 Static site: index.html + styles.css + app.js + fonts/ (self-hosted Cinzel, Inter, Geist Mono) + assets/favicon.svg.
 Run: `python3 -m http.server 8765 --bind 127.0.0.1 -d /workspace/lifequest` → http://127.0.0.1:8765/
-Screenshots: `python3 shot.py` → /workspace/qualor-lifequest/r12/
+Screenshots: `python3 shot.py` → /workspace/qualor-lifequest/r13/
 Research & sources: RESEARCH.md. Not published or pushed anywhere. All player data is demo.
+
+## r13 — inner scenes, trailer home, Lexora copy
+- Marker: `r13-inner-scenes` on every page.
+- Each inner page opens with a painted hero scene (quests, skills, habits, prestige, pricing, dogs) and leads with its centerpiece: quest box, skill tree, habit board, prestige ladder, planned plans, dog tree.
+- Home is trimmed to a trailer: hero, quest box, character sheet, art showcases (Cooking / Gaming / Dogs), art gates, flagship watch/glasses, a short data-consent strip, waitlist. Removed HOW, SIGNALS, MASTERY, COLLECTIONS, REWARDS, RESUME, GUILDS, ROADMAP (those live on inner pages).
+- Defects: quests H1 uses `box-decoration-break: clone` plus padding so the gradient `<em>` does not clip; prestige `#mastery` hours are pre-filled with tabular-nums and no count-up (CLS target 0); mobile menu panel is opaque `#0b0910`; header waitlist buttons go to that page's own `#waitlist`.
+- Data copy is future tense sitewide: LifeQuest plans to sell some data, only if you opt in. Nothing is collected or sold yet. Texas banner: “When LifeQuest launches, Texas law requires this notice: NOTICE: We may sell your sensitive personal data.” Wherever selling is mentioned, the site also states that LifeQuest will collect sensitive data such as heart rate and location, that what we plan to sell is only aggregated or de-identified statistics, and that we will never sell raw biometric, camera, audio, or precise location data about you. Techniques: “Planned: encryption in transit and at rest, differential privacy for any statistics we sell, short retention with automatic deletion.” Buyers are “vetted US buyers under a written data agreement that bans re-identification and resale.”
+- One audio rule: all-time mode does not use the microphone; audio is used only in sessions you start yourself, processed on your device in real time, and never saved, sent, or transcribed. All-time recording copy is marked planned: on-device blur of non-users, no face recognition, recording light always on, tries to pause in places like bathrooms, you can and should pause it yourself, you are responsible for recording laws where you are; nothing from bystanders is ever sold.
+- GitHub Sponsors is live. The donate label is “Support Charles on GitHub Sponsors. This goes to Charles personally and is not tax-deductible.” The cat-study button says donations fund the cat study, with the same personal / not-tax-deductible note.
+- Unchanged pending decision: COPPA age tiers, “All profits go first toward our own glasses and watches,” and “Almost every app is listening at all times.”
 
 ## r4 changes
 - art.js: 8 unique badge emblems + 5 rarity frames (LQArt.badge). Wren hero banner + avatar are original SVG (source: assets/wren-source.svgfrag, inlined in index.html defs).

@@ -97,7 +97,7 @@ The public site describes how LifeQuest is *designing* a data pipe. None of the 
 - **Short retention, and the ability to see, export, or delete your data.** Short retention follows the same minimisation idea as above. Access, export and deletion are ordinary consumer-privacy rights in several U.S. state laws (for example the California Consumer Privacy Act / CPRA). Citing them is not a claim that LifeQuest is already certified under any of them.
   https://cppa.ca.gov/regulations/pdf/cppa_regs.pdf
 
-LifeQuest sells some data only with opt-in consent. Selling is off by default and the app is designed to work without it. If a sale happens, the public copy is that it would go only to vetted top US vendors under a written data agreement, which is in legal review.
+LifeQuest plans to sell some data, only if you opt in. Nothing is collected or sold yet. Selling will be off by default and the app is designed to work without it. If a sale happens, the public copy is that it would go only to vetted US buyers under a written data agreement that bans re-identification and resale, which is in legal review. What we plan to sell is only aggregated or de-identified statistics. We will never sell raw biometric, camera, audio, or precise location data about you.
 
 
 ## Ages and families (designed for COPPA compliance)

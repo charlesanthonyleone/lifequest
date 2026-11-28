@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="lifequest-build" content="r12-life-quest-multipage">
+<meta name="lifequest-build" content="r13-inner-scenes">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dogs — LifeQuest: your dog gets its own skill tree</title>
 <meta name="description" content="Your dog gets its own skill profile tree. Biometric collars and the glasses camera watch behaviour. Sit and Spin become whole branches. Work trees exist for working breeds. Training becomes quests, with a relationship meter. Accounts follow age tiers, designed for COPPA compliance. Demo data.">
@@ -12,6 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/art/hero-dogs.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="styles.css" as="style">
 <style>@font-face{font-family:"Cinzel";src:url(fonts/Cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono.woff2) format("woff2");font-weight:400 600;font-display:swap}
@@ -60,21 +61,44 @@
       <a href="pricing.html">Pricing</a>
     </nav>
     <div class="nav__cta">
-      <a class="btn btn--gold btn--sm" href="index.html#waitlist">Join the waitlist</a>
+      <a class="btn btn--gold btn--sm" href="#waitlist">Join the waitlist</a>
       <button class="nav__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><svg><use href="#u-menu"/></svg></button>
     </div>
   </div>
 </header>
 
 <main id="main">
-<section class="page-hero" aria-labelledby="page-title">
-  <div class="page-hero__world" aria-hidden="true"><div class="hw-rays"></div></div>
-  <div class="wrap">
-    <p class="hero__kicker"><span class="rune-l" aria-hidden="true"></span>A tree of its own<span class="rune-r" aria-hidden="true"></span></p>
+<section class="page-hero page-hero--art page-hero--slim" aria-labelledby="page-title">
+  <div class="page-hero__art" aria-hidden="true">
+    <img src="assets/art/hero-dogs.webp" width="800" height="450" alt="" fetchpriority="high">
+  </div>
+  <div class="wrap page-hero__copy">
+    <p class="hero__kicker"><span class="rune-l" aria-hidden="true"></span>Dogs<span class="rune-r" aria-hidden="true"></span></p>
     <h1 id="page-title">Your dog gets <em>its own skill tree.</em></h1>
-    <p class="hero__lede">Listening, following commands, recall when it counts, tricks that grow into whole branches. Work trees exist for working breeds — a Belgian Malinois needs a job. Training lessons become daily and weekly quests, and those quests keep a relationship meter for the work of the partnership. This is a demo profile, not a real animal. Accounts follow age tiers, designed for COPPA compliance.</p>
+    <p class="hero__lede">The demo tree is first. Open a branch, log a lesson, and the relationship meter moves with the work of the partnership — not as a medical score.</p>
   </div>
 </section>
+<section class="centerpiece" id="dog-play" aria-labelledby="dog-play-title">
+  <div class="wrap">
+        <header class="section__head section__head--compact">
+      <p class="eyebrow reveal is-in"><span class="eyebrow__rune"></span>Interactive demo</p>
+      <h2 id="dog-play-title" class="reveal is-in">Open a branch. Log a lesson.</h2>
+    </header>
+    <div class="dog-stage is-in">
+      <div class="dog-tree" id="dogTree" role="group" aria-label="Demo dog skill tree"></div>
+      <div class="dog-side">
+        <div class="rel-meter" aria-live="polite">
+          <h3>Relationship meter</h3>
+          <p>A read on the work of the partnership in this demo — not a medical score, and not a promise about a real dog.</p>
+          <div class="rel-track" aria-hidden="true"><span class="rel-fill" id="relFill"></span></div>
+          <p class="fine">Work load in this demo: <strong id="relVal">62%</strong></p>
+        </div>
+        <div class="dog-card" id="dogCard"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <section class="section" id="how-dogs" aria-labelledby="how-dogs-title">
   <div class="wrap">
@@ -104,27 +128,7 @@
   </div>
 </section>
 
-<section class="section section--tint" id="dog-play" aria-labelledby="dog-play-title">
-  <div class="wrap">
-    <header class="section__head">
-      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Interactive demo</p>
-      <h2 id="dog-play-title" class="reveal">Open a branch. <em>Log a lesson.</em></h2>
-      <p class="section__lede reveal">Pick a node on the left. The card on the right is that branch. Log a demo lesson and the relationship meter moves. Nothing is stored or sent. Demo data, sample profile.</p>
-    </header>
-    <div class="dog-stage">
-      <div class="dog-tree" id="dogTree" role="group" aria-label="Demo dog skill tree"></div>
-      <div class="dog-side">
-        <div class="rel-meter" aria-live="polite">
-          <h3>Relationship meter</h3>
-          <p>A read on the work of the partnership in this demo — not a medical score, and not a promise about a real dog.</p>
-          <div class="rel-track" aria-hidden="true"><span class="rel-fill" id="relFill"></span></div>
-          <p class="fine">Work load in this demo: <strong id="relVal">62%</strong></p>
-        </div>
-        <div class="dog-card" id="dogCard"></div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <section class="section" id="cats" aria-labelledby="cats-title">
   <div class="wrap">
@@ -143,8 +147,9 @@
           <span class="cat-chip">Roaming</span>
           <span class="cat-chip">What the cat is skilled in</span>
         </div>
-        <p>Cats can't pay, so the experiment needs funding. If you want it built sooner, you can donate through GitHub Sponsors.</p>
-        <p><a class="sponsor" href="https://github.com/sponsors/charlesanthonyleone" rel="noopener" target="_blank">Donate · Fund the cat study</a></p>
+        <p>Cats can't pay, so the experiment needs funding. Donations fund the cat study.</p>
+        <p><a class="sponsor" href="https://github.com/sponsors/charlesanthonyleone" rel="noopener" target="_blank">Donate to fund the cat study</a></p>
+        <p class="fine">This goes to Charles personally and is not tax-deductible.</p>
       </div>
       <aside class="cat-panel reveal">
         <h3>Why fund this</h3>
@@ -181,9 +186,10 @@
           <span class="set-state" data-setting-state="alltime">Off · default</span>
         </div>
         <p id="alltime-copy">Almost every app is listening at all times. Us? At LifeQuest? You choose. There's no background data harvesting.</p>
+        <p>All-time mode does not use the microphone. Audio is used only in sessions you start yourself, processed on your device in real time, and never saved, sent, or transcribed.</p>
         <p>You will not get a pop-up asking “wanna turn it on?” You find this in settings. If you want it off, keep it off.</p>
         <p>On means your glasses and collar run while you're awake and active, so every little thing can earn XP, it can follow how your dog moves, and it can teach the system how you function, so later goals feel more natural. It exists for people who don't want to keep toggling devices. When it is on, a recording light is visible.</p>
-        <p>It never records audio of conversations. It never runs face recognition on bystanders — bystander faces are blurred or discarded, and they are never sold. It auto-pauses in private places. Other people have rights too; this mode is built to respect them.</p>
+        <p>Planned: faces of people who aren't LifeQuest users are blurred on your device before anything is saved. There's no face recognition of anyone, the recording light is always on, and LifeQuest tries to pause in places like bathrooms, but you can and should pause it yourself. You're responsible for following recording laws where you are. Nothing that comes from bystanders is ever sold.</p>
         
         <div class="at-opts" data-at-opts hidden>
           <p class="set-default">When all-time is on, choose how hours land. Available on 18+ accounts; locked under 18.</p>
@@ -201,7 +207,7 @@
     </div>
   </div>
 </section>
-<section class="section" id="waitlist-page" aria-labelledby="wl-mini-title">
+<section class="section" id="waitlist" aria-labelledby="wl-mini-title">
   <div class="wrap">
     <header class="section__head">
       <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Waitlist</p>
@@ -229,9 +235,9 @@
       <svg class="sigil" viewBox="0 0 40 40" aria-hidden="true"><path class="sigil__frame" d="M20 2.5L36.5 20 20 37.5 3.5 20z"/><path class="sigil__tree" d="M20 11.5v17M20 17.5l-4.6-4.2M20 17.5l4.6-4.2M20 28.5l-4 2.6M20 28.5l4 2.6"/></svg>
       <span class="wordmark__text"><span class="wm-life">Life</span><span class="wm-quest">Quest</span></span>
     </a>
-    <ul class="footer__nav"><li><a href="index.html">Home</a></li> <li><a href="quests.html">Quests</a></li> <li><a href="skills.html" aria-current="page">Skills</a></li> <li><a href="habits.html">Habits</a></li> <li><a href="dogs.html" aria-current="page">Dogs</a></li> <li><a href="prestige.html">Prestige</a></li> <li><a href="pricing.html">Pricing</a></li> <li><a href="pricing.html#data">Data</a></li> <li><a href="pricing.html#ages">Ages</a></li> <li><a href="index.html#waitlist">Waitlist</a></li> <li><a href="RESEARCH.md">Research</a></li></ul>
+    <ul class="footer__nav"><li><a href="index.html">Home</a></li> <li><a href="quests.html">Quests</a></li> <li><a href="skills.html" aria-current="page">Skills</a></li> <li><a href="habits.html">Habits</a></li> <li><a href="dogs.html" aria-current="page">Dogs</a></li> <li><a href="prestige.html">Prestige</a></li> <li><a href="pricing.html">Pricing</a></li> <li><a href="pricing.html#data">Data</a></li> <li><a href="pricing.html#ages">Ages</a></li> <li><a href="#waitlist">Waitlist</a></li> <li><a href="RESEARCH.md">Research</a></li></ul>
     <p>A concept from <a href="https://inteloasis.com/#/IdeaDetail?id=idea-22" rel="noopener" target="_blank">IntelOasis</a> by Charles Leone. Preview build: every player, figure, quest and trail shown is demo data. Device capabilities are real and linked to their sources. Prices and partnerships described here are planned, not live.</p>
-    <p class="fine">Third-party names describe planned compatibility only. <a href="RESEARCH.md">Research &amp; sources</a>. LifeQuest sells some data, only with your opt-in — off by default, and only on 18+ accounts. Under 18, selling stays off. <a href="pricing.html#ages">Ages and families</a>. <a href="pricing.html#data">How we talk about data</a>.</p>
+    <p class="fine">Third-party names describe planned compatibility only. <a href="RESEARCH.md">Research &amp; sources</a>. LifeQuest plans to sell some data, only if you opt in. Nothing is collected or sold yet. We show this because LifeQuest will collect sensitive data such as heart rate and location. What we plan to sell is only aggregated or de-identified statistics. We will never sell raw biometric, camera, audio, or precise location data about you. Off by default, and only on 18+ accounts. Under 18, selling stays off. <a href="pricing.html#ages">Ages and families</a>. <a href="pricing.html#data">How we talk about data</a>.</p>
   </div>
 </footer>
 <script src="app.js" defer></script>

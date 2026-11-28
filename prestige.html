@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="lifequest-build" content="r12-life-quest-multipage">
+<meta name="lifequest-build" content="r13-inner-scenes">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prestige — LifeQuest's 10,000-hour Master badge and a 1–10 ladder</title>
 <meta name="description" content="Mastery is a 10,000-hour badge. Prestige comes from XP and quest completion, with a maximum of 10 prestiges per root, so people branch into other trees. A demo ladder with colour evolution.">
@@ -12,6 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/art/hero-prestige.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="styles.css" as="style">
 <style>@font-face{font-family:"Cinzel";src:url(fonts/Cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono.woff2) format("woff2");font-weight:400 600;font-display:swap}
@@ -60,35 +61,41 @@
       <a href="pricing.html">Pricing</a>
     </nav>
     <div class="nav__cta">
-      <a class="btn btn--gold btn--sm" href="index.html#waitlist">Join the waitlist</a>
+      <a class="btn btn--gold btn--sm" href="#waitlist">Join the waitlist</a>
       <button class="nav__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><svg><use href="#u-menu"/></svg></button>
     </div>
   </div>
 </header>
 <main id="main">
-<section class="page-hero" aria-labelledby="page-title">
-  <div class="page-hero__world" aria-hidden="true"><div class="hw-rays"></div></div>
-  <div class="wrap">
-    <p class="hero__kicker"><span class="rune-l" aria-hidden="true"></span>Mastery and prestige<span class="rune-r" aria-hidden="true"></span></p>
+<section class="page-hero page-hero--art page-hero--slim" aria-labelledby="page-title">
+  <div class="page-hero__art" aria-hidden="true">
+    <img src="assets/art/hero-prestige.webp" width="800" height="450" alt="" fetchpriority="high">
+  </div>
+  <div class="wrap page-hero__copy">
+    <p class="hero__kicker"><span class="rune-l" aria-hidden="true"></span>Prestige<span class="rune-r" aria-hidden="true"></span></p>
     <h1 id="page-title">Ten thousand hours. <em>Then the colour changes.</em></h1>
-    <p class="hero__lede">Mastery is a 10,000-hour badge on a root — earned, not bought. Prestige is different: it comes from XP and from finishing quests, and you can take a root through it ten times. After the tenth, you branch into other trees.</p>
-    
+    <p class="hero__lede">Master is a badge you earn with verified hours. Prestige, up to ten times on a root, comes from XP and quests — not from buying a colour.</p>
   </div>
 </section>
-<section class="section" id="mastery" aria-labelledby="mastery-title">
+<section class="centerpiece" id="mastery" aria-labelledby="mastery-title">
   <div class="wrap">
-    <header class="section__head">
-      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>The 10,000-hour badge</p>
-      <h2 id="mastery-title" class="reveal">Master is a badge, <em>not a prestige.</em></h2>
-      <p class="section__lede reveal">It takes at least 10,000 verified hours in one root, about two hours a day for fourteen years. Hours stay on the tree when you prestige. Only roots can wear the badge, and only roots prestige.</p>
+        <header class="section__head section__head--compact">
+      <p class="eyebrow reveal is-in"><span class="eyebrow__rune"></span>The 10,000-hour badge</p>
+      <h2 id="mastery-title" class="reveal is-in">Master is a badge, <em>not a prestige.</em></h2>
+      <p class="section__lede reveal is-in">Hours stay on the tree when you prestige. Only roots can wear the badge, and only roots prestige.</p>
     </header>
-    <div class="master reveal">
+    <div class="ladder-lead is-in">
+      <h3>Prestige 1 to 10</h3>
+      <div class="tiers ladder10" id="tiers" role="radiogroup" aria-label="Prestige tiers 1 to 10"></div>
+      <p class="prest-rule">Ten is the cap on a single root. The colours are a planned evolution, shown here as a demo preview, not a live reward track.</p>
+    </div>
+    <div class="master reveal is-in">
       <div class="master__top">
         <div class="master__skill"><span class="crest crest--lg" id="masterCrest" style="--c:#f0a35e"><svg><use href="#i-cooking"/></svg></span><div><div class="master__name">Cooking</div><div class="master__sub mono">Level <span id="masterLvl">84</span> · Expert</div></div></div>
-        <div class="master__hours"><span class="mono" id="masterHours">0</span><span> / 10,000 h</span><span class="tag tag--demo">Demo</span></div>
+        <div class="master__hours"><span class="mono" id="masterHours">4,200</span><span> / 10,000 h</span><span class="tag tag--demo">Demo</span></div>
       </div>
       <div class="mbar" aria-hidden="true">
-        <div class="mbar__track"><div class="mbar__fill" id="mbarFill"></div></div>
+        <div class="mbar__track"><div class="mbar__fill" id="mbarFill" style="width:42%"></div></div>
         <div class="mbar__ticks">
           <span style="--x:0%"><b>Novice</b><i>0 h</i></span>
           <span style="--x:10%"><b>Journeyman</b><i>1,000 h</i></span>
@@ -99,18 +106,17 @@
       <p class="master__math"><span class="master__ladder">Novice 0 h · Journeyman 1,000 h · Expert 5,000 h · Master 10,000 h.</span> Hours are the honest unit. Levels run 1 to 99, front-loaded the way RuneScape's are, so the first wins come fast and every later level means more.</p>
     </div>
 
-    <div class="prestige reveal">
+    <div class="prestige reveal is-in">
       <div class="prestige__copy">
-        <h3>Prestige 1 to 10</h3>
         <p>Prestige comes from XP and quest completion, not from buying a colour. Each one keeps every hour and branch, gives the root crest a new colour, and starts the next climb. There is a maximum of ten prestiges on a root. After that, the game's invitation is to branch into other trees — not to grind the same crest forever. Pick a tier to preview its colour.</p>
       </div>
-      <div class="tiers ladder10" id="tiers" role="radiogroup" aria-label="Prestige tiers 1 to 10"></div>
-      <p class="prest-rule">Ten is the cap on a single root. The colours are a planned evolution, shown here as a demo preview, not a live reward track.</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="waitlist-page" aria-labelledby="wl-mini-title">
+
+
+<section class="section" id="waitlist" aria-labelledby="wl-mini-title">
   <div class="wrap">
     <header class="section__head">
       <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Waitlist</p>
@@ -138,9 +144,9 @@
       <svg class="sigil" viewBox="0 0 40 40" aria-hidden="true"><path class="sigil__frame" d="M20 2.5L36.5 20 20 37.5 3.5 20z"/><path class="sigil__tree" d="M20 11.5v17M20 17.5l-4.6-4.2M20 17.5l4.6-4.2M20 28.5l-4 2.6M20 28.5l4 2.6"/></svg>
       <span class="wordmark__text"><span class="wm-life">Life</span><span class="wm-quest">Quest</span></span>
     </a>
-    <ul class="footer__nav"><li><a href="index.html">Home</a></li> <li><a href="quests.html">Quests</a></li> <li><a href="skills.html">Skills</a></li> <li><a href="habits.html">Habits</a></li> <li><a href="dogs.html">Dogs</a></li> <li><a href="prestige.html" aria-current="page">Prestige</a></li> <li><a href="pricing.html">Pricing</a></li> <li><a href="pricing.html#data">Data</a></li> <li><a href="pricing.html#ages">Ages</a></li> <li><a href="index.html#waitlist">Waitlist</a></li> <li><a href="RESEARCH.md">Research</a></li></ul>
+    <ul class="footer__nav"><li><a href="index.html">Home</a></li> <li><a href="quests.html">Quests</a></li> <li><a href="skills.html">Skills</a></li> <li><a href="habits.html">Habits</a></li> <li><a href="dogs.html">Dogs</a></li> <li><a href="prestige.html" aria-current="page">Prestige</a></li> <li><a href="pricing.html">Pricing</a></li> <li><a href="pricing.html#data">Data</a></li> <li><a href="pricing.html#ages">Ages</a></li> <li><a href="#waitlist">Waitlist</a></li> <li><a href="RESEARCH.md">Research</a></li></ul>
     <p>A concept from <a href="https://inteloasis.com/#/IdeaDetail?id=idea-22" rel="noopener" target="_blank">IntelOasis</a> by Charles Leone. Preview build: every player, figure, quest and trail shown is demo data. Device capabilities are real and linked to their sources. Prices and partnerships described here are planned, not live.</p>
-    <p class="fine">Third-party names describe planned compatibility only. <a href="RESEARCH.md">Research &amp; sources</a>. LifeQuest sells some data, only with your opt-in — off by default, and only on 18+ accounts. Under 18, selling stays off. <a href="pricing.html#ages">Ages and families</a>. <a href="pricing.html#data">How we talk about data</a>.</p>
+    <p class="fine">Third-party names describe planned compatibility only. <a href="RESEARCH.md">Research &amp; sources</a>. LifeQuest plans to sell some data, only if you opt in. Nothing is collected or sold yet. We show this because LifeQuest will collect sensitive data such as heart rate and location. What we plan to sell is only aggregated or de-identified statistics. We will never sell raw biometric, camera, audio, or precise location data about you. Off by default, and only on 18+ accounts. Under 18, selling stays off. <a href="pricing.html#ages">Ages and families</a>. <a href="pricing.html#data">How we talk about data</a>.</p>
   </div>
 </footer>
 <script src="app.js" defer></script>

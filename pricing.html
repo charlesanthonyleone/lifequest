@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="lifequest-build" content="r12-life-quest-multipage">
+<meta name="lifequest-build" content="r13-inner-scenes">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pricing — LifeQuest planned tiers, Quest Energy, and a straight talk about data</title>
 <meta name="description" content="Planned prices, not live, and no checkout. Adventurer is free. Initiate, Champion, and a $70 lifetime base game are the current plan. Straight talk about selling data, and a GitHub Sponsors link.">
@@ -12,6 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/art/hero-pricing.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="styles.css" as="style">
 <style>@font-face{font-family:"Cinzel";src:url(fonts/Cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono.woff2) format("woff2");font-weight:400 600;font-display:swap}
@@ -60,24 +61,25 @@
       <a href="pricing.html" aria-current="page">Pricing</a>
     </nav>
     <div class="nav__cta">
-      <a class="btn btn--gold btn--sm" href="index.html#waitlist">Join the waitlist</a>
+      <a class="btn btn--gold btn--sm" href="#waitlist">Join the waitlist</a>
       <button class="nav__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><svg><use href="#u-menu"/></svg></button>
     </div>
   </div>
 </header>
 <main id="main">
-<section class="page-hero" aria-labelledby="page-title">
-  <div class="page-hero__world" aria-hidden="true"><div class="hw-rays"></div></div>
-  <div class="wrap">
-    <p class="hero__kicker"><span class="rune-l" aria-hidden="true"></span>Planned prices<span class="rune-r" aria-hidden="true"></span></p>
+<section class="page-hero page-hero--art page-hero--slim" aria-labelledby="page-title">
+  <div class="page-hero__art" aria-hidden="true">
+    <img src="assets/art/hero-pricing.webp" width="800" height="450" alt="" fetchpriority="high">
+  </div>
+  <div class="wrap page-hero__copy">
+    <p class="hero__kicker"><span class="rune-l" aria-hidden="true"></span>Pricing · planned<span class="rune-r" aria-hidden="true"></span></p>
     <h1 id="page-title">Play what you can, <em>pay when it costs us.</em></h1>
-    <p class="hero__lede">These are planned tiers, not live prices, and there is no checkout on this page. Adventurer is free for the parts that don't need a device. The paid tiers exist because storage, devices, and AI quests cost real money.</p>
-    
+    <p class="hero__lede">These tiers are planned, not a checkout. No prices here are live, and nothing is billed from this page.</p>
   </div>
 </section>
 <section class="section" id="plans" aria-labelledby="plans-title">
   <div class="wrap">
-    <header class="section__head">
+    <header class="section__head section__head--compact">
       <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Tiers · planned, not live</p>
       <h2 id="plans-title" class="reveal">Four ways in, <em>and Quest Energy on top.</em></h2>
       <p class="section__lede reveal">Nothing here can be purchased today. The names and numbers are the current plan, so you can see the shape of it.</p>
@@ -134,24 +136,24 @@
 
 <section class="section" id="data" aria-labelledby="data-title">
   <div class="wrap">
-    <div class="data-talk">
+        <div class="data-talk">
       <p class="eyebrow"><span class="eyebrow__rune"></span>Data, straight</p>
-      <p class="data-notice">NOTICE: We may sell your sensitive personal data.</p>
-      <h2 id="data-title">Yes, we sell data.</h2>
-      <p class="lead">LifeQuest sells some data, only with your opt-in. Selling is off by default, and the app works without it.</p>
+      <p class="data-notice">When LifeQuest launches, Texas law requires this notice: NOTICE: We may sell your sensitive personal data.</p>
+      <p>We show this because LifeQuest will collect sensitive data such as heart rate and location. What we plan to sell is only aggregated or de-identified statistics. We will never sell raw biometric, camera, audio, or precise location data about you.</p>
+      <h2 id="data-title">Yes, LifeQuest plans to sell some data, only if you opt in. <span class="planned-mark">Planned</span></h2>
+      <p class="lead">Nothing is collected or sold yet. Selling will be off by default, and the app will work without it.</p>
       <p>We offer that choice because the watches and glasses we work with already collect data and sell it. Pretending we wouldn't, while we still use those partners, would be fake purity.</p>
       <p>The goal we're building toward is our own LifeQuest glasses and watches, where that sale is not part of the deal. That takes a vast amount of money. All profits go first toward our own glasses and watches.</p>
       <p>Want those data-free devices, and data-free play, sooner? You can donate through GitHub Sponsors.</p>
-      <p><a class="sponsor" href="https://github.com/sponsors/charlesanthonyleone" rel="noopener" target="_blank">Sponsor · Donate</a></p>
+      <p><a class="sponsor" href="https://github.com/sponsors/charlesanthonyleone" rel="noopener" target="_blank">Support Charles on GitHub Sponsors</a></p>
+      <p class="fine">This goes to Charles personally and is not tax-deductible.</p>
       <p>Sorry it isn't perfect yet. This is a one-man hobby project.</p>
-      <p>Health and activity data is only ever shared with your clear opt-in consent, and you can see, export, or delete yours.</p>
-      <p>If you do opt in to a sale, we would sell only aggregated or de-identified statistics, never raw video, audio, location or biometric data from individuals, and only to vetted top US vendors under a written data agreement. The data agreement and the terms are in legal review. We are not writing legal terms on this page.</p>
+      <p>Health and activity data would only ever be shared with your clear opt-in consent, and you would be able to see, export, or delete yours.</p>
+      <p>If you do opt in to a sale, we plan to sell only aggregated or de-identified statistics, never raw biometric, camera, audio, or precise location data about you, and only to vetted US buyers under a written data agreement that bans re-identification and resale. The data agreement and the terms are in legal review. We are not writing legal terms on this page.</p>
       <p>Here is how we're designing the pipe — planned, not built. None of this is a claim that the live product already does it.</p>
       <ul class="tech">
-        <li>Encryption in transit and at rest, as the way the system is being designed.</li>
-        <li>Live video and audio processed on the device or in memory, then discarded. Raw footage is not stored.</li>
-        <li>Differential privacy, or similar noise, to scramble what a sale would contain, so it is a statistic, not a portrait of one person.</li>
-        <li>Short retention: we keep what we need to run the game, then we let it go.</li>
+        <li>Planned: encryption in transit and at rest, differential privacy for any statistics we sell, short retention with automatic deletion.</li>
+        <li>Live video and audio processed on the device or in memory, then discarded. Raw footage is not stored. That is the plan, not a live claim.</li>
         <li>You can see, export, or delete yours.</li>
       </ul>
             <p>Accounts are designed in three age tiers, and designed for COPPA compliance — not claimed as COPPA-certified. Under 13, parents register and manage the account with verifiable parental consent; kids' data is not sold; all-time mode and the camera are off; parents can see and delete the data. From 13 to 17, the full game is open, but data selling is permanently off and all-time mode is locked. At 18 and over, the opt-in sale is available, still off by default. The detail is in <a href="#ages">Ages and families</a>.</p>
@@ -197,7 +199,7 @@
   </div>
 </section>
 
-<section class="section" id="waitlist-page" aria-labelledby="wl-mini-title">
+<section class="section" id="waitlist" aria-labelledby="wl-mini-title">
   <div class="wrap">
     <header class="section__head">
       <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Waitlist</p>
@@ -225,9 +227,9 @@
       <svg class="sigil" viewBox="0 0 40 40" aria-hidden="true"><path class="sigil__frame" d="M20 2.5L36.5 20 20 37.5 3.5 20z"/><path class="sigil__tree" d="M20 11.5v17M20 17.5l-4.6-4.2M20 17.5l4.6-4.2M20 28.5l-4 2.6M20 28.5l4 2.6"/></svg>
       <span class="wordmark__text"><span class="wm-life">Life</span><span class="wm-quest">Quest</span></span>
     </a>
-    <ul class="footer__nav"><li><a href="index.html">Home</a></li> <li><a href="quests.html">Quests</a></li> <li><a href="skills.html">Skills</a></li> <li><a href="habits.html">Habits</a></li> <li><a href="dogs.html">Dogs</a></li> <li><a href="prestige.html">Prestige</a></li> <li><a href="pricing.html" aria-current="page">Pricing</a></li> <li><a href="pricing.html#data">Data</a></li> <li><a href="pricing.html#ages">Ages</a></li> <li><a href="index.html#waitlist">Waitlist</a></li> <li><a href="RESEARCH.md">Research</a></li></ul>
+    <ul class="footer__nav"><li><a href="index.html">Home</a></li> <li><a href="quests.html">Quests</a></li> <li><a href="skills.html">Skills</a></li> <li><a href="habits.html">Habits</a></li> <li><a href="dogs.html">Dogs</a></li> <li><a href="prestige.html">Prestige</a></li> <li><a href="pricing.html" aria-current="page">Pricing</a></li> <li><a href="pricing.html#data">Data</a></li> <li><a href="pricing.html#ages">Ages</a></li> <li><a href="#waitlist">Waitlist</a></li> <li><a href="RESEARCH.md">Research</a></li></ul>
     <p>A concept from <a href="https://inteloasis.com/#/IdeaDetail?id=idea-22" rel="noopener" target="_blank">IntelOasis</a> by Charles Leone. Preview build: every player, figure, quest and trail shown is demo data. Device capabilities are real and linked to their sources. Prices and partnerships described here are planned, not live.</p>
-    <p class="fine">Third-party names describe planned compatibility only. <a href="RESEARCH.md">Research &amp; sources</a>. LifeQuest sells some data, only with your opt-in — off by default, and only on 18+ accounts. Under 18, selling stays off. <a href="pricing.html#ages">Ages and families</a>. <a href="pricing.html#data">How we talk about data</a>.</p>
+    <p class="fine">Third-party names describe planned compatibility only. <a href="RESEARCH.md">Research &amp; sources</a>. LifeQuest plans to sell some data, only if you opt in. Nothing is collected or sold yet. We show this because LifeQuest will collect sensitive data such as heart rate and location. What we plan to sell is only aggregated or de-identified statistics. We will never sell raw biometric, camera, audio, or precise location data about you. Off by default, and only on 18+ accounts. Under 18, selling stays off. <a href="pricing.html#ages">Ages and families</a>. <a href="pricing.html#data">How we talk about data</a>.</p>
   </div>
 </footer>
 <script src="app.js" defer></script>
