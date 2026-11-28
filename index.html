@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="lifequest-build" content="r16-quiet-hero">
+<meta name="lifequest-build" content="r17-epic-restored">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LifeQuest — LIFE + QUEST. Lifing and questing.</title>
 <meta name="description" content="LIFE + QUEST. Lifing and questing. A skill system for real life. When LifeQuest launches, it starts with the phone in your pocket. Nothing is collected yet.">
@@ -26,18 +26,18 @@
 <link rel="preload" href="styles.css" as="style">
 
 <style>
-/* r16 first-paint: left title, painted vista, no wheel */
+/* r17 first-paint: left title, full-bleed living vista */
 .hero__vista{position:absolute;inset:0;background:#0a0c10 url(assets/art/hero-vista.webp) right center/cover no-repeat;overflow:hidden}
+.hero__life{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .hero__scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,12,.88) 0%,rgba(8,9,12,.62) 34%,rgba(8,9,12,.22) 58%,rgba(8,9,12,.28) 100%),linear-gradient(180deg,rgba(8,9,12,.28) 0%,transparent 28%,rgba(8,9,12,.55) 100%)}
 .hero__fog,.hero__shaft{position:absolute;inset:0;pointer-events:none}
-.page-home .hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(72vh,820px);padding:120px 0 100px;text-align:left}
+.page-home .hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(80vh,900px);padding:120px 0 100px;text-align:left}
 .page-home .hero__world{position:absolute;inset:0;z-index:0;pointer-events:none;background:#0a0c10}
 .page-home .hero__stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;max-width:720px;margin-left:0;margin-right:auto}
 .page-home .hero__stage::before{content:none}
 .page-home .hero__kicker{display:block;margin:0 0 12px;font:italic 400 16px/1.3 var(--serif);letter-spacing:.01em;text-transform:none;color:var(--gold2)}
 .page-home .hero__kicker .rune-l,.page-home .hero__kicker .rune-r{display:none}
 .page-home .hero__title,.page-home .hero__title--lq{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:.12em .22em;letter-spacing:-.035em;margin:0;text-align:left}
-.page-home .hero__title::before{display:none;content:none}
 .page-home .hero__title--lq .ht-life,.page-home .hero__title--lq .ht-quest{font-size:clamp(52px,9vw,108px);line-height:.9}
 .page-home .hero__title--lq .ht-plus{font-family:var(--serif);font-weight:400;font-size:clamp(36px,6vw,72px);color:var(--gold);text-shadow:0 0 24px rgba(232,184,108,.55);transform:translateY(-.08em)}
 .page-home .hero__lede,.page-home .hero__tag{margin:16px 0 0;max-width:38rem;text-align:left}
@@ -50,12 +50,12 @@
 .page-home .hero__facts{display:block;list-style:none;margin:28px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,226,190,.22);background:none;max-width:38rem;color:var(--muted);font:italic 400 16px/1.5 var(--serif);text-align:left}
 .page-home .hero__facts::before,.page-home .hero__facts::after{content:none;display:none}
 @media (max-width:640px){
-  .hero__vista{inset:0 0 auto 0;height:72px;background-image:url(assets/art/hero-vista-sm.webp);background-position:72% 30%}
-  .hero__vista::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 10%,#0a0910 100%);pointer-events:none}
-  .page-home .hero{min-height:0;padding:96px 0 80px}
+  .hero__vista{background-image:url(assets/art/hero-vista-sm.webp);background-position:72% center}
+  .page-home .hero{min-height:min(92vh,980px);padding:96px 0 80px}
   .page-home .hero__title--lq .ht-life,.page-home .hero__title--lq .ht-quest{font-size:clamp(44px,16vw,64px)}
   .page-home .hero__actions{flex-direction:column;align-items:stretch;gap:12px;width:100%}
   .page-home .gbtn{width:100%;max-width:340px}
+  .page-home .hero__scrim{background:linear-gradient(180deg,rgba(8,9,12,.35) 0%,rgba(8,9,12,.72) 42%,rgba(8,9,12,.86) 100%),linear-gradient(90deg,rgba(8,9,12,.55) 0%,rgba(8,9,12,.18) 100%)}
 }
 </style>
 <link rel="stylesheet" href="styles.css" media="print" onload="this.onload=null;this.media='all'">
@@ -115,9 +115,35 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__world" aria-hidden="true">
     <div class="hero__vista"></div>
+    <svg class="hero__life" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" focusable="false">
+      <defs>
+        <filter id="lqTreeGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="2.4" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g class="hero__treelight" filter="url(#lqTreeGlow)" fill="none" stroke="#f6de9a" stroke-linecap="round" stroke-linejoin="round">
+        <path class="hero__trunk" d="M1288 640 C1286 560, 1282 470, 1280 390"/>
+        <path class="hero__bough" d="M1280 500 C1242 470, 1210 430, 1188 390"/>
+        <path class="hero__bough" d="M1281 470 C1318 444, 1354 400, 1372 352"/>
+        <path class="hero__bough" d="M1280 430 C1250 400, 1228 360, 1216 322"/>
+        <path class="hero__bough" d="M1280 410 C1310 384, 1338 344, 1350 300"/>
+        <path class="hero__bough" d="M1280 370 C1262 338, 1250 300, 1246 268"/>
+        <path class="hero__bough" d="M1280 360 C1302 330, 1318 298, 1326 262"/>
+        <circle class="hero__node" cx="1188" cy="390" r="3.2"/>
+        <circle class="hero__node" cx="1372" cy="352" r="3.2"/>
+        <circle class="hero__node" cx="1216" cy="322" r="2.6"/>
+        <circle class="hero__node" cx="1350" cy="300" r="2.6"/>
+        <circle class="hero__node" cx="1246" cy="268" r="2.4"/>
+        <circle class="hero__node" cx="1326" cy="262" r="2.4"/>
+        <circle class="hero__node" cx="1280" cy="390" r="3.6"/>
+      </g>
+    </svg>
     <div class="hero__fog hero__fog--a"></div>
     <div class="hero__fog hero__fog--b"></div>
+    <div class="hero__fog hero__fog--c"></div>
     <div class="hero__shaft"></div>
+    <div class="hero__shaft hero__shaft--b"></div>
     <div class="hero__scrim"></div>
   </div>
   <div class="wrap hero__stage">

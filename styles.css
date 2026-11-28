@@ -2775,3 +2775,159 @@ p a,
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* === r17-epic-restored ===
+   Restore every r15 motion r16 cut, keep r16 copy/HUD/palettes,
+   and make the painted hero a living full-bleed scene. */
+
+/* Undo r16 motion kills */
+#lqSky, #lqDusk, .lq-herocv, .lq-trailcv{
+  display: block !important;
+}
+.page-home .ht::after{ display: block !important; }
+.page-home .ht{ animation: htIgnite 1.7s cubic-bezier(.2,.7,.3,1) 0s both !important; filter: none !important; }
+
+/* Full-bleed cinematic vista on every width — never a frieze */
+.page-home .hero{
+  min-height: min(80vh, 900px);
+  padding: 120px 0 100px;
+}
+.hero__vista{
+  position: absolute !important;
+  inset: 0 !important;
+  height: auto !important;
+  width: auto !important;
+  background: #0a0c10 url(assets/art/hero-vista.webp) right center / cover no-repeat !important;
+  overflow: hidden;
+  transform-origin: 70% 42%;
+  animation: lqVistaDrift 42s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.hero__vista::after{ content: none !important; display: none !important; }
+.hero__life{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+.lq-trailcv{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.hero__fog,
+.hero__shaft{ z-index: 3; }
+.hero__scrim{ z-index: 4; }
+.hero__fog--c{
+  position: absolute;
+  inset: -12% -12%;
+  pointer-events: none;
+  background: radial-gradient(42% 32% at 62% 40%, rgba(220,210,190,.14), transparent 70%);
+  animation: lqQuietFog 56s ease-in-out infinite alternate-reverse;
+  mix-blend-mode: screen;
+  z-index: 3;
+}
+.hero__shaft--b{
+  background: linear-gradient(100deg, transparent 44%, rgba(255,220,160,.07) 58%, transparent 70%);
+  animation: lqQuietShaft 22s ease-in-out infinite;
+  animation-delay: -7s;
+  mix-blend-mode: screen;
+  z-index: 3;
+}
+
+/* Skill-tree of light growing from the ridge */
+.hero__treelight{
+  transform-origin: 1280px 640px;
+  animation: lqTreeGrow 5.5s cubic-bezier(.2,.7,.2,1) 1.1s both;
+}
+.hero__trunk,
+.hero__bough{
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke: #f6de9a;
+  filter: drop-shadow(0 0 4px rgba(246,200,110,.85));
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  animation: lqBranchDraw 3.8s ease forwards;
+}
+.hero__trunk{ stroke-width: 2.4; animation-delay: 1.1s; }
+.hero__bough{ stroke-width: 1.35; }
+.hero__bough:nth-of-type(2){ animation-delay: 1.7s; }
+.hero__bough:nth-of-type(3){ animation-delay: 1.95s; }
+.hero__bough:nth-of-type(4){ animation-delay: 2.2s; }
+.hero__bough:nth-of-type(5){ animation-delay: 2.45s; }
+.hero__bough:nth-of-type(6){ animation-delay: 2.7s; }
+.hero__bough:nth-of-type(7){ animation-delay: 2.95s; }
+.hero__node{
+  fill: #fff3c8;
+  stroke: none;
+  opacity: 0;
+  animation: lqNodeLit .8s ease forwards;
+}
+.hero__node:nth-of-type(8){ animation-delay: 2.5s; }
+.hero__node:nth-of-type(9){ animation-delay: 2.7s; }
+.hero__node:nth-of-type(10){ animation-delay: 2.9s; }
+.hero__node:nth-of-type(11){ animation-delay: 3.1s; }
+.hero__node:nth-of-type(12){ animation-delay: 3.3s; }
+.hero__node:nth-of-type(13){ animation-delay: 3.5s; }
+.hero__node:nth-of-type(14){ animation-delay: 2.3s; }
+
+@keyframes lqVistaDrift{
+  0%{ transform: scale(1.05) translate3d(0,0,0); }
+  100%{ transform: scale(1.14) translate3d(-2.2%, 1.6%, 0); }
+}
+@keyframes lqTreeGrow{
+  0%{ opacity: 0; transform: scale(.82); }
+  28%{ opacity: 1; }
+  100%{ opacity: 1; transform: scale(1); }
+}
+@keyframes lqBranchDraw{
+  to{ stroke-dashoffset: 0; }
+}
+@keyframes lqNodeLit{
+  0%{ opacity: 0; transform: scale(.4); }
+  55%{ opacity: 1; transform: scale(1.35); }
+  100%{ opacity: .95; transform: scale(1); }
+}
+
+@media (max-width: 640px){
+  .hero__vista{
+    inset: 0 !important;
+    height: auto !important;
+    background-image: url(assets/art/hero-vista-sm.webp) !important;
+    background-position: 72% center !important;
+  }
+  .page-home .hero{
+    min-height: min(92vh, 980px);
+    padding: 96px 0 80px;
+  }
+  .page-home .hero__scrim{
+    background:
+      linear-gradient(180deg, rgba(8,9,12,.35) 0%, rgba(8,9,12,.72) 42%, rgba(8,9,12,.86) 100%),
+      linear-gradient(90deg, rgba(8,9,12,.55) 0%, rgba(8,9,12,.18) 100%);
+  }
+  .hero__treelight{ transform: translate(-4%, 6%) scale(.92); transform-origin: 1280px 640px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .hero__vista,
+  .hero__fog, .hero__fog--c,
+  .hero__shaft, .hero__shaft--b,
+  .hero__treelight, .hero__trunk, .hero__bough, .hero__node,
+  .page-home .ht{
+    animation: none !important;
+    transform: none !important;
+  }
+  .hero__trunk, .hero__bough{ stroke-dashoffset: 0; }
+  .hero__node{ opacity: .95; }
+}
+
+/* Keep the sheet glow that the level-up flare plays against */
+.sheet__glow{ display: block !important; }

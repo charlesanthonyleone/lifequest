@@ -1,3 +1,14 @@
+## r17 — epic motion restored, living painted hero
+
+Marker: `r17-epic-restored`.
+
+- Restores every animation r16 cut: site-wide starfield, hero bloom-star canvas, title light-sweep, first-view level-up bursts, XP chip bursts, and section rune-fog overlays. Taken back from r15 (`28ba5e1`).
+- The home hero stays a painted trail world (the centred sacred-geometry wheel stays gone — that was the AI tell), but it is full-bleed on desktop and mobile, with ken-burns on the painting, a path of light climbing the ridge, a skill-tree of light growing from the mountain, trail embers, fog and shafts. More alive than r15, not quieter.
+- r16's good parts stay: future-tense launch copy, slate/etched HUD, and stronger per-page palettes.
+- The three Charles-pending legal lines are unchanged.
+- Motion is not to be quieted or removed again without Charles's explicit OK.
+
+
 
 ## r16 — quiet hero, future-tense launch, etched HUD
 
