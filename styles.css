@@ -592,3 +592,6 @@ main>section{overflow-x:clip}
 }
 .sheet__who{min-width:0;flex:1}
 @media (max-width:640px){.sheet__name{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.sheet__name .tag{margin:0}}
+
+/* r11: hide the empty dashed toast frame at rest; keep the reserved height */
+.ach-slot::before{content:none;border:0;display:none;width:0;height:0}

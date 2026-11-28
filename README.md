@@ -80,3 +80,10 @@ Everything new lives in `motion.css` + `motion.js`. app.js injects motion.js aft
 - New mid-page layouts: Signals as a teal scrying-table HUD (sticky side console with vertical filter, rippling pool and radar sweep, 2-column cards at >=1100 px), Mastery prestige tiers as an ascending staircase of emblems, Guild quests as swaying hall banners.
 - Removed the unused Fraunces @font-face rules and font files.
 - Build marker: `<meta name="lifequest-build" content="r10-framed-tree-painted-scenes">`.
+
+## r11 notes
+- Replaced the carved horned-skull relief on the loot altar with a faceted amber gem in a geometric gold setting (no faces, skulls, figures or creatures). The basin rim is a chevron moulding, not letters.
+- Redrew the plinth rune bands: the repeating R-shaped AI glyphs were painted out and replaced with 12 distinct, hand-stroked Elder Futhark runes (Fehu, Thurisaz, Gebo, Ansuz, Sowilo, Tiwaz, Kenaz, Hagalaz, Othala, Naudiz, Dagaz, Wunjo) on both the teal watch plinth and the amber glasses plinth. The paint script is `tools/paint-plinth-runes.py`.
+- Replaced the portal's mushy repeating letter-like glyphs with a deliberate geometric chevron and diamond-lattice moulding. No faces or figures. The parchment map was already clean and was left unchanged.
+- The reserved `.ach-slot` keeps its height so the achievement toast cannot cover a badge, but the dashed empty rectangle is hidden at rest.
+- Build marker: `<meta name="lifequest-build" content="r11-faceless-altar-deliberate-runes">`.
