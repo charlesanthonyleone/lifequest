@@ -1,3 +1,15 @@
+## r19 — rooted in the Raven Stair
+
+Marker: `r19-rooted`.
+
+- The tree of light grows out of the painted pine at the top of the Raven Stair, with roots gripping the last steps. The living trail climbs those steps and ends at the same trunk. Motion from r17/r18 is fully kept.
+- The painting is pushed past generic generated oil: varied impasto, a distinctive copper-sienna palette-knife mark along the prow, and fewer repeating distant ranges. The ridge's name sits on the page as a small inscription.
+- Skills hours / level / branches are etched typographic marks in the copper inscription language, not rounded stat cards.
+- Habits lists are in the HTML so first paint already has their height. `p.hab-note` is pinned with a tight min-height and `contain: layout` — no tall empty well.
+- The previous hero tagline was an agent shortening of Charles's IntelOasis vision ("What if the best RPG you ever played was your own life — and every real thing you did made you more powerful?"). The page now uses the particular second half of that line: "Every real thing you do can make you more powerful."
+- The LEVEL UP flare rises larger above the character sheet as a hand-lettered inscription, instead of landing on "Demo adventurer."
+- The three Charles-decided legal lines and Lexora legal wording are unchanged.
+
 ## r18 — authored ridge, lede, and etched Skills demo
 
 Marker: `r18-authored`.

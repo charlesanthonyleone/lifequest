@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="lifequest-build" content="r18-authored">
+<meta name="lifequest-build" content="r19-rooted">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Habits — LifeQuest habit builder, tasks, and an optional day organizer</title>
 <meta name="description" content="An optional Habitica-like habit builder and task list for LifeQuest, with a day organizer you can turn on. Interactive demo: check off habits and XP ticks up. Stores nothing.">
@@ -215,7 +215,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;margin:0
 .wm-quest{font-style:normal;font-weight:800;color:var(--gold2);margin-left:1px;padding:0 2px 0 0}
 
 .hab-day{min-height:42px}
-.hab-note,.demo-note{min-height:110px}
+.hab-note,.demo-note{min-height:2.9em;contain:layout}
 .qbox__label{margin:0 0 6px}
 
 #hab{min-height:1547px}
@@ -249,16 +249,15 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;margin:0
 .page-skills,.page-dogs,.page-habits,.page-quests,.page-prestige,.page-pricing{background:var(--bg);color:var(--text)}
 
 /* r18-authored: reserve habit note; copper branch seals on first paint */
-.hab-note{margin:14px 0 0;font-size:13px;line-height:1.45;color:var(--dim);min-height:110px;box-sizing:border-box}
-@media (max-width:640px){.hab-note{margin:14px 0 0;font-size:13px;line-height:1.45;color:var(--dim);min-height:110px;box-sizing:border-box}}
+.hab-note{margin:14px 0 0;font-size:13px;line-height:1.45;color:var(--dim);min-height:2.9em;box-sizing:border-box;contain:layout}
+@media (max-width:640px){.hab-note{margin:14px 0 0;font-size:13px;line-height:1.45;color:var(--dim);min-height:4.4em;box-sizing:border-box;contain:layout}}
 .page-skills .tn__sock{border-radius:4px;background:linear-gradient(180deg,rgba(232,176,120,.16),rgba(80,40,18,.35));box-shadow:inset 0 0 0 1px rgba(232,184,108,.45),inset 0 0 0 3px rgba(20,10,6,.65);clip-path:polygon(6% 0,94% 0,100% 8%,100% 92%,94% 100%,6% 100%,0 92%,0 8%)}
 .page-skills .tn__ring{border-radius:0;clip-path:polygon(6% 0,94% 0,100% 8%,100% 92%,94% 100%,6% 100%,0 92%,0 8%)}
 
-/* r18: reserve habit lists so p.hab-note cannot be pushed after JS paint */
-.hab-list{display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0}
-#habHabits{min-height:364px}
-#habTasks{min-height:200px}
-@media (max-width:640px){#habHabits{min-height:464px}}
+/* r19: lists are in the HTML; contain them and pin the note. No tall well. */
+.hab-list{display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0;contain:layout style}
+#habHabits,#habTasks{min-height:0;contain:layout style}
+.hab-note{contain:layout}
 </style>
 <link rel="stylesheet" href="styles.css" media="print" onload="this.onload=null;this.media='all'">
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
@@ -331,9 +330,20 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;margin:0
           <div class="hab-xp"><strong id="habXP">40</strong> XP</div>
         </div>
         <p class="qbox__label">Habits</p>
-        <ul class="hab-list" id="habHabits"></ul>
+                <ul class="hab-list" id="habHabits">
+          <li class="hab-item"><button type="button" class="chk" data-kind="h" data-i="0" aria-pressed="false" aria-label="Check off Make the bed"></button><span class="hab-item__name">Make the bed</span><span class="hab-item__xp">+5 XP</span></li>
+          <li class="hab-item"><button type="button" class="chk" data-kind="h" data-i="1" aria-pressed="false" aria-label="Check off A short stretch after waking"></button><span class="hab-item__name">A short stretch after waking</span><span class="hab-item__xp">+8 XP</span></li>
+          <li class="hab-item is-done"><button type="button" class="chk" data-kind="h" data-i="2" aria-pressed="true" aria-label="Undo Write one line in the skill log">✓</button><span class="hab-item__name">Write one line in the skill log</span><span class="hab-item__xp">+10 XP</span></li>
+          <li class="hab-item"><button type="button" class="chk" data-kind="h" data-i="3" aria-pressed="false" aria-label="Check off A 20-minute walk or easy run"></button><span class="hab-item__name">A 20-minute walk or easy run</span><span class="hab-item__xp">+15 XP</span></li>
+          <li class="hab-item"><button type="button" class="chk" data-kind="h" data-i="4" aria-pressed="false" aria-label="Check off Cook dinner instead of ordering"></button><span class="hab-item__name">Cook dinner instead of ordering</span><span class="hab-item__xp">+15 XP</span></li>
+          <li class="hab-item"><button type="button" class="chk" data-kind="h" data-i="5" aria-pressed="false" aria-label="Check off Screens down 30 minutes before bed"></button><span class="hab-item__name">Screens down 30 minutes before bed</span><span class="hab-item__xp">+10 XP</span></li>
+        </ul>
         <p class="qbox__label" style="margin-top:16px">Tasks</p>
-        <ul class="hab-list" id="habTasks"></ul>
+                <ul class="hab-list" id="habTasks">
+          <li class="hab-item"><button type="button" class="chk" data-kind="t" data-i="0" aria-pressed="false" aria-label="Check off Answer two lingering messages"></button><span class="hab-item__name">Answer two lingering messages</span><span class="hab-item__xp">+8 XP</span></li>
+          <li class="hab-item"><button type="button" class="chk" data-kind="t" data-i="1" aria-pressed="false" aria-label="Check off Prep tomorrow's lunch"></button><span class="hab-item__name">Prep tomorrow's lunch</span><span class="hab-item__xp">+12 XP</span></li>
+          <li class="hab-item"><button type="button" class="chk" data-kind="t" data-i="2" aria-pressed="false" aria-label="Check off Book the dentist, finally"></button><span class="hab-item__name">Book the dentist, finally</span><span class="hab-item__xp">+10 XP</span></li>
+        </ul>
         <div class="hab-day">
           <button type="button" class="hab-tog" id="habDayTog" aria-pressed="false" aria-controls="habSlots">Optional day organizer · off</button>
           <div class="hab-slots" id="habSlots" hidden>

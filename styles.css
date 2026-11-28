@@ -1244,7 +1244,7 @@ html { scroll-behavior: auto; }
 /* Sheet sits tight under the hero; quest box follows */
 .page-home .hero {
   min-height: 0;
-  padding-bottom: 72px;
+  padding-bottom: 96px;
 }
 .section--sheet {
   padding-top: 28px;
@@ -1252,7 +1252,7 @@ html { scroll-behavior: auto; }
 }
 .section--qbox {
   padding-top: 12px;
-  padding-bottom: 72px;
+  padding-bottom: 96px;
 }
 .section--qbox .qbox {
   margin-top: 0;
@@ -3214,4 +3214,256 @@ p a,
 #habTasks{ min-height: 200px !important; }
 @media (max-width: 640px){
   #habHabits{ min-height: 464px !important; }
+}
+
+/* === r19-rooted ===
+   Tree of light rooted in the painted pine, Raven Stair inscription,
+   etched Skills hours/level/branches, pinned habits note (no well),
+   particular tagline, LEVEL UP flare rising above the sheet.
+   No motion is reduced. */
+
+/* —— Align the tree SVG with the painted vista (cover + same position) —— */
+.hero__life-slot{
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+.hero__life{
+  position: absolute !important;
+  inset: auto !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  height: 100% !important;
+  width: auto !important;
+  max-width: none !important;
+  aspect-ratio: 16 / 9;
+  display: block;
+}
+@media (max-width: 640px){
+  .hero__life{
+    right: auto !important;
+    left: 68% !important;
+    transform: translateX(-68%) !important;
+  }
+  /* vista stays at 68% (already in r18); do not switch to right, or the pine sits under the type */
+}
+
+/* Grow from the pine's trunk, never from a floating mid-slope origin */
+.hero__treelight{
+  transform-origin: 1210px 214px !important;
+}
+@media (max-width: 640px){
+  /* Do not set transform here — lqTreeGrow animates it.
+     Only pin the origin so r17 cannot unroot the tree. */
+  .hero__treelight{
+    transform-origin: 1210px 214px !important;
+  }
+}
+.hero__root{ stroke-width: 1.15; }
+.hero__bough.hero__root{ animation-delay: 1.25s; }
+.hero__bough.hero__root:nth-of-type(3){ animation-delay: 1.4s; }
+.hero__trunk, .hero__bough{ stroke-dasharray: 360; }
+.hero__node.hero__root-node{
+  fill: #ffe7a8;
+}
+
+/* Raven Stair — a small painting inscription, not a UI chip.
+   Placed on the dark cliff in the first fold (not at the hero's true bottom, which sits below 100vh). */
+.hero__place{
+  position: absolute;
+  right: 40px;
+  bottom: auto;
+  top: 74%;
+  z-index: 5;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  color: #f3e2c4;
+  text-align: right;
+  text-shadow: 0 1px 12px rgba(0,0,0,.85), 0 0 18px rgba(0,0,0,.45);
+}
+.hero__place span{
+  display: inline-block;
+  padding-top: 8px;
+  border-top: 1px solid rgba(243, 226, 196, .45);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(243, 226, 196, .82);
+}
+@media (max-width: 640px){
+  .hero__place{
+    right: 18px;
+    top: auto;
+    bottom: 96px;
+  }
+  .hero__place span{
+    font-size: 11px;
+    letter-spacing: .16em;
+  }
+}
+
+/* Skills trio: copper inscription, no rounded stat cards */
+.page-skills .nc__stats,
+.node-card .nc__stats,
+.nc__stats{
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  margin: 18px 0 4px;
+  padding: 12px 0 10px;
+  border: 0 !important;
+  border-top: 1px solid rgba(232,184,108,.4) !important;
+  border-bottom: 1px solid rgba(232,184,108,.4) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  clip-path: none !important;
+}
+.nc__stats div{
+  padding: 0 8px !important;
+  text-align: center;
+  background: none !important;
+  border-radius: 0 !important;
+}
+.nc__stats div + div{
+  border-left: 1px solid rgba(232,184,108,.22) !important;
+}
+.nc__stats b{
+  display: block;
+  font-family: var(--serif) !important;
+  font-style: italic;
+  font-weight: 400 !important;
+  font-size: 28px !important;
+  letter-spacing: .02em !important;
+  line-height: 1.05;
+  color: var(--gold2);
+  text-shadow: 0 0 12px rgba(232,184,108,.25);
+}
+.nc__stats span{
+  display: block;
+  margin-top: 5px;
+  font-family: var(--serif) !important;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 10.5px !important;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #c49a62;
+}
+
+/* Habits: pin the note, contain the lists, no tall empty well.
+   Lists are painted in the HTML so first paint already has their height. */
+#habHabits,
+#habTasks{
+  min-height: 0 !important;
+  contain: layout style;
+}
+.hab-list{
+  contain: layout style;
+}
+.hab-note{
+  margin: 14px 0 0 !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  min-height: 2.9em !important; /* two lines; not a 110px well */
+  height: auto !important;
+  box-sizing: border-box;
+  contain: layout;
+}
+@media (max-width: 640px){
+  .hab-note{
+    min-height: 4.4em !important; /* three lines at this size */
+  }
+}
+
+/* LEVEL UP: a large hand-lettered inscription that rises ABOVE the sheet */
+.section--sheet,
+.sheetwrap,
+.sheet{
+  overflow: visible !important;
+}
+.section--sheet{
+  position: relative;
+  z-index: 6; /* sit the flare above the leftover hero, under the sticky nav */
+}
+.sheet > .lq-bigup,
+body > .lq-bigup,
+.lq-bigup{
+  position: fixed !important;
+  left: var(--lq-x, 50%) !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: var(--lq-b, 48%) !important;
+  width: max-content;
+  max-width: 90vw;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+  color: #fff4d6;
+  pointer-events: none;
+  text-align: center;
+  transform: translate(-50%, 20%);
+  animation: lqFlareRise 2.7s cubic-bezier(.2,.8,.2,1) forwards !important;
+  z-index: 40;
+}
+.lq-bigup b{
+  display: block;
+  font-family: var(--serif) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  letter-spacing: .03em !important;
+  text-transform: none !important;
+  font-size: clamp(36px, 5vw, 72px) !important;
+  line-height: .9 !important;
+  color: #fff6d8;
+  text-shadow:
+    0 0 22px rgba(240,185,94,1),
+    0 0 64px rgba(240,150,60,.9),
+    0 3px 0 rgba(0,0,0,.45);
+}
+.lq-bigup small{
+  display: block;
+  margin-top: 8px;
+  font-family: var(--serif) !important;
+  font-style: italic;
+  font-size: clamp(13px, 1.5vw, 18px) !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  color: #f8dfa8;
+  text-shadow: 0 0 10px rgba(0,0,0,.9);
+}
+@keyframes lqFlareRise{
+  0%{ opacity: 0; transform: translate(-50%, 36%) scale(.78); filter: blur(10px) brightness(2.6); }
+  18%{ opacity: 1; transform: translate(-50%, 0%) scale(1.1); filter: blur(0) brightness(1.4); }
+  62%{ opacity: 1; transform: translate(-50%, -12%) scale(1); filter: none; }
+  100%{ opacity: 0; transform: translate(-50%, -28%) scale(1.05); filter: blur(4px) brightness(1.25); }
+}
+@media (max-width: 640px){
+  .lq-bigup, .sheet > .lq-bigup{
+    top: auto !important;
+    bottom: 100% !important;
+  }
+  .lq-bigup b{ font-size: clamp(36px, 12vw, 64px) !important; }
+}
+@media (prefers-reduced-motion: reduce){
+  .lq-bigup, .sheet > .lq-bigup{
+    animation: none !important;
+    opacity: 1;
+    filter: none;
+    transform: translate(-50%, -20%);
+  }
+  .hero__treelight{ transform: none !important; }
 }

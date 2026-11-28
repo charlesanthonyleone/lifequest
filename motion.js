@@ -317,15 +317,19 @@ await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield()
     const r = hero.getBoundingClientRect(); HW = r.width; HH = r.height;
     hc.width = HW * DPR; hc.height = HH * DPR; c2.setTransform(DPR, 0, 0, DPR, 0, 0);
     const n = small ? 14 : 30;
+    const artToHeroH = (ax, ay) => {
+      const ar = 16 / 9, pos = small ? .68 : 1;
+      let dw, dh;
+      if (HW / HH > ar) { dw = HW; dh = HW / ar; } else { dh = HH; dw = HH * ar; }
+      return [(HW - dw) * pos + ax / 1600 * dw, (HH - dh) * .5 + ay / 900 * dh];
+    };
     hs = Array.from({ length: n }, (_, i) => {
       const u = .08 + (i / (n - 1)) * .82 + rnd(-.04, .04);
-      const x0 = HW * (small ? .42 : .50), y0 = HH * .98;
-      const x1 = HW * (small ? .55 : .60), y1 = HH * .72;
-      const x2 = HW * (small ? .64 : .69), y2 = HH * .46;
-      const x3 = HW * (small ? .70 : .745), y3 = HH * .28;
+      const x0 = 500, y0 = 880, x1 = 780, y1 = 620, x2 = 1040, y2 = 380, x3 = 1210, y3 = 210;
       const it = 1 - u, s2 = u * u, r2 = it * it;
-      const x = r2 * it * x0 + 3 * r2 * u * x1 + 3 * it * s2 * x2 + s2 * u * x3 + rnd(-14, 14);
-      const y = r2 * it * y0 + 3 * r2 * u * y1 + 3 * it * s2 * y2 + s2 * u * y3 + rnd(-16, 10);
+      const ax = r2 * it * x0 + 3 * r2 * u * x1 + 3 * it * s2 * x2 + s2 * u * x3 + rnd(-14, 14);
+      const ay = r2 * it * y0 + 3 * r2 * u * y1 + 3 * it * s2 * y2 + s2 * u * y3 + rnd(-16, 10);
+      const [x, y] = artToHeroH(ax, ay);
       return { x, y, r: rnd(1.1, 2.2), p: rnd(0, 6.28), s: rnd(.5, 1.4), d: .15 + i / n * 1.3, hue: Math.random() < .28 ? "255,210,140" : "255,232,190" };
     });
   };
@@ -368,18 +372,21 @@ await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield()
     tw.appendChild(tc);
     const tx = tc.getContext("2d");
     let TW = 0, TH = 0, embers = [];
+    const artToHeroT = (ax, ay) => {
+      // map 1600x900 painting space through the same cover + position as the vista
+      const ar = 16 / 9, pos = small ? .68 : 1;
+      let dw, dh;
+      if (TW / TH > ar) { dw = TW; dh = TW / ar; } else { dh = TH; dw = TH * ar; }
+      const ox = (TW - dw) * pos, oy = (TH - dh) * .5;
+      return [ox + ax / 1600 * dw, oy + ay / 900 * dh];
+    };
     const trailAt = (u) => {
-      // roughly follows the painted ridge (right half of the frame)
-      const x0 = TW * (small ? .42 : .50), y0 = TH * .98;
-      const x1 = TW * (small ? .55 : .60), y1 = TH * .72;
-      const x2 = TW * (small ? .64 : .69), y2 = TH * .46;
-      const x3 = TW * (small ? .70 : .745), y3 = TH * .28;
-      const it = 1 - u, b = (a,c) => a * it + c * u;
-      // cubic-ish via two midpoints
+      // climbs the painted stair and ends at the pine, where the tree of light is rooted
+      const x0 = 500, y0 = 880, x1 = 780, y1 = 620, x2 = 1040, y2 = 380, x3 = 1210, y3 = 210;
       const s = u * u, r = (1 - u) * (1 - u);
-      const x = r * (1-u) * x0 + 3 * r * u * x1 + 3 * (1-u) * s * x2 + s * u * x3;
-      const y = r * (1-u) * y0 + 3 * r * u * y1 + 3 * (1-u) * s * y2 + s * u * y3;
-      return [x, y];
+      const ax = r * (1-u) * x0 + 3 * r * u * x1 + 3 * (1-u) * s * x2 + s * u * x3;
+      const ay = r * (1-u) * y0 + 3 * r * u * y1 + 3 * (1-u) * s * y2 + s * u * y3;
+      return artToHeroT(ax, ay);
     };
     const layoutT = () => {
       const r = hero.getBoundingClientRect();
@@ -447,8 +454,13 @@ await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield()
         burst(cx, cy, "#ffd98a", small ? 26 : 40, small ? 110 : 160);
         setTimeout(() => burst(cx, cy, "#8fd2ee", small ? 12 : 18, small ? 70 : 100), 140);
         const up = document.createElement("div"); up.className = "lq-bigup"; up.setAttribute("aria-hidden", "true");
-        up.innerHTML = "<b>Level up</b><small>Cooking · demo</small>"; sh.append(up);
-        setTimeout(() => up.remove(), 2600);
+        up.innerHTML = "<b>Level up</b><small>Cooking · demo</small>";
+        const sheetEl = document.querySelector(".sheet") || sh;
+        const rr = sheetEl.getBoundingClientRect();
+        up.style.setProperty("--lq-x", (rr.left + rr.width / 2) + "px");
+        up.style.setProperty("--lq-b", Math.max(16, innerHeight - rr.top + 14) + "px");
+        document.body.append(up);
+        setTimeout(() => up.remove(), 2700);
       }, 350);
     }, { threshold: [0, .5, 1] }).observe(sh);
   }

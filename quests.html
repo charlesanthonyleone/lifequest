@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="lifequest-build" content="r18-authored">
+<meta name="lifequest-build" content="r19-rooted">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quests — LifeQuest personal, self-made, and weekly quests</title>
 <meta name="description" content="The AI learns what you enjoy and want to improve, then gives personal quests. Self-made quests are free. AI quests use credits; re-rolls are free. Anti-burnout by design. Includes a live local quest box demo.">
@@ -215,7 +215,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;margin:0
 .wm-quest{font-style:normal;font-weight:800;color:var(--gold2);margin-left:1px;padding:0 2px 0 0}
 
 .hab-day{min-height:42px}
-.hab-note,.demo-note{min-height:110px}
+.hab-note,.demo-note{min-height:2.9em;contain:layout}
 .qbox__label{margin:0 0 6px}
 
 #hab{min-height:1547px}
@@ -249,16 +249,15 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;margin:0
 .page-skills,.page-dogs,.page-habits,.page-quests,.page-prestige,.page-pricing{background:var(--bg);color:var(--text)}
 
 /* r18-authored: reserve habit note; copper branch seals on first paint */
-.hab-note{margin:14px 0 0;font-size:13px;line-height:1.45;color:var(--dim);min-height:110px;box-sizing:border-box}
-@media (max-width:640px){.hab-note{margin:14px 0 0;font-size:13px;line-height:1.45;color:var(--dim);min-height:110px;box-sizing:border-box}}
+.hab-note{margin:14px 0 0;font-size:13px;line-height:1.45;color:var(--dim);min-height:2.9em;box-sizing:border-box;contain:layout}
+@media (max-width:640px){.hab-note{margin:14px 0 0;font-size:13px;line-height:1.45;color:var(--dim);min-height:4.4em;box-sizing:border-box;contain:layout}}
 .page-skills .tn__sock{border-radius:4px;background:linear-gradient(180deg,rgba(232,176,120,.16),rgba(80,40,18,.35));box-shadow:inset 0 0 0 1px rgba(232,184,108,.45),inset 0 0 0 3px rgba(20,10,6,.65);clip-path:polygon(6% 0,94% 0,100% 8%,100% 92%,94% 100%,6% 100%,0 92%,0 8%)}
 .page-skills .tn__ring{border-radius:0;clip-path:polygon(6% 0,94% 0,100% 8%,100% 92%,94% 100%,6% 100%,0 92%,0 8%)}
 
-/* r18: reserve habit lists so p.hab-note cannot be pushed after JS paint */
-.hab-list{display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0}
-#habHabits{min-height:364px}
-#habTasks{min-height:200px}
-@media (max-width:640px){#habHabits{min-height:464px}}
+/* r19: lists are in the HTML; contain them and pin the note. No tall well. */
+.hab-list{display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0;contain:layout style}
+#habHabits,#habTasks{min-height:0;contain:layout style}
+.hab-note{contain:layout}
 </style>
 <link rel="stylesheet" href="styles.css" media="print" onload="this.onload=null;this.media='all'">
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
