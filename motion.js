@@ -562,3 +562,24 @@ if (window.LQGate) $$(".col-card,.device,.pcard,.master,.tree-demo,.prestige,.sh
 const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "motion.css";
 css.onload = () => requestAnimationFrame(() => setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 1)))(start, { timeout: 1000 }), 0)); document.head.append(css);
 })();
+
+/* r14: living scenes — tree grows, ladder ignites, once, when they enter view */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const once = (el, cls) => {
+    if (!el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { el.classList.add(cls); io.disconnect(); }
+    }, { threshold: 0.15 });
+    io.observe(el);
+  };
+  once(document.getElementById("play"), "is-growing");
+  once(document.querySelector(".ladder10, #tiers"), "is-lit");
+})();
+
+/* r14: start hero-art drift only after load, so late CSS cannot retrigger LCP */
+addEventListener("load", () => {
+  requestAnimationFrame(() => {
+    document.querySelectorAll(".page-hero__art").forEach(el => el.classList.add("is-live"));
+  });
+});

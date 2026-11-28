@@ -1,8 +1,18 @@
-# LifeQuest (multi-page preview, r13)
+# LifeQuest (multi-page preview, r14)
 Static site: index.html + styles.css + app.js + fonts/ (self-hosted Cinzel, Inter, Geist Mono) + assets/favicon.svg.
 Run: `python3 -m http.server 8765 --bind 127.0.0.1 -d /workspace/lifequest` → http://127.0.0.1:8765/
-Screenshots: `python3 shot.py` → /workspace/qualor-lifequest/r13/
+Screenshots: `python3 shot.py` → /workspace/qualor-lifequest/r14/
 Research & sources: RESEARCH.md. Not published or pushed anywhere. All player data is demo.
+
+## r14 — sheet first, fast readable scroll
+- Marker: `r14-sheet-first-fast-scroll`.
+- Home order: LIFE hero, then the character sheet directly under it, then the quest box.
+- The hero no longer fills the viewport, so the sheet can sit up top. The scroll cue jumps instantly to `#sheet` (no slow CSS smooth-scroll). `html { scroll-behavior: auto }` sitewide. No scroll-jacking, snap, or pinning.
+- Scroll-reveal is sitewide: no blur, no 3D rotate, no long fade. Text stays at full opacity. Any slide is ≤200ms with an 8px offset, and it triggers as soon as (or just before) the content enters the viewport (`threshold: 0`, expanded `rootMargin`). Stagger delays are gone. Epic motion stays on backgrounds and art.
+- Qualor r13 follow-ups: inner pages inline a small critical CSS for the header and hero shell, then load `styles.css` non-blocking (same print/onload pattern as home). Hero paintings are CSS backgrounds, so the H1 can be LCP. Skills reserves height on `#play .tree-demo__body` and `.tree-panel__tools`. `dogs.html` footer no longer marks Skills as the current page.
+- Visual direction (Charles): less of the AI-template look — no eyebrow-rune + gradient-italic heading recipe, no pill nav, no glassy 3-up card grids or five equal gate cards. Home uses painted story bands and a typographic page index. Titles use solid typographic italics. Scene motion (drifting hero paintings, light shafts, the tree growing, the prestige ladder igniting) lives on the art and interfaces, not on the text. Reduced motion still turns those off.
+
+- Unchanged pending decision: COPPA age tiers, “All profits go first toward our own glasses and watches,” and “Almost every app is listening at all times.”
 
 ## r13 — inner scenes, trailer home, Lexora copy
 - Marker: `r13-inner-scenes` on every page.

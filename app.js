@@ -803,17 +803,28 @@ const io = new IntersectionObserver(es => es.forEach(en => {
   if (!en.isIntersecting) return;
   const el = en.target, g = el.closest(GROUP);
   if (!g) { showEl(el); return; }
-  let i = 0;
-  $$(":scope > .reveal", g).forEach(s => { if (s.getBoundingClientRect().top < innerHeight * 1.15) showEl(s, 70 * i++); });
+  $$(":scope > .reveal", g).forEach(s => showEl(s));
   showEl(el);
-}), { threshold: .14, rootMargin: "0px 0px -6% 0px" });
+}), { threshold: 0, rootMargin: "80px 0px 30% 0px" });
 $$(".reveal").forEach(el => io.observe(el));
 // late content (badges wait for the icon sprite) must reveal too
 const seen = new WeakSet($$(".reveal"));
-new MutationObserver(() => $$(".reveal:not(.is-in)").forEach(el => { if (!seen.has(el)) { seen.add(el); io.observe(el); const g = el.parentElement; if (g && g.matches(".badges")) el.style.transitionDelay = ([...g.children].indexOf(el) % 4) * 70 + "ms"; } })).observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
+new MutationObserver(() => $$(".reveal:not(.is-in)").forEach(el => { if (!seen.has(el)) { seen.add(el); io.observe(el); const g = el.parentElement; if (g && g.matches(".badges")) el.style.transitionDelay = "0ms"; } })).observe(document.querySelector("main") || document.body, { childList: true, subtree: true });
 // stagger siblings
-$$(".steps,.signals,.badges,.collections,.phases,.promises,.quests").forEach(g => $$(".reveal", g).forEach((el, i) => el.style.transitionDelay = (i % 4) * 70 + "ms"));
+$$(".steps,.signals,.badges,.collections,.phases,.promises,.quests").forEach(g => $$(".reveal", g).forEach(el => el.style.transitionDelay = "0ms"));
 
+
+
+/* r14: scroll cue jumps instantly to the next section */
+$$("a.hero__scroll").forEach(a => a.addEventListener("click", e => {
+  const id = (a.getAttribute("href") || "").replace("#", "");
+  const t = id && document.getElementById(id);
+  if (!t) return;
+  e.preventDefault();
+  const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const y = t.getBoundingClientRect().top + window.scrollY - pad;
+  window.scrollTo(0, Math.max(0, y));
+}));
 
 // motion layer, loaded only after everything above is built
 const loadMotion = () => { const ms = document.createElement("script"); ms.src = "motion.js"; ms.async = true; document.body.append(ms); };
