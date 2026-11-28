@@ -1,3 +1,13 @@
+
+## r15 — studio inner pages, CLS locks, phone-first launch
+
+Marker: `r15-studio-inner`.
+
+- Skills and Dogs first-fold geometry is reserved with exact heights (not min-height alone), including `.roots`, `.tree-panel__bar`, `#tree`, `#dogTree`, so the deferred stylesheet and the demo-tree paint cannot shift layout.
+- Inner pages below the hero are restyled as studio composition: painted section scenes, asymmetric typography, no chip/bubble/card grids, etched waitlist and quest-box controls, and a richer palette per page drawn from each painting.
+- Launch path is phone-first: "Start with your phone" on home (under the character sheet) and on pricing (free tier). Rollout is Phone now, then Watches and wearables, then Glasses, then Game apps/add-ons, labelled "coming with time."
+- The three Charles-pending lines and the legal data copy are unchanged.
+
 # LifeQuest (multi-page preview, r14)
 Static site: index.html + styles.css + app.js + fonts/ (self-hosted Cinzel, Inter, Geist Mono) + assets/favicon.svg.
 Run: `python3 -m http.server 8765 --bind 127.0.0.1 -d /workspace/lifequest` → http://127.0.0.1:8765/
@@ -5,7 +15,7 @@ Screenshots: `python3 shot.py` → /workspace/qualor-lifequest/r14/
 Research & sources: RESEARCH.md. Not published or pushed anywhere. All player data is demo.
 
 ## r14 — sheet first, fast readable scroll
-- Marker: `r14-sheet-first-fast-scroll`.
+- Marker: `r15-studio-inner`.
 - Home order: LIFE hero, then the character sheet directly under it, then the quest box.
 - The hero no longer fills the viewport, so the sheet can sit up top. The scroll cue jumps instantly to `#sheet` (no slow CSS smooth-scroll). `html { scroll-behavior: auto }` sitewide. No scroll-jacking, snap, or pinning.
 - Scroll-reveal is sitewide: no blur, no 3D rotate, no long fade. Text stays at full opacity. Any slide is ≤200ms with an 8px offset, and it triggers as soon as (or just before) the content enters the viewport (`threshold: 0`, expanded `rootMargin`). Stagger delays are gone. Epic motion stays on backgrounds and art.

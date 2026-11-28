@@ -2,21 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="lifequest-build" content="r14-sheet-first-fast-scroll">
+<meta name="lifequest-build" content="r15-studio-inner">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LifeQuest — LIFE + QUEST. Lifing and questing.</title>
-<meta name="description" content="LIFE + QUEST. Lifing and questing. A skill system for real life, with a live quest box demo, verified by the devices you already own.">
+<meta name="description" content="LIFE + QUEST. Lifing and questing. A skill system for real life. It starts with the phone in your pocket. Walking, running, sleep and more from Apple Health and Health Connect.">
 <meta name="theme-color" content="#0a0910">
 <meta property="og:title" content="LifeQuest — The best RPG you'll ever play is your own life">
-<meta property="og:description" content="A skill system for real life. It begins with a watch, and a pair of glasses. Master takes 10,000 hours. Then you prestige.">
+<meta property="og:description" content="A skill system for real life. It starts with your phone. Watches, glasses, and game apps come with time. Master takes 10,000 hours. Then you prestige.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="LifeQuest wordmark with a watch and a pair of glasses on a dark gold field.">
+<meta property="og:image:alt" content="LifeQuest wordmark on a dark gold field.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LifeQuest — The best RPG you'll ever play is your own life">
-<meta name="twitter:description" content="A skill system for real life, beginning with a watch and a pair of glasses.">
+<meta name="twitter:description" content="A skill system for real life, starting with the phone in your pocket.">
 <meta name="twitter:image" content="assets/og.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
@@ -145,6 +145,31 @@
 
 
 
+
+<!-- START WITH YOUR PHONE -->
+<section class="section section--phone" id="start-phone" aria-labelledby="phone-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal is-in">The launch path</p>
+      <h2 id="phone-title" class="reveal is-in">Start with your phone.</h2>
+      <p class="section__lede reveal is-in">LifeQuest starts with the phone in your pocket. That is the easy, real path on day one — not a watch, and not a pair of glasses.</p>
+    </header>
+    <div class="phone-path">
+      <div class="phone-path__now">
+        <h3>Phone, now.</h3>
+        <p>Walking, running, steps, distance, hikes and flights climbed, workouts and sleep come from the phone you already carry, through Apple Health (HealthKit) and Health Connect on Android.</p>
+        <p>Trail routes can use GPS if you opt in. Health and activity data would only ever be shared with your clear opt-in consent, and you would be able to see, export, or delete yours. Nothing is collected yet.</p>
+      </div>
+      <ol class="rollout" aria-label="What comes with time">
+        <li class="is-now"><span class="rollout__n">1</span><span class="rollout__name">Phone</span><span class="rollout__when">Now</span></li>
+        <li><span class="rollout__n">2</span><span class="rollout__name">Watches and wearables</span><span class="rollout__when">Coming with time</span></li>
+        <li><span class="rollout__n">3</span><span class="rollout__name">Glasses</span><span class="rollout__when">Coming with time</span></li>
+        <li><span class="rollout__n">4</span><span class="rollout__name">Game apps and add-ons</span><span class="rollout__when">Coming with time</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <!-- QUEST BOX -->
 <section class="section section--qbox" id="quest-demo" aria-labelledby="qbox-heading">
   <div class="wrap">
@@ -156,11 +181,11 @@
   <div class="qbox__rules" role="group" aria-label="Quest rules">
     <p class="qbox__label">Rules</p>
     <div class="qbox__chips" id="qboxChips">
-      <button type="button" class="qchip" aria-pressed="false" data-rule="public">only public places</button>
-      <button type="button" class="qchip" aria-pressed="false" data-rule="digital">only digital</button>
-      <button type="button" class="qchip" aria-pressed="false" data-rule="wow">only WoW Forever</button>
-      <button type="button" class="qchip" aria-pressed="false" data-rule="running">only running</button>
-      <button type="button" class="qchip" aria-pressed="false" data-rule="cooking">only cooking</button>
+      <button type="button" class="qchip qrule" aria-pressed="false" data-rule="public">only public places</button>
+      <button type="button" class="qchip qrule" aria-pressed="false" data-rule="digital">only digital</button>
+      <button type="button" class="qchip qrule" aria-pressed="false" data-rule="wow">only WoW Forever</button>
+      <button type="button" class="qchip qrule" aria-pressed="false" data-rule="running">only running</button>
+      <button type="button" class="qchip qrule" aria-pressed="false" data-rule="cooking">only cooking</button>
     </div>
     <label class="qbox__custom"><span>Your own rule (optional)</span>
       <input type="text" id="qboxText" placeholder="e.g. under 30 minutes, no special equipment" autocomplete="off">
@@ -270,9 +295,9 @@
 <section class="section section--tint" id="flagships" aria-labelledby="flag-title">
   <div class="wrap">
     <header class="section__head">
-      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>The two flagships</p>
-      <h2 id="flag-title" class="reveal">It begins with a watch, <em>and a pair of glasses.</em></h2>
-      <p class="section__lede reveal">These are the two devices LifeQuest is built around first. The watch already judges the body — every physical skill a modern watch can see. The glasses, coming next, watch you cook and read, and slowly raise the challenge until you can do the work without the list in front of you.</p>
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>What comes with time</p>
+      <h2 id="flag-title" class="reveal">The phone is first. <em>Watches and glasses come with time.</em></h2>
+      <p class="section__lede reveal">Day one is the phone you already carry — HealthKit and Health Connect, with GPS routes for trails if you opt in. Watches and wearables, then glasses, then game apps and add-ons, arrive later. The two devices below are that later chapter, not the start.</p>
     </header>
 
     <div class="devices">
@@ -285,9 +310,9 @@
         </div>
         <div class="device__head">
           <h3>The Watch</h3>
-          <span class="tag status status--live">Sensors work today</span>
+          <span class="tag status status--next">Coming with time</span>
         </div>
-        <p class="device__lede">It judges physical skill with the sensors watches already ship: GPS, heart, recovery and sleep. One metric is a journal. Several that agree become a verified session.</p>
+        <p class="device__lede">When wearables arrive, they can judge physical skill with the sensors watches already ship: GPS, heart, recovery and sleep. One metric is a journal. Several that agree become a verified session. Until then, the same kinds of activity start on the phone.</p>
         <button type="button" class="device__tog" aria-expanded="false"><span>See what it judges</span><svg class="ic"><use href="#u-chev"/></svg></button>
         <div class="device__groups">
           <div class="dgroup">
@@ -317,7 +342,7 @@
         </div>
         <div class="device__head">
           <h3>The Glasses</h3>
-          <span class="tag status status--next">Coming next</span>
+          <span class="tag status status--next">Coming with time</span>
         </div>
         <p class="device__lede">A private display in the lens can hide the list, cue the next step, and quiz you when you're done. The camera can look at a plate or a page — as one piece of evidence, never as proof on its own.</p>
         <button type="button" class="device__tog" aria-expanded="false"><span>See what it cooks and reads</span><svg class="ic"><use href="#u-chev"/></svg></button>
@@ -388,7 +413,7 @@
             <option>Cooking</option><option>Running</option><option>Reading</option><option>Coding</option><option>Music</option><option>Languages</option><option>Climbing</option><option>Swimming</option><option>Mindfulness</option><option>Gardening</option><option>Art</option><option>Community</option><option>Something else</option>
           </select>
         </label>
-        <button class="btn btn--gold" type="submit">Enlist · Join the waitlist</button>
+        <button class="btn btn--etch" type="submit">Enlist · Join the waitlist</button>
       </form>
       <p class="wl-msg" id="wlMsg" role="status"></p>
       <p class="fine center">Preview only: this form stores and sends nothing yet. The real waitlist opens once the backend exists. Accounts are designed in three age tiers, <a href="pricing.html#ages">designed for COPPA compliance</a>.</p>
