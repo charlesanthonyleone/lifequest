@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="lifequest-build" content="r12-life-quest-multipage">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prestige — LifeQuest's 10,000-hour Master badge and a 1–10 ladder</title>
+<meta name="description" content="Mastery is a 10,000-hour badge. Prestige comes from XP and quest completion, with a maximum of 10 prestiges per root, so people branch into other trees. A demo ladder with colour evolution.">
+<meta name="theme-color" content="#0a0910">
+<meta property="og:title" content="Prestige — LifeQuest's 10,000-hour Master badge and a 1–10 ladder">
+<meta property="og:description" content="Mastery is a 10,000-hour badge. Prestige comes from XP and quest completion, with a maximum of 10 prestiges per root, so people branch into other trees. A demo ladder with colour evolution.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="styles.css" as="style">
+<style>@font-face{font-family:"Cinzel";src:url(fonts/Cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{--bg:#0a0910;--bg2:#0f0d15;--text:#f4ede3;--gold:#e8b86c;--gold2:#f8dfa8}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-prestige">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e2b0"/><stop offset=".55" stop-color="#e3ae5f"/><stop offset="1" stop-color="#a8702f"/></linearGradient>
+<linearGradient id="gGoldM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".35" stop-color="#e8b458"/><stop offset=".65" stop-color="#a8681c"/><stop offset="1" stop-color="#f4d081"/></linearGradient>
+<symbol id="i-cooking" viewBox="0 0 24 24"><path d="M4 11.5h16v2.5a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2.5 11.5H4M20 11.5h1.5"/><path d="M9 3.8c-.9 1.1.9 1.9 0 3.4M12 3c-.9 1.1.9 1.9 0 3.4M15 3.8c-.9 1.1.9 1.9 0 3.4"/></symbol>
+<symbol id="i-baking" viewBox="0 0 24 24"><path d="M4.5 13.5c0-4 3.4-7 7.5-7s7.5 3 7.5 7v1.5a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/><path d="M8.5 10.5l1.5 2M12 9.5v2.6M15.5 10.5l-1.5 2"/><path d="M6 20h12"/></symbol>
+<symbol id="i-running" viewBox="0 0 24 24"><path d="M3 16.8h12.6a5 5 0 0 0 5-5c0-.6-.4-1.1-1-1.2l-4.2-.7-2.6-3.7-2.6 1.3.8 2.6-4 1.6-3 .4c-.6.1-1 .6-1 1.2z"/><path d="M3 20h17.5"/><path d="M5.5 7.5h3.5M3 4.8h4.5"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.3l11-2.1v12.6"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.4" cy="15.8" r="2.6"/><path d="M9 9.2l11-2.1"/></symbol>
+<symbol id="i-coding" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4l-3.2 16"/></symbol>
+<symbol id="i-reading" viewBox="0 0 24 24"><path d="M12 6.2C10 4.6 7 4.1 3.5 4.6v13.6c3.5-.5 6.5 0 8.5 1.6 2-1.6 5-2.1 8.5-1.6V4.6C17 4.1 14 4.6 12 6.2z"/><path d="M12 6.2v13.6"/></symbol>
+<symbol id="i-language" viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.8 5.8 6 7.2M10 5c-.7 3.5-3 6.3-6.5 7.8"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/></symbol>
+<symbol id="u-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="u-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+<symbol id="u-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="wordmark" href="index.html" aria-label="LifeQuest home">
+      <svg class="sigil" viewBox="0 0 40 40" aria-hidden="true">
+        <path class="sigil__frame" d="M20 2.5L36.5 20 20 37.5 3.5 20z"/>
+        <path class="sigil__frame sigil__frame--inner" d="M20 7L32 20 20 33 8 20z"/>
+        <path class="sigil__tree" d="M20 11.5v17M20 17.5l-4.6-4.2M20 17.5l4.6-4.2M20 21.5l-3.2-2.2M20 21.5l3.2-2.2M20 28.5l-4 2.6M20 28.5l4 2.6"/>
+        <circle class="sigil__node" cx="20" cy="10.6" r="1.6"/><circle class="sigil__node" cx="15" cy="12.9" r="1.1"/><circle class="sigil__node" cx="25" cy="12.9" r="1.1"/>
+      </svg>
+      <span class="wordmark__text"><span class="wm-life">Life</span><span class="wm-quest">Quest</span></span>
+    </a>
+        <nav class="nav__links" id="navlinks" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="quests.html">Quests</a>
+      <a href="skills.html">Skills</a>
+      <a href="habits.html">Habits</a>
+      <a href="dogs.html">Dogs</a>
+      <a href="prestige.html" aria-current="page">Prestige</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--gold btn--sm" href="index.html#waitlist">Join the waitlist</a>
+      <button class="nav__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><svg><use href="#u-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="page-hero__world" aria-hidden="true"><div class="hw-rays"></div></div>
+  <div class="wrap">
+    <p class="hero__kicker"><span class="rune-l" aria-hidden="true"></span>Mastery and prestige<span class="rune-r" aria-hidden="true"></span></p>
+    <h1 id="page-title">Ten thousand hours. <em>Then the colour changes.</em></h1>
+    <p class="hero__lede">Mastery is a 10,000-hour badge on a root — earned, not bought. Prestige is different: it comes from XP and from finishing quests, and you can take a root through it ten times. After the tenth, you branch into other trees.</p>
+    
+  </div>
+</section>
+<section class="section" id="mastery" aria-labelledby="mastery-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>The 10,000-hour badge</p>
+      <h2 id="mastery-title" class="reveal">Master is a badge, <em>not a prestige.</em></h2>
+      <p class="section__lede reveal">It takes at least 10,000 verified hours in one root, about two hours a day for fourteen years. Hours stay on the tree when you prestige. Only roots can wear the badge, and only roots prestige.</p>
+    </header>
+    <div class="master reveal">
+      <div class="master__top">
+        <div class="master__skill"><span class="crest crest--lg" id="masterCrest" style="--c:#f0a35e"><svg><use href="#i-cooking"/></svg></span><div><div class="master__name">Cooking</div><div class="master__sub mono">Level <span id="masterLvl">84</span> · Expert</div></div></div>
+        <div class="master__hours"><span class="mono" id="masterHours">0</span><span> / 10,000 h</span><span class="tag tag--demo">Demo</span></div>
+      </div>
+      <div class="mbar" aria-hidden="true">
+        <div class="mbar__track"><div class="mbar__fill" id="mbarFill"></div></div>
+        <div class="mbar__ticks">
+          <span style="--x:0%"><b>Novice</b><i>0 h</i></span>
+          <span style="--x:10%"><b>Journeyman</b><i>1,000 h</i></span>
+          <span style="--x:50%"><b>Expert</b><i>5,000 h</i></span>
+          <span style="--x:100%" class="is-master"><b><svg><use href="#u-crown"/></svg>Master</b><i>10,000 h</i></span>
+        </div>
+      </div>
+      <p class="master__math"><span class="master__ladder">Novice 0 h · Journeyman 1,000 h · Expert 5,000 h · Master 10,000 h.</span> Hours are the honest unit. Levels run 1 to 99, front-loaded the way RuneScape's are, so the first wins come fast and every later level means more.</p>
+    </div>
+
+    <div class="prestige reveal">
+      <div class="prestige__copy">
+        <h3>Prestige 1 to 10</h3>
+        <p>Prestige comes from XP and quest completion, not from buying a colour. Each one keeps every hour and branch, gives the root crest a new colour, and starts the next climb. There is a maximum of ten prestiges on a root. After that, the game's invitation is to branch into other trees — not to grind the same crest forever. Pick a tier to preview its colour.</p>
+      </div>
+      <div class="tiers ladder10" id="tiers" role="radiogroup" aria-label="Prestige tiers 1 to 10"></div>
+      <p class="prest-rule">Ten is the cap on a single root. The colours are a planned evolution, shown here as a demo preview, not a live reward track.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="waitlist-page" aria-labelledby="wl-mini-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Waitlist</p>
+      <h2 id="wl-mini-title" class="reveal">Plant your first root.</h2>
+      <p class="section__lede reveal">Join the waitlist for early access. This preview stores and sends nothing.</p>
+    </header>
+    <form class="wl-form" id="wlForm" novalidate>
+      <label class="field"><span>Email</span><input type="email" name="email" id="wlEmail" placeholder="you@example.com" autocomplete="email" required></label>
+      <label class="field"><span>First root</span>
+        <select name="root" id="wlRoot">
+          <option>Cooking</option><option>Running</option><option>Reading</option><option>Coding</option><option>Music</option><option>WoW Forever</option><option>Something else</option>
+        </select>
+      </label>
+      <button class="btn btn--gold" type="submit">Enlist · Join the waitlist</button>
+    </form>
+    <p class="wl-msg" id="wlMsg" role="status"></p>
+    <p class="fine">Preview only: this form stores and sends nothing yet. The real waitlist opens once the backend exists.</p>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a class="wordmark wordmark--foot" href="index.html" aria-label="LifeQuest home">
+      <svg class="sigil" viewBox="0 0 40 40" aria-hidden="true"><path class="sigil__frame" d="M20 2.5L36.5 20 20 37.5 3.5 20z"/><path class="sigil__tree" d="M20 11.5v17M20 17.5l-4.6-4.2M20 17.5l4.6-4.2M20 28.5l-4 2.6M20 28.5l4 2.6"/></svg>
+      <span class="wordmark__text"><span class="wm-life">Life</span><span class="wm-quest">Quest</span></span>
+    </a>
+    <ul class="footer__nav"><li><a href="index.html">Home</a></li> <li><a href="quests.html">Quests</a></li> <li><a href="skills.html">Skills</a></li> <li><a href="habits.html">Habits</a></li> <li><a href="dogs.html">Dogs</a></li> <li><a href="prestige.html" aria-current="page">Prestige</a></li> <li><a href="pricing.html">Pricing</a></li> <li><a href="pricing.html#data">Data</a></li> <li><a href="pricing.html#ages">Ages</a></li> <li><a href="index.html#waitlist">Waitlist</a></li> <li><a href="RESEARCH.md">Research</a></li></ul>
+    <p>A concept from <a href="https://inteloasis.com/#/IdeaDetail?id=idea-22" rel="noopener" target="_blank">IntelOasis</a> by Charles Leone. Preview build: every player, figure, quest and trail shown is demo data. Device capabilities are real and linked to their sources. Prices and partnerships described here are planned, not live.</p>
+    <p class="fine">Third-party names describe planned compatibility only. <a href="RESEARCH.md">Research &amp; sources</a>. LifeQuest sells some data, only with your opt-in — off by default, and only on 18+ accounts. Under 18, selling stays off. <a href="pricing.html#ages">Ages and families</a>. <a href="pricing.html#data">How we talk about data</a>.</p>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

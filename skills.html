@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="lifequest-build" content="r12-life-quest-multipage">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skills — LifeQuest talent trees, upward XP, and collections</title>
+<meta name="description" content="A real branching talent tree for real life. Subtree XP flows upward — fishing in WoW Forever feeds Fishing; cooking in WoW raises WoW, Video Games, and Cooking. Hide any subtree. Demo data.">
+<meta name="theme-color" content="#0a0910">
+<meta property="og:title" content="Skills — LifeQuest talent trees, upward XP, and collections">
+<meta property="og:description" content="A real branching talent tree for real life. Subtree XP flows upward — fishing in WoW Forever feeds Fishing; cooking in WoW raises WoW, Video Games, and Cooking. Hide any subtree. Demo data.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="styles.css" as="style">
+<style>@font-face{font-family:"Cinzel";src:url(fonts/Cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{--bg:#0a0910;--bg2:#0f0d15;--text:#f4ede3;--gold:#e8b86c;--gold2:#f8dfa8}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-skills">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e2b0"/><stop offset=".55" stop-color="#e3ae5f"/><stop offset="1" stop-color="#a8702f"/></linearGradient>
+<linearGradient id="gGoldM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".35" stop-color="#e8b458"/><stop offset=".65" stop-color="#a8681c"/><stop offset="1" stop-color="#f4d081"/></linearGradient>
+<symbol id="i-cooking" viewBox="0 0 24 24"><path d="M4 11.5h16v2.5a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2.5 11.5H4M20 11.5h1.5"/><path d="M9 3.8c-.9 1.1.9 1.9 0 3.4M12 3c-.9 1.1.9 1.9 0 3.4M15 3.8c-.9 1.1.9 1.9 0 3.4"/></symbol>
+<symbol id="i-baking" viewBox="0 0 24 24"><path d="M4.5 13.5c0-4 3.4-7 7.5-7s7.5 3 7.5 7v1.5a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/><path d="M8.5 10.5l1.5 2M12 9.5v2.6M15.5 10.5l-1.5 2"/><path d="M6 20h12"/></symbol>
+<symbol id="i-running" viewBox="0 0 24 24"><path d="M3 16.8h12.6a5 5 0 0 0 5-5c0-.6-.4-1.1-1-1.2l-4.2-.7-2.6-3.7-2.6 1.3.8 2.6-4 1.6-3 .4c-.6.1-1 .6-1 1.2z"/><path d="M3 20h17.5"/><path d="M5.5 7.5h3.5M3 4.8h4.5"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.3l11-2.1v12.6"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.4" cy="15.8" r="2.6"/><path d="M9 9.2l11-2.1"/></symbol>
+<symbol id="i-coding" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4l-3.2 16"/></symbol>
+<symbol id="i-reading" viewBox="0 0 24 24"><path d="M12 6.2C10 4.6 7 4.1 3.5 4.6v13.6c3.5-.5 6.5 0 8.5 1.6 2-1.6 5-2.1 8.5-1.6V4.6C17 4.1 14 4.6 12 6.2z"/><path d="M12 6.2v13.6"/></symbol>
+<symbol id="i-language" viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.8 5.8 6 7.2M10 5c-.7 3.5-3 6.3-6.5 7.8"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/></symbol>
+<symbol id="u-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="u-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+<symbol id="u-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="wordmark" href="index.html" aria-label="LifeQuest home">
+      <svg class="sigil" viewBox="0 0 40 40" aria-hidden="true">
+        <path class="sigil__frame" d="M20 2.5L36.5 20 20 37.5 3.5 20z"/>
+        <path class="sigil__frame sigil__frame--inner" d="M20 7L32 20 20 33 8 20z"/>
+        <path class="sigil__tree" d="M20 11.5v17M20 17.5l-4.6-4.2M20 17.5l4.6-4.2M20 21.5l-3.2-2.2M20 21.5l3.2-2.2M20 28.5l-4 2.6M20 28.5l4 2.6"/>
+        <circle class="sigil__node" cx="20" cy="10.6" r="1.6"/><circle class="sigil__node" cx="15" cy="12.9" r="1.1"/><circle class="sigil__node" cx="25" cy="12.9" r="1.1"/>
+      </svg>
+      <span class="wordmark__text"><span class="wm-life">Life</span><span class="wm-quest">Quest</span></span>
+    </a>
+        <nav class="nav__links" id="navlinks" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="quests.html">Quests</a>
+      <a href="skills.html" aria-current="page">Skills</a>
+      <a href="habits.html">Habits</a>
+      <a href="dogs.html">Dogs</a>
+      <a href="prestige.html">Prestige</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--gold btn--sm" href="index.html#waitlist">Join the waitlist</a>
+      <button class="nav__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><svg><use href="#u-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="page-hero__world" aria-hidden="true"><div class="hw-rays"></div></div>
+  <div class="wrap">
+    <p class="hero__kicker"><span class="rune-l" aria-hidden="true"></span>Skill trees<span class="rune-r" aria-hidden="true"></span></p>
+    <h1 id="page-title">Every root branches <em>as deep as you go.</em></h1>
+    <p class="hero__lede">Pick a root, open its branches, hide the ones you don't want to look at. Hours in a specialty still count toward the parent. No two players end up with the same tree.</p>
+    
+  </div>
+</section>
+<section class="section section--tint" id="flow" aria-labelledby="flow-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>How XP moves</p>
+      <h2 id="flow-title" class="reveal">Subtree hours <em>flow upward.</em></h2>
+      <p class="section__lede reveal">A session always counts toward its parent, all the way to the root. Some activities also feed another tree. You can hide any subtree on the graph without deleting the hours.</p>
+    </header>
+    <div class="flow">
+      <div class="flow__chart reveal" aria-hidden="true">
+        <div class="flow__row"><span class="flowchip">WoW Forever · WoW Fishing</span><span class="flowarrow">→</span><span class="flowchip">WoW Forever</span><span class="flowchip">Fishing (life skill)</span></div>
+        <div class="flow__row"><span class="flowchip">WoW Forever · WoW Cooking</span><span class="flowarrow">→</span><span class="flowchip">WoW Forever</span><span class="flowchip">Cooking</span><span class="flowchip">Video Games</span></div>
+        <div class="flow__row"><span class="flowchip">WoW Forever · WoW Running</span><span class="flowarrow">→</span><span class="flowchip">WoW Forever</span></div>
+      </div>
+      <div>
+        <p>The planned WoW Forever add-on can log WoW Fishing, WoW Running and WoW Cooking. Those hours still belong to WoW Forever. WoW Fishing also feeds the real-life Fishing root.</p>
+        <p>WoW Cooking is the clear multi-branch case: one session raises WoW Forever, and it also feeds real Cooking and Video Games. The node card on the tree spells this out for the branch you have selected.</p>
+        <p class="fine">This is demo data and planned behaviour, not a live add-on.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gaming" aria-labelledby="gaming-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Gaming showcase</p>
+      <h2 id="gaming-title" class="reveal">WoW Forever, and <em>FPS play without touching memory.</em></h2>
+      <p class="section__lede reveal">Gaming is one of the three flagship showcases. The hours have to be honest, and they have to be earned in a way that never looks like cheat software.</p>
+    </header>
+    <div class="qmodes">
+      <article class="qmode reveal">
+        <h3>WoW Forever, via the add-on</h3>
+        <p>A planned add-on logs the session. The root branches into WoW Running, WoW Fishing and WoW Cooking, and those hours flow up into WoW Forever. WoW Cooking also feeds real Cooking and Video Games. This is demo behaviour, not a live add-on.</p>
+      </article>
+      <article class="qmode reveal">
+        <h3>FPS games, via public stat-trackers</h3>
+        <p>Call of Duty, Halo, and games like them are tracked, for now, through their public stat-tracker websites. LifeQuest never reads game memory. It never injects into a process. It never looks like cheat software. That is deliberate, and it will stay that way.</p>
+      </article>
+    </div>
+    <a class="more-link" href="index.html#showcase">Back to the three showcases →</a>
+  </div>
+</section>
+
+
+<section class="section section--tint" id="community-trees" aria-labelledby="comm-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Community trees</p>
+      <h2 id="comm-title" class="reveal">Originate a tree. <em>Let other people use it.</em></h2>
+      <p class="section__lede reveal">When all-time mode is on full offload, or when a funded experiment auto-builds a tree, the originator names it and can edit it. Other players can use that tree. If the name is dumb and the tree is serious, the community can vote to rename it. A “Request staff review” button exists for the hard cases. It is rate-limited — a per-account cooldown, a review queue, and no staff email on this page — so it can't be used to spam or flood staff. This is a local mock. Nothing is sent.</p>
+    </header>
+    <div class="comm">
+      <div class="comm-card reveal">
+        <p class="eyebrow" style="margin-bottom:10px">Demo tree · originated in all-time offload</p>
+        <p class="comm-name" data-comm-name>Bean Juice</p>
+        <p>A serious coffee skill line, auto-built the first time the glasses treated coffee as a skill. The originator can still edit the parameters. Other people can use this tree. The name is the problem.</p>
+      </div>
+      <div class="comm-card reveal" id="commMock">
+        <h3>Community tools</h3>
+        <p>Vote to rename this tree to <strong>Coffee</strong>. Or request a staff review. Both are a preview of the controls, not a live vote or a ticket.</p>
+        <p class="fine">Votes to rename it <strong>Coffee</strong>: <strong data-comm-count>27</strong></p>
+        <div class="comm-actions">
+          <button type="button" class="gbtn gbtn--primary" data-comm-vote><span>Vote to rename</span></button>
+          <button type="button" class="gbtn" data-comm-review><span>Request staff review</span></button>
+        </div>
+        <p class="comm-status" data-comm-status>No staff email is listed here. A real request would enter a review queue, with a cooldown on the account before another request can be sent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TREE DEMO -->
+<section class="section" id="trees" aria-labelledby="trees-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Skill trees</p>
+      <h2 id="trees-title" class="reveal">Every root branches <em>as deep as you go.</em></h2>
+      <p class="section__lede reveal">Pick a root and open its branches. Each level is a real specialty with its own hours, XP and collections. When you start something new, a branch grows. No two players end up with the same tree. Subtree hours flow upward, and you can hide any branch you don't want on the graph.</p>
+    </header>
+
+    <div class="tree-demo reveal" id="play">
+      <div class="roots" role="tablist" aria-label="Root skills" id="rootTabs"></div>
+      <div class="tree-demo__body">
+        <div class="tree-panel">
+          <div class="tree-panel__bar">
+            <div class="crumbs" id="crumbs" aria-live="polite"></div>
+            <div class="hidden-bar" id="hiddenBar" hidden></div>
+            <div class="tree-panel__tools">
+              <button class="chip-btn" id="expandAll" type="button">Expand all</button>
+              <button class="chip-btn" id="collapseAll" type="button">Collapse</button>
+            </div>
+          </div>
+          <div class="ttree" id="tree" role="group" aria-label="Skill tree: select a node to see it, select it again to open or close its branches"></div>
+          <p class="demo-note"><span class="tag tag--demo">Demo data</span> Hours and levels are a sample profile, not real players.</p>
+        </div>
+        <aside class="node-card" id="nodeCard" aria-live="polite"></aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- COLLECTIONS -->
+<section class="section" id="collections" aria-labelledby="col-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Codex · Collections</p>
+      <h2 id="col-title" class="reveal">Every skill has <em>something to collect.</em></h2>
+      <p class="section__lede reveal">Recipes completed, books and volumes read, trails and summits finished. Each one is logged with its evidence and filed under the branch it belongs to.</p>
+    </header>
+    <p class="coll-hint">Swipe through the shelves →</p>
+    <div class="collections">
+      <article class="col-card reveal">
+        <div class="col-card__head"><span class="crest" style="--c:#f0a35e"><svg><use href="#i-cookie"/></svg></span><div><h3>Recipe book</h3><p class="mono">Cookie Specialist set · 9 / 24</p></div></div>
+        <ul class="recipes" id="recipes"></ul>
+        <div class="col-card__foot"><span class="tag tag--demo">Demo</span>Verified by thermometer, timer, photo or glasses camera</div>
+      </article>
+      <article class="col-card reveal">
+        <div class="col-card__head"><span class="crest" style="--c:#b7a1f0"><svg><use href="#i-reading"/></svg></span><div><h3>Library</h3><p class="mono">Epic fantasy shelf · 11 volumes</p></div></div>
+        <div class="shelf" id="shelf" aria-label="Book spines, demo"></div>
+        <div class="col-card__foot"><span class="tag tag--demo">Demo</span>Pages and sessions from e-reader logs or scanned pages</div>
+      </article>
+      <article class="col-card reveal">
+        <div class="col-card__head"><span class="crest" style="--c:#62c7e6"><svg><use href="#i-mountain"/></svg></span><div><h3>Trails &amp; summits</h3><p class="mono">Ridge collection · 6 / 15</p></div></div>
+        <div class="topo" data-defer-svg="assets/defer/trails.svg" role="img" aria-label="Illustrated ridge with a trail and summit flags, demo"></div>
+        <ul class="trails">
+          <li><span>Ridge Loop</span><span class="mono">7.4 mi · +2,180 ft</span><svg class="ok-i"><use href="#u-check"/></svg></li>
+          <li><span>Cedar Falls Climb</span><span class="mono">5.1 mi · +1,460 ft</span><svg class="ok-i"><use href="#u-check"/></svg></li>
+          <li class="is-locked"><span>North Spire</span><span class="mono">9.8 mi · +3,900 ft</span><svg class="ok-i"><use href="#u-lock"/></svg></li>
+        </ul>
+        <div class="col-card__foot"><span class="tag tag--demo">Demo</span>Fictional trails. GPS track matched to the mapped route</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="waitlist-page" aria-labelledby="wl-mini-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Waitlist</p>
+      <h2 id="wl-mini-title" class="reveal">Plant your first root.</h2>
+      <p class="section__lede reveal">Join the waitlist for early access. This preview stores and sends nothing.</p>
+    </header>
+    <form class="wl-form" id="wlForm" novalidate>
+      <label class="field"><span>Email</span><input type="email" name="email" id="wlEmail" placeholder="you@example.com" autocomplete="email" required></label>
+      <label class="field"><span>First root</span>
+        <select name="root" id="wlRoot">
+          <option>Cooking</option><option>Running</option><option>Reading</option><option>Coding</option><option>Music</option><option>WoW Forever</option><option>Something else</option>
+        </select>
+      </label>
+      <button class="btn btn--gold" type="submit">Enlist · Join the waitlist</button>
+    </form>
+    <p class="wl-msg" id="wlMsg" role="status"></p>
+    <p class="fine">Preview only: this form stores and sends nothing yet. The real waitlist opens once the backend exists.</p>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a class="wordmark wordmark--foot" href="index.html" aria-label="LifeQuest home">
+      <svg class="sigil" viewBox="0 0 40 40" aria-hidden="true"><path class="sigil__frame" d="M20 2.5L36.5 20 20 37.5 3.5 20z"/><path class="sigil__tree" d="M20 11.5v17M20 17.5l-4.6-4.2M20 17.5l4.6-4.2M20 28.5l-4 2.6M20 28.5l4 2.6"/></svg>
+      <span class="wordmark__text"><span class="wm-life">Life</span><span class="wm-quest">Quest</span></span>
+    </a>
+    <ul class="footer__nav"><li><a href="index.html">Home</a></li> <li><a href="quests.html">Quests</a></li> <li><a href="skills.html" aria-current="page">Skills</a></li> <li><a href="habits.html">Habits</a></li> <li><a href="dogs.html">Dogs</a></li> <li><a href="prestige.html">Prestige</a></li> <li><a href="pricing.html">Pricing</a></li> <li><a href="pricing.html#data">Data</a></li> <li><a href="pricing.html#ages">Ages</a></li> <li><a href="index.html#waitlist">Waitlist</a></li> <li><a href="RESEARCH.md">Research</a></li></ul>
+    <p>A concept from <a href="https://inteloasis.com/#/IdeaDetail?id=idea-22" rel="noopener" target="_blank">IntelOasis</a> by Charles Leone. Preview build: every player, figure, quest and trail shown is demo data. Device capabilities are real and linked to their sources. Prices and partnerships described here are planned, not live.</p>
+    <p class="fine">Third-party names describe planned compatibility only. <a href="RESEARCH.md">Research &amp; sources</a>. LifeQuest sells some data, only with your opt-in — off by default, and only on 18+ accounts. Under 18, selling stays off. <a href="pricing.html#ages">Ages and families</a>. <a href="pricing.html#data">How we talk about data</a>.</p>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+<script src="community.js" defer></script>
+</body>
+</html>

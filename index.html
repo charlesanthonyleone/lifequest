@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="lifequest-build" content="r11-faceless-altar-deliberate-runes">
+<meta name="lifequest-build" content="r12-life-quest-multipage">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LifeQuest — The best RPG you'll ever play is your own life</title>
-<meta name="description" content="LifeQuest turns real life into a skill system. Every part of life is a root skill that branches as deep as you go, verified by the devices you already own.">
+<title>LifeQuest — LIFE + QUEST. Lifing and questing.</title>
+<meta name="description" content="LIFE + QUEST. Lifing and questing. A skill system for real life, with a live quest box demo, verified by the devices you already own.">
 <meta name="theme-color" content="#0a0910">
 <meta property="og:title" content="LifeQuest — The best RPG you'll ever play is your own life">
 <meta property="og:description" content="A skill system for real life. It begins with a watch, and a pair of glasses. Master takes 10,000 hours. Then you prestige.">
@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="styles.css" media="print" onload="this.onload=null;this.media='all'">
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
 </head>
-<body>
+<body class="page-home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
 <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e2b0"/><stop offset=".55" stop-color="#e3ae5f"/><stop offset="1" stop-color="#a8702f"/></linearGradient>
@@ -48,7 +48,7 @@
 
 <header class="nav" id="top">
   <div class="nav__inner">
-    <a class="wordmark" href="#top" aria-label="LifeQuest home">
+    <a class="wordmark" href="index.html" aria-label="LifeQuest home">
       <svg class="sigil" viewBox="0 0 40 40" aria-hidden="true">
         <path class="sigil__frame" d="M20 2.5L36.5 20 20 37.5 3.5 20z"/>
         <path class="sigil__frame sigil__frame--inner" d="M20 7L32 20 20 33 8 20z"/>
@@ -57,18 +57,17 @@
       </svg>
       <span class="wordmark__text"><span class="wm-life">Life</span><span class="wm-quest">Quest</span></span>
     </a>
-    <nav class="nav__links" id="navlinks" aria-label="Sections">
-      <a href="#play">Skill trees</a>
-      <a href="#flagships">Watch &amp; glasses</a>
-      <a href="#signals">What it can see</a>
-      <a href="#mastery">Mastery</a>
-      <a href="#rewards">Rewards</a>
-      <a href="#resume">Resume</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#privacy">Privacy</a>
+    <nav class="nav__links" id="navlinks" aria-label="Site">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="quests.html">Quests</a>
+      <a href="skills.html">Skills</a>
+      <a href="habits.html">Habits</a>
+      <a href="dogs.html">Dogs</a>
+      <a href="prestige.html">Prestige</a>
+      <a href="pricing.html">Pricing</a>
     </nav>
     <div class="nav__cta">
-      <a class="btn btn--gold btn--sm" href="#waitlist">Join the waitlist</a>
+      <a class="btn btn--gold btn--sm" href="index.html#waitlist">Join the waitlist</a>
       <button class="nav__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><svg><use href="#u-menu"/></svg></button>
     </div>
   </div>
@@ -100,12 +99,41 @@
   </div>
   <div class="wrap hero__stage">
     <p class="hero__kicker"><span class="rune-l" aria-hidden="true"></span>A skill system for real life<span class="rune-r" aria-hidden="true"></span></p>
-    <h1 id="hero-title" class="hero__title"><span class="ht" data-text="LifeQuest">LifeQuest</span></h1>
-    <p class="hero__tag">The best RPG you'll ever play is <em>your own life.</em></p>
-    <p class="hero__lede">Every part of your life is a root skill. Cooking branches into baking, then cookies, then the cookie specialist only you could become. The watch, ring, phone and apps you already use verify the hours, and AI grows the tree around how you actually live.</p>
+    <h1 id="hero-title" class="hero__title hero__title--lq"><span class="ht ht-life" data-text="LIFE">LIFE</span> <span class="ht-plus" aria-hidden="true">+</span> <span class="ht ht-quest" data-text="QUEST">QUEST</span></h1>
+    <p class="hero__tag"><em>Lifing and questing.</em> The best RPG you'll ever play is your own life.</p>
+    <p class="hero__lede">Every part of your life is a root skill. Cooking branches into baking, then cookies, then the cookie specialist only you could become. The watch, ring, phone and apps you already use verify the hours. AI can give you personal quests — to enjoy something more deeply, or to get better at it.</p>
+    
+<div class="qbox" id="qbox">
+  <div class="qbox__head">
+    <p class="qbox__kicker">Quest box demo</p>
+    <h2>Set the rules. Get a quest.</h2>
+  </div>
+  <div class="qbox__rules" role="group" aria-label="Quest rules">
+    <p class="qbox__label">Rules</p>
+    <div class="qbox__chips" id="qboxChips">
+      <button type="button" class="qchip" aria-pressed="false" data-rule="public">only public places</button>
+      <button type="button" class="qchip" aria-pressed="false" data-rule="digital">only digital</button>
+      <button type="button" class="qchip" aria-pressed="false" data-rule="wow">only WoW Forever</button>
+      <button type="button" class="qchip" aria-pressed="false" data-rule="running">only running</button>
+      <button type="button" class="qchip" aria-pressed="false" data-rule="cooking">only cooking</button>
+    </div>
+    <label class="qbox__custom"><span>Your own rule (optional)</span>
+      <input type="text" id="qboxText" placeholder="e.g. under 30 minutes, no special equipment" autocomplete="off">
+    </label>
+  </div>
+  <div class="qbox__actions">
+    <button type="button" class="gbtn gbtn--primary" id="qboxGen"><span>Generate Quest</span></button>
+    <button type="button" class="gbtn" id="qboxReroll" disabled><span>Re-roll · Free</span></button>
+  </div>
+  <div class="qbox__stage" id="qboxStage" aria-live="polite">
+    <p class="qbox__empty">Pick any rules you want — or none — then generate. This is a curated local pool, not a live AI, and nothing is sent.</p>
+  </div>
+  <p class="qbox__legal">Personalized AI quests use Quest Energy credits. Re-rolls are free. Self-made quests are free and verified by your devices. This demo uses a local list only — no API, nothing is stored or sent.</p>
+</div>
+
     <div class="hero__actions">
-      <a class="gbtn gbtn--primary" href="#play"><span>Begin your quest</span></a>
-      <a class="gbtn" href="#waitlist"><span>Join the waitlist</span></a>
+      <a class="gbtn gbtn--primary" href="quests.html"><span>How quests work</span></a>
+      <a class="gbtn" href="index.html#waitlist"><span>Join the waitlist</span></a>
     </div>
     <ul class="hero__facts" aria-label="Key ideas">
       <li><strong>10,000</strong><span>hours to Master a root</span></li>
@@ -113,7 +141,7 @@
       <li><strong>0</strong><span>data shared without <span class="nb">your permission</span></span></li>
     </ul>
   </div>
-  <a class="hero__scroll" href="#sheet"><span class="hs-rune" aria-hidden="true"><i></i><i></i></span><span>Scroll</span></a>
+  <a class="hero__scroll" href="#sheet" href="#sheet"><span class="hs-rune" aria-hidden="true"><i></i><i></i></span><span>Scroll</span></a>
 </section>
 
 <!-- CHARACTER SHEET -->
@@ -133,7 +161,7 @@
         </div>
       </div>
       <ul class="sheet__skills" id="sheetSkills"></ul>
-      <p class="sheet__note">Showing 6 of this profile's 13 roots. Total level adds these six.</p>
+      <p class="sheet__note">Showing 6 of this profile's 14 roots. Total level adds these six.</p>
       <div class="feed" aria-live="polite">
         <div class="feed__label"><span class="pulse"></span>Live XP feed <span class="feed__note">simulated</span></div>
         <div class="feed__item" id="feedItem"></div>
@@ -142,35 +170,56 @@
   </div>
 </section>
 
-<!-- TREE DEMO -->
-<section class="section" id="trees" aria-labelledby="trees-title">
+
+
+<!-- SHOWCASE -->
+<section class="section" id="showcase" aria-labelledby="showcase-title">
   <div class="wrap">
     <header class="section__head">
-      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Interactive demo</p>
-      <h2 id="trees-title" class="reveal">Every root branches <em>as deep as you go.</em></h2>
-      <p class="section__lede reveal">Pick a root and open its branches. Each level is a real specialty with its own hours, XP and collections. When you start something new, a branch grows. No two players end up with the same tree.</p>
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Three flagship showcases</p>
+      <h2 id="showcase-title" class="reveal">Cooking. Gaming. <em>Dogs.</em></h2>
+      <p class="section__lede reveal">These are the three rooms we want you to walk first. Each one is a real tree, with its own way of earning the hours, and each one opens to a deeper page.</p>
     </header>
-
-    <div class="tree-demo reveal" id="play">
-      <div class="roots" role="tablist" aria-label="Root skills" id="rootTabs"></div>
-      <div class="tree-demo__body">
-        <div class="tree-panel">
-          <div class="tree-panel__bar">
-            <div class="crumbs" id="crumbs" aria-live="polite"></div>
-            <div class="tree-panel__tools">
-              <button class="chip-btn" id="expandAll" type="button">Expand all</button>
-              <button class="chip-btn" id="collapseAll" type="button">Collapse</button>
-            </div>
-          </div>
-          <div class="ttree" id="tree" role="group" aria-label="Skill tree: select a node to see it, select it again to open or close its branches"></div>
-          <p class="demo-note"><span class="tag tag--demo">Demo data</span> Hours and levels are a sample profile, not real players.</p>
-        </div>
-        <aside class="node-card" id="nodeCard" aria-live="polite"></aside>
-      </div>
+    <div class="showcase">
+      <a class="showcase__card showcase__card--cook reveal" href="skills.html#play">
+        <p class="sc-kicker">Showcase</p>
+        <h3>Cooking</h3>
+        <p>A root that branches as deep as you take it — baking, then cookies, then the cookie specialist only you could become. Devices judge the hours when they can. The talent tree is on the Skills page.</p>
+        <span class="sc-go">Open the cooking tree</span>
+      </a>
+      <a class="showcase__card showcase__card--game reveal" href="skills.html#gaming">
+        <p class="sc-kicker">Showcase</p>
+        <h3>Gaming</h3>
+        <p>WoW Forever, through a planned add-on, branches into WoW Running, WoW Fishing and WoW Cooking — and those hours flow up. FPS play is logged from public stat-tracker sites, never by reading game memory.</p>
+        <span class="sc-go">See how gaming XP works</span>
+      </a>
+      <a class="showcase__card showcase__card--dogs reveal" href="dogs.html">
+        <p class="sc-kicker">Showcase</p>
+        <h3>Dogs</h3>
+        <p>Your dog gets its own skill tree: listening, sit, spin, recall, and a work tree if the breed needs a job. Training becomes quests, with a relationship meter for the partnership.</p>
+        <span class="sc-go">Open the dog tree</span>
+      </a>
     </div>
   </div>
 </section>
 
+<!-- GATES -->
+<section class="section" id="explore" aria-labelledby="explore-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Go deeper</p>
+      <h2 id="explore-title" class="reveal">The rest of the book <em>is on its own pages.</em></h2>
+      <p class="section__lede reveal">This page is the trailer. The skill tree, the habit board, the prestige ladder and the planned prices each have a room of their own, with the same look and the same live demos.</p>
+    </header>
+    <div class="gates">
+      <a class="gate reveal" href="quests.html"><h3>Quests</h3><p>Personal quests to enjoy a skill more deeply or improve it. Anti-burnout by design. Weekly ones for the community.</p><span>Open quests</span></a>
+      <a class="gate reveal" href="skills.html"><h3>Skills</h3><p>The real branching talent tree, subtree XP that flows upward, hidden branches, and collections.</p><span>Open skills</span></a>
+      <a class="gate reveal" href="habits.html"><h3>Habits</h3><p>An optional habit builder, task list and day organizer. Check things off and watch the XP move.</p><span>Open habits</span></a>
+      <a class="gate reveal" href="prestige.html"><h3>Prestige</h3><p>Mastery is a 10,000-hour badge. Prestige, up to ten times a root, comes from XP and quests.</p><span>Open prestige</span></a>
+      <a class="gate reveal" href="pricing.html"><h3>Pricing</h3><p>Planned tiers, Quest Energy, and a straight talk about data and why this cannot be fully free.</p><span>Open pricing</span></a>
+    </div>
+  </div>
+</section>
 
 <!-- FLAGSHIPS -->
 <section class="section section--tint" id="flagships" aria-labelledby="flag-title">
@@ -339,7 +388,7 @@
     <header class="section__head">
       <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Mastery &amp; prestige</p>
       <h2 id="mastery-title" class="reveal">Ten thousand hours. <em>Then the colour changes.</em></h2>
-      <p class="section__lede reveal">Master is earned, not bought. It takes at least 10,000 verified hours in one root, about two hours a day for fourteen years. Then you can prestige it. Only roots prestige, so your tree shows two things: how much effort you've put in and how deep you've gone.</p>
+      <p class="section__lede reveal">Master is a 10,000-hour badge, earned, not bought — about two hours a day for fourteen years. Prestige is separate: it comes from XP and quest completion, up to ten times on one root. After the tenth, you branch into other trees. Only roots prestige.</p>
     </header>
 
     <div class="master reveal">
@@ -362,9 +411,10 @@
     <div class="prestige reveal">
       <div class="prestige__copy">
         <h3>Prestige tiers</h3>
-        <p>Each prestige gives the root crest a new colour, keeps every hour and branch, and starts the climb to the next 10,000. Pick a tier to preview it.</p>
+        <p>Each prestige gives the root crest a new colour, keeps every hour and branch, and starts the next climb. Ten colours, then you take the skill into another tree. Pick a tier to preview it.</p>
       </div>
-      <div class="tiers" id="tiers" role="radiogroup" aria-label="Prestige tiers"></div>
+      <div class="tiers ladder10" id="tiers" role="radiogroup" aria-label="Prestige tiers 1 to 10"></div>
+      <a class="more-link" href="prestige.html">The full ladder and the rules →</a>
     </div>
   </div>
 </section>
@@ -375,7 +425,7 @@
     <header class="section__head">
       <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Codex · Collections</p>
       <h2 id="col-title" class="reveal">Every skill has <em>something to collect.</em></h2>
-      <p class="section__lede reveal">Recipes completed, books and volumes read, trails and summits finished. Each one is logged with its evidence and filed under the branch it belongs to.</p>
+      <p class="section__lede reveal">Recipes completed, books and volumes read, trails and summits finished. Each one is logged with its evidence and filed under the branch it belongs to. <a class="more-link" href="skills.html#collections">See collections on the Skills page →</a></p>
     </header>
     <p class="coll-hint">Swipe through the shelves →</p>
     <div class="collections">
@@ -470,7 +520,7 @@
     <header class="section__head">
       <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Guilds</p>
       <h2 id="guilds-title" class="reveal">Real quests <em>with real neighbours.</em></h2>
-      <p class="section__lede reveal">Join a guild near you and take on cooperative quests that move every member's tree: a run club logging miles together, a kitchen cooking for a shelter, a garden crew planting a block.</p>
+      <p class="section__lede reveal">Join a guild near you and take on cooperative quests that move every member's tree: a run club logging miles together, a kitchen cooking for a shelter, a garden crew planting a block. <a class="more-link" href="quests.html#weekly">Weekly and community quests →</a></p>
     </header>
     <div class="guilds">
       <div class="gmap reveal" role="img" aria-label="Neighbourhood map, illustrative">
@@ -527,19 +577,20 @@
     <div class="privacy__copy">
       <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Your data, your permission</p>
       <h2 id="privacy-title" class="reveal">The most detailed record of a life <em>should belong to the one living it.</em></h2>
-      <p class="section__lede reveal">Your hours are personal data, so consent is built into the product from the start. Here's the plain version, and the full terms will say the same thing at length.</p>
+      <p class="section__lede reveal">Your hours are personal data, so consent is built into the product from the start. Health and activity data is only ever shared with your clear opt-in consent, and you can see, export, or delete yours. That includes any later choice to let us sell a slice of it — off unless you turn it on, and explained in plain language on the <a href="pricing.html#data">Data</a> page. Here's the short version; the full terms will say the same thing at length.</p>
       <div class="perm reveal" aria-label="Permission example, demo">
         <div class="perm__head"><span>Sources for <strong>Running</strong></span><span class="tag tag--demo">Demo controls</span></div>
         <div id="permList"></div>
       </div>
     </div>
     <ul class="promises">
-      <li class="promise reveal"><span class="promise__icon"><svg><use href="#u-eye-off"/></svg></span><h3>Anonymous by default</h3><p>Start playing without a name, email or account. A random identifier is all the game needs.</p></li>
-      <li class="promise reveal"><span class="promise__icon"><svg><use href="#u-lock"/></svg></span><h3>Encrypted by default</h3><p>Your data is encrypted in transit and at rest, and the raw sensor streams stay on your device wherever that's possible.</p></li>
+      <li class="promise reveal"><span class="promise__icon"><svg><use href="#u-eye-off"/></svg></span><h3>No name required</h3><p>Start playing without a name, email or account. A random identifier is all the game needs.</p></li>
+      <li class="promise reveal"><span class="promise__icon"><svg><use href="#u-lock"/></svg></span><h3>Encryption, as we're designing it</h3><p>We're designing the system to encrypt data in transit and at rest, and to keep raw sensor streams on your device wherever that's possible. That's the plan, not a claim that a live product already does it.</p></li>
       <li class="promise reveal"><span class="promise__icon"><svg><use href="#u-user"/></svg></span><h3>Accounts are optional</h3><p>Make an account only if you want sync, guilds or a shareable resume.</p></li>
       <li class="promise reveal"><span class="promise__icon"><svg><use href="#u-key"/></svg></span><h3>Per-source permission</h3><p>You switch on each device and each data type separately, and you can revoke any of them in one tap.</p></li>
       <li class="promise reveal"><span class="promise__icon"><svg><use href="#u-flask"/></svg></span><h3>Research only with a separate yes</h3><p>Aggregate studies of how people learn only use de-identified data from players who opt in, and that yes can be withdrawn.</p></li>
       <li class="promise reveal"><span class="promise__icon"><svg><use href="#u-export"/></svg></span><h3>Take it or delete it</h3><p>Export your whole tree and its evidence, or erase it, whenever you want.</p></li>
+      <li class="promise reveal"><span class="promise__icon"><svg><use href="#u-key"/></svg></span><h3>Selling your data is a separate yes</h3><p>Off unless you turn it on. We are straight about why we offer that choice, and where the money would go, on the <a href="pricing.html#data">Data</a> page.</p></li>
     </ul>
   </div>
 </section>
@@ -564,7 +615,7 @@
         <button class="btn btn--gold" type="submit">Enlist · Join the waitlist</button>
       </form>
       <p class="wl-msg" id="wlMsg" role="status"></p>
-      <p class="fine center">Preview only: this form stores and sends nothing yet. The real waitlist opens once the backend exists.</p>
+      <p class="fine center">Preview only: this form stores and sends nothing yet. The real waitlist opens once the backend exists. Accounts are designed in three age tiers, <a href="pricing.html#ages">designed for COPPA compliance</a>.</p>
     </div>
   </div>
 </section>
@@ -573,15 +624,17 @@
 
 <footer class="footer">
   <div class="wrap footer__inner">
-    <a class="wordmark wordmark--foot" href="#top" aria-label="LifeQuest, back to top">
+    <a class="wordmark wordmark--foot" href="index.html" aria-label="LifeQuest home">
       <svg class="sigil" viewBox="0 0 40 40" aria-hidden="true"><path class="sigil__frame" d="M20 2.5L36.5 20 20 37.5 3.5 20z"/><path class="sigil__tree" d="M20 11.5v17M20 17.5l-4.6-4.2M20 17.5l4.6-4.2M20 28.5l-4 2.6M20 28.5l4 2.6"/></svg>
       <span class="wordmark__text"><span class="wm-life">Life</span><span class="wm-quest">Quest</span></span>
     </a>
-    <p>A concept from <a href="https://inteloasis.com/#/IdeaDetail?id=idea-22" rel="noopener" target="_blank">IntelOasis</a> by Charles Leone. Preview build: every player, figure, quest and trail shown is demo data. Device capabilities are real and linked to their sources.</p>
-    <p class="fine">Third-party names describe planned compatibility only. <a href="RESEARCH.md">Research &amp; sources</a></p>
+    <ul class="footer__nav"><li><a href="index.html" aria-current="page">Home</a></li> <li><a href="quests.html">Quests</a></li> <li><a href="skills.html">Skills</a></li> <li><a href="habits.html">Habits</a></li> <li><a href="dogs.html">Dogs</a></li> <li><a href="prestige.html">Prestige</a></li> <li><a href="pricing.html">Pricing</a></li> <li><a href="pricing.html#data">Data</a></li> <li><a href="pricing.html#ages">Ages</a></li> <li><a href="index.html#waitlist">Waitlist</a></li> <li><a href="RESEARCH.md">Research</a></li></ul>
+    <p>A concept from <a href="https://inteloasis.com/#/IdeaDetail?id=idea-22" rel="noopener" target="_blank">IntelOasis</a> by Charles Leone. Preview build: every player, figure, quest and trail shown is demo data. Device capabilities are real and linked to their sources. Prices and partnerships described here are planned, not live.</p>
+    <p class="fine">Third-party names describe planned compatibility only. <a href="RESEARCH.md">Research &amp; sources</a>. LifeQuest sells some data, only with your opt-in — off by default, and only on 18+ accounts. Under 18, selling stays off. <a href="pricing.html#ages">Ages and families</a>. <a href="pricing.html#data">How we talk about data</a>.</p>
   </div>
 </footer>
 
 <script src="app.js" defer></script>
+<script src="quest.js" defer></script>
 </body>
 </html>

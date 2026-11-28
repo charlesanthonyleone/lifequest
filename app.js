@@ -112,6 +112,15 @@ const ROOTS = [
     kids: [N("Volunteering", 160, { ic: "i-guild", kids: [N("Food Bank", 70, { ic: "i-guild" })] }), N("Mentoring", 90, { ic: "i-guild" }), N("Events Hosted", 40, { ic: "i-guild" })] },
   { id: "driving", n: "Driving", ic: "i-car", c: "#a9b4c8", h: 40, src: ["Phone motion sensors", "Trip detection"], next: "Track Days",
     kids: [N("Smooth & Safe", 180, { ic: "i-car", kids: [N("Night Driving", 25, { ic: "i-car" })] }), N("Manual", 30, { ic: "i-car" }), N("Long Haul", 60, { ic: "i-car" })] }
+  ,
+  { id: "wow", n: "WoW Forever", ic: "i-bolt", c: "#c9a35a", h: 220, src: ["WoW Forever add-on (planned)", "Session time"], next: "Mythic Keys",
+    kids: [
+      N("WoW Running", 55, { ic: "i-running" }),
+      N("WoW Fishing", 80, { ic: "i-fish", feeds: ["Fishing (life skill)"], kids: [N("Coastal Fish", 25, { ic: "i-fish", feeds: ["Fishing (life skill)"] })] }),
+      N("WoW Cooking", 45, { ic: "i-cooking", feeds: ["Cooking", "Video Games"] }),
+      N("Raids", 120, { ic: "i-bolt" }),
+      N("Quests", 90, { ic: "i-scroll" })
+    ] }
 ];
 // compute totals + depth + parents
 const NEXT = {"Track": "Hurdles", "Rust": "WebAssembly", "Jazz": "Hard Bop", "Guitar": "Slide Guitar", "Spanish": "Business Spanish", "Conversation": "Debate", "Bouldering": "Competition Problems", "Outdoor Rock": "Trad", "Freestyle": "Flip Turns", "Meditation": "Silent Retreats", "Breathwork": "Box Breathing", "Sleep Craft": "Chronotype Tuning", "Vegetables": "Peppers", "Tomatoes": "Seed Saving", "Drawing": "Ink", "Figure": "Anatomy Studies", "Photography": "Portrait", "Volunteering": "Disaster Relief", "Smooth & Safe": "Winter Driving"};
@@ -166,8 +175,9 @@ $$("#navlinks a").forEach(a => a.addEventListener("click", () => { links.classLi
 
 const initSheet = () => {
 /* ---------------- hero sheet ---------------- */
-const heroIds = ["cooking", "coding", "running", "reading", "music", "languages"];
 const sheet = $("#sheetSkills");
+if (!sheet) return;
+const heroIds = ["cooking", "coding", "running", "reading", "music", "languages"];
 const hero = heroIds.map(id => ({ r: byId[id], h: byId[id].tot }));
 sheet.innerHTML = hero.map((s, i) => `
   <li class="srow" data-i="${i}">
@@ -320,6 +330,7 @@ if (cv && !reduce) {
 await yieldNow();
 /* ---------------- skill tree ---------------- */
 const tabs = $("#rootTabs"), treeEl = $("#tree"), card = $("#nodeCard"), crumbs = $("#crumbs");
+if (tabs && treeEl && card && crumbs) {
 let current = ROOTS[0], selected = null;
 tabs.innerHTML = ROOTS.map(r => `<button class="root-tab" role="tab" id="tab-${r.id}" aria-controls="tree" aria-selected="false" data-id="${r.id}" style="--c:${r.c}"><span class="crest" style="--c:${r.c}">${ico(r.ic)}</span><span>${r.n}<br><small>${fmt(r.tot)} h</small></span></button>`).join("");
 /* r9: a real branching talent tree, drawn as a node-and-edge graph */
@@ -327,7 +338,17 @@ const TSVG = "http://www.w3.org/2000/svg";
 const open = new Set();
 let fresh = new Set();
 const phoneTree = () => { const v = treeEl.clientWidth < 540; treeEl.classList.toggle("is-v", v); return v; };
-const visKids = n => (open.has(n.uid) && n.kids) ? n.kids : [];
+const hidden = new Set();
+const visKids = n => (open.has(n.uid) && n.kids) ? n.kids.filter(k => !hidden.has(k.uid)) : [];
+const paintHiddenBar = () => {
+  const bar = $("#hiddenBar"); if (!bar) return;
+  if (!hidden.size) { bar.hidden = true; bar.innerHTML = ""; return; }
+  bar.hidden = false;
+  bar.innerHTML = `<span>Hidden subtrees:</span>` + [...hidden].map(uid => {
+    const n = nodes[uid]; if (!n) return "";
+    return `<button type="button" data-unhide="${uid}">Show ${n.n}</button>`;
+  }).join("");
+};
 const layoutTree = r => {
   const out = [], ph = phoneTree();
   if (ph) {
@@ -427,14 +448,31 @@ const select = (n, redraw = true) => {
       <div><div class="nc__title">${esc(n.n)}</div><div class="nc__depth">${n.depth ? "Tier " + (n.depth + 1) + " · branch of " + esc(n.parent.n) : "Root skill · can prestige"}</div></div></div>
     <div class="nc__stats"><div><b>${fmt(n.tot)}</b><span>hours</span></div><div><b>${L}</b><span>level</span></div><div><b>${kids}</b><span>${kids === 1 ? "branch" : "branches"}</span></div></div>
     <div class="nc__master"><div class="nc__label">${n.depth ? "Share of a root's Mastery" : "Progress to Master"}</div><div class="bar" style="--c:${root.c}"><span class="bar__fill" style="width:${prog.toFixed(1)}%"></span></div>
-      <p>${n.depth ? `These hours also count toward ${esc(root.n)}. Only the root prestiges.` : `${rank(n.tot)} · ${fmt(Math.max(0, MASTER - n.tot))} h to Master`}</p></div>
+      <p>${n.depth ? `These hours also count toward ${esc(root.n)}${(n.feeds && n.feeds.length) ? `, and they also feed ${n.feeds.map(esc).join(", ")}` : ""}. Only the root prestiges.` : `${rank(n.tot)} · ${fmt(Math.max(0, MASTER - n.tot))} h to Master`}</p></div>
     ${n.col ? `<div class="nc__col"><div class="nc__label">Collection</div><ul class="nc__list">${n.col.map(([t, d]) => `<li class="${d ? "" : "todo"}">${ico(d ? "u-check" : "u-lock")}${esc(t)}</li>`).join("")}</ul></div>` : ""}
     <div class="nc__verif"><div class="nc__label">Verified by</div><div class="nc__src">${root.src.map(s => `<span>${esc(s)}</span>`).join("")}</div></div>
     <div class="nc__ai">${ico("u-spark")}<span>${n.next ? `<b>AI suggestion:</b> your recent sessions look like ${esc(n.next)}. Add it as a new branch?` : `<b>AI watch:</b> a few sessions in a new direction and a sub-specialty of ${esc(n.n)} will be proposed here.`}</span></div>
-    <button type="button" class="nc__more" aria-expanded="${card.classList.contains("is-more")}">${card.classList.contains("is-more") ? "Hide details" : "Collections &amp; AI suggestion"}</button>`;
+    <button type="button" class="nc__more" aria-expanded="${card.classList.contains("is-more")}">${card.classList.contains("is-more") ? "Hide details" : "Collections &amp; AI suggestion"}</button>
+    ${n.depth ? `<div class="nc__hide"><button type="button" data-hide="${n.uid}">Hide this subtree</button></div>` : ""}`;
   if (redraw) drawTree();
 };
-card.addEventListener("click", e => { if (!e.target.closest(".nc__more")) return; card.classList.toggle("is-more"); select(selected, false); });
+card.addEventListener("click", e => {
+  const hide = e.target.closest("[data-hide]");
+  if (hide) {
+    hidden.add(hide.dataset.hide);
+    const n = nodes[hide.dataset.hide];
+    const fall = (n && n.parent) ? n.parent : current;
+    paintHiddenBar();
+    select(fall, true);
+    return;
+  }
+  if (!e.target.closest(".nc__more")) return;
+  card.classList.toggle("is-more"); select(selected, false);
+});
+document.addEventListener("click", e => {
+  const u = e.target.closest("[data-unhide]"); if (!u) return;
+  hidden.delete(u.dataset.unhide); paintHiddenBar(); drawTree();
+});
 tabs.addEventListener("click", e => { const b = e.target.closest(".root-tab"); if (b) renderTree(byId[b.dataset.id]); });
 tabs.addEventListener("keydown", e => {
   if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
@@ -457,8 +495,11 @@ tio.observe(treeEl);
 
 
 await yieldNow();
+} /* end skill tree */
+await yieldNow();
 /* ---------------- signals ---------------- */
 const R = id => byId[id];
+if ($("#signalGrid") && $("#sigFilter")) {
 const SIG = [
   { cat: "wrist", ic: "u-watch", n: "Apple Watch Series 12 / Ultra 4", k: "watchOS 27", st: "live",
     s: ["VO2 max estimate after runs, plus running power, cadence, stride and ground contact time", "Automatic swim-stroke detection, SWOLF, kickboard detection and auto sets", "HRV as often as every 5 minutes, sleep stages, sleep score and Readiness", "Fall and crash detection"],
@@ -548,30 +589,37 @@ $("#sigFilter").addEventListener("click", e => {
   sigLayout();
 });
 sigLayout();
+} /* end signals */
 
 await yieldNow();
 /* ---------------- mastery + prestige ---------------- */
 const ck = byId.cooking;
-$("#masterLvl").textContent = lvl(ck.tot);
-$(".master__sub").innerHTML = `Level <span id="masterLvl">${lvl(ck.tot)}</span> · ${rank(ck.tot)}`;
+if ($("#masterLvl")) $("#masterLvl").textContent = lvl(ck.tot);
+if ($(".master__sub")) $(".master__sub").innerHTML = `Level <span id="masterLvl">${lvl(ck.tot)}</span> · ${rank(ck.tot)}`;
 const TIERS = [
-  ["Master", "10,000 h", "#e8b86c"], ["Ember", "Prestige I", "#ff7a45"], ["Verdant", "Prestige II", "#5fd68f"],
-  ["Tidal", "Prestige III", "#4fb8f5"], ["Amethyst", "Prestige IV", "#b48cff"], ["Prismatic", "Prestige V+", "prism"]
+  ["Ember", "Prestige 1", "#ff7a45"], ["Cinder", "Prestige 2", "#ff9a3c"], ["Verdant", "Prestige 3", "#5fd68f"],
+  ["Tidal", "Prestige 4", "#4fb8f5"], ["Azure", "Prestige 5", "#6a8cff"], ["Amethyst", "Prestige 6", "#b48cff"],
+  ["Rose", "Prestige 7", "#ff7aa8"], ["Solar", "Prestige 8", "#f6c35e"], ["Mythic", "Prestige 9", "#ff6f8e"],
+  ["Astral", "Prestige 10", "prism"]
 ];
-$("#tiers").innerHTML = TIERS.map(([n, s, c], i) => `<button class="tier${c === "prism" ? " tier--prism" : ""}" role="radio" aria-checked="${i === 0}" data-c="${c}" style="--t:${c === "prism" ? "#f6c35e" : c}"><span class="tier__ring"><span>${i === 0 ? "M" : ["I", "II", "III", "IV", "V"][i - 1]}</span></span><b>${n}</b><small>${s}</small></button>`).join("");
+if ($("#tiers")) {
+$("#tiers").innerHTML = TIERS.map(([n, s, c], i) => `<button class="tier${c === "prism" ? " tier--prism is-apex" : ""}" role="radio" aria-checked="${i === 0}" data-c="${c}" style="--t:${c === "prism" ? "#f6c35e" : c}"><span class="tier__ring"><span>${i + 1}</span></span><b>${n}</b><small>${s}</small></button>`).join("");
 $("#tiers").addEventListener("click", e => {
   const b = e.target.closest(".tier"); if (!b) return;
   $$(".tier").forEach(t => t.setAttribute("aria-checked", t === b));
   const crest = $("#masterCrest"), c = b.dataset.c;
+  if (!crest) return;
   crest.style.setProperty("--c", c === "prism" ? "#f6c35e" : c);
   crest.style.borderImage = "";
   crest.classList.toggle("is-prism", c === "prism");
 });
+}
 let masterDone = false;
 const runMaster = () => {
-  if (masterDone) return; masterDone = true;
-  $("#mbarFill").style.width = (ck.tot / MASTER * 100) + "%";
-  const el = $("#masterHours"), t0 = performance.now(), D = reduce ? 1 : 2000;
+  const fill = $("#mbarFill"), el = $("#masterHours");
+  if (masterDone || !fill || !el) return; masterDone = true;
+  fill.style.width = (ck.tot / MASTER * 100) + "%";
+  const t0 = performance.now(), D = reduce ? 1 : 2000;
   const step = t => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(ck.tot * e); if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 };
@@ -579,13 +627,13 @@ const runMaster = () => {
 await yieldNow();
 /* ---------------- collections ---------------- */
 const RECIPES = [["Brown-butter chocolate chip", 1], ["Scottish shortbread", 1], ["Molasses crinkles", 1], ["Snickerdoodles", 1], ["Alfajores", 0], ["Linzer cookies", 0]];
-$("#recipes").innerHTML = RECIPES.map(([t, d]) => `<li class="recipe${d ? "" : " is-todo"}"><span class="recipe__mark">${ico("u-check")}</span>${esc(t)}</li>`).join("");
+if ($("#recipes")) $("#recipes").innerHTML = RECIPES.map(([t, d]) => `<li class="recipe${d ? "" : " is-todo"}"><span class="recipe__mark">${ico("u-check")}</span>${esc(t)}</li>`).join("");
 const SPINES = [["#5a2f3a", 86, "Vol. I"], ["#2f4a5a", 92, "Vol. II"], ["#4a3a22", 80, "Vol. III"], ["#3a2f5a", 96, "Vol. IV"], ["#2d4a3a", 88, "Vol. V"], ["#5a3a2a", 100, "Vol. VI"], ["#3a3f52", 84, "Vol. VII"], ["#523040", 94, "Vol. VIII"], ["#2f4f4f", 90, "Vol. IX"], ["#4a4030", 98, "Vol. X", 1], ["#38304a", 86, "Vol. XI", 1]];
-$("#shelf").innerHTML = SPINES.map(([c, h, t, todo]) => `<div class="spine${todo ? " is-todo" : ""}" style="--s:${c};height:${h}%"><span>${t}</span></div>`).join("");
+if ($("#shelf")) $("#shelf").innerHTML = SPINES.map(([c, h, t, todo]) => `<div class="spine${todo ? " is-todo" : ""}" style="--s:${c};height:${h}%"><span>${t}</span></div>`).join("");
 
 await yieldNow();
 /* ---------------- badges ---------------- */
-withArt(() => {
+if ($("#badges")) withArt(() => {
 
 const RAR = { common: "#b9b2a6", rare: "#5fb8ff", epic: "#b48cff", legendary: "#f0b95e", mythic: "#ff6f8e" };
 const BADGES = [
@@ -610,14 +658,14 @@ $$("#badges .badge").forEach(gate);
 await yieldNow();
 /* ---------------- resume card ---------------- */
 const CARD_ROOTS = ["cooking", "coding", "running", "reading", "music"];
-$("#pcardRoots").innerHTML = CARD_ROOTS.map(id => { const r = byId[id]; return `
+if ($("#pcardRoots")) $("#pcardRoots").innerHTML = CARD_ROOTS.map(id => { const r = byId[id]; return `
   <li class="prow" data-id="${id}"><span class="crest crest--sm" style="--c:${r.c}">${ico(r.ic)}</span>
     <div><div class="prow__name">${r.n}<small>${fmt(r.tot)} h · ${rank(r.tot)}</small></div><div class="bar" style="--c:${r.c}"><span class="bar__fill" style="width:${(r.tot / MASTER * 100).toFixed(1)}%"></span></div></div>
     <span class="prow__lvl">Lv ${lvl(r.tot)}</span></li>`; }).join("");
 const pTotal = () => CARD_ROOTS.filter(id => !$(`.prow[data-id="${id}"]`).classList.contains("is-hidden")).reduce((s, id) => s + byId[id].tot, 0);
-const paintCard = () => { $(".pcard__stats strong").textContent = fmt(pTotal()); };
-$("#resumeToggles").innerHTML = `<span>Show on card:</span>` + CARD_ROOTS.map(id => `<button class="tg" type="button" aria-pressed="true" data-id="${id}" style="--c:${byId[id].c}"><i></i>${byId[id].n}</button>`).join("");
-$("#resumeToggles").addEventListener("click", e => {
+const paintCard = () => { const el = $(".pcard__stats strong"); if (el) el.textContent = fmt(pTotal()); };
+if ($("#resumeToggles")) $("#resumeToggles").innerHTML = `<span>Show on card:</span>` + CARD_ROOTS.map(id => `<button class="tg" type="button" aria-pressed="true" data-id="${id}" style="--c:${byId[id].c}"><i></i>${byId[id].n}</button>`).join("");
+if ($("#resumeToggles")) $("#resumeToggles").addEventListener("click", e => {
   const b = e.target.closest(".tg"); if (!b) return;
   const on = b.getAttribute("aria-pressed") !== "true";
   b.setAttribute("aria-pressed", on);
@@ -633,7 +681,7 @@ const QUESTS = [
   ["cooking", "Second Street Kitchen", "Cook 200 meals for the shelter", 136, 200, "meals", "Organizer-confirmed · Community + Cooking XP"],
   ["garden", "Hill Garden Crew", "Plant 60 native shrubs on the empty lot", 22, 60, "shrubs", "Claims the lot on the guild map"]
 ];
-$("#quests").innerHTML = QUESTS.map(([id, g, t, v, m, u, rw]) => { const r = byId[id]; return `
+if ($("#quests")) $("#quests").innerHTML = QUESTS.map(([id, g, t, v, m, u, rw]) => { const r = byId[id]; return `
   <article class="quest reveal" style="--c:${r.c}">
     <div class="quest__top"><span class="crest" style="--c:${r.c}">${ico(r.ic)}</span><div><div class="quest__guild">${esc(g)}</div><h3>${esc(t)}</h3></div></div>
     <div class="bar" style="--c:${r.c}"><span class="bar__fill" data-q="${(v / m * 100).toFixed(1)}"></span></div>
@@ -657,7 +705,7 @@ const PHASES = [
     ["Opt-in, de-identified research on how people learn", "A public atlas of skill depth", "Verified resume export for schools and employers"],
     "Only after an independent privacy review."]
 ];
-$("#phases").innerHTML = PHASES.map(([k, t, sub, c, now, items, gate], qi) => `
+if ($("#phases")) $("#phases").innerHTML = PHASES.map(([k, t, sub, c, now, items, gate], qi) => `
   <li class="phase reveal${now ? " is-now is-open" : ""}" style="--c:${c}">
     <span class="phase__pin" aria-hidden="true"><i>${qi + 1}</i>${now ? "<em>You are here</em>" : ""}</span>
     <button type="button" class="phase__tog" aria-expanded="${!!now}" aria-label="Toggle ${esc(t)} details"><svg class="ic"><use href="#u-chev"/></svg></button>
@@ -672,17 +720,17 @@ const INTS = [
   ["Home & instruments", [["MEATER", 2], ["Combustion", 2], ["MIDI keyboards", 2], ["Microphone pitch", 2], ["Speech scoring", 2]]],
   ["Glasses & headsets", [["Meta Ray-Ban Display", 3], ["Snap Specs", 3], ["Apple Vision Pro", 3]]]
 ];
-$("#intGroups").innerHTML = INTS.map(([g, xs]) => `<div class="int-group"><h4>${g}</h4><ul>${xs.map(([n, p]) => `<li class="${p > 1 ? "p2" : ""}" title="Phase ${p}">${esc(n)}</li>`).join("")}</ul></div>`).join("") +
+if ($("#intGroups")) $("#intGroups").innerHTML = INTS.map(([g, xs]) => `<div class="int-group"><h4>${g}</h4><ul>${xs.map(([n, p]) => `<li class="${p > 1 ? "p2" : ""}" title="Phase ${p}">${esc(n)}</li>`).join("")}</ul></div>`).join("") +
   `<div class="int-legend" style="grid-column:1/-1"><span><i></i>Phase 1</span><span><i class="d"></i>Phase 2–3</span></div>`;
 
 await yieldNow();
 /* ---------------- permissions demo ---------------- */
 const PERMS = [["u-watch", "GPS route", "Watch, during workouts only", true], ["u-watch", "Heart rate & cadence", "Watch, during workouts only", true], ["i-running", "Strava activities", "Shown only to you, per Strava's terms", false], ["u-pin", "Coarse location", "For the guild map only, at neighbourhood level", false]];
-$("#permList").innerHTML = PERMS.map(([ic, t, d, on], i) => `<div class="perm__row"><span class="sig__icon">${ico(ic)}</span><div><div class="perm__t">${t}</div><div class="perm__d">${d}</div></div><button class="switch" role="switch" aria-checked="${on}" aria-label="${t}"></button></div>`).join("");
-$("#permList").addEventListener("click", e => { const s = e.target.closest(".switch"); if (s) s.setAttribute("aria-checked", s.getAttribute("aria-checked") !== "true"); });
+if ($("#permList")) $("#permList").innerHTML = PERMS.map(([ic, t, d, on], i) => `<div class="perm__row"><span class="sig__icon">${ico(ic)}</span><div><div class="perm__t">${t}</div><div class="perm__d">${d}</div></div><button class="switch" role="switch" aria-checked="${on}" aria-label="${t}"></button></div>`).join("");
+if ($("#permList")) $("#permList").addEventListener("click", e => { const s = e.target.closest(".switch"); if (s) s.setAttribute("aria-checked", s.getAttribute("aria-checked") !== "true"); });
 
 /* ---------------- waitlist (placeholder, stores nothing) ---------------- */
-$("#wlForm").addEventListener("submit", e => {
+if ($("#wlForm")) $("#wlForm").addEventListener("submit", e => {
   e.preventDefault();
   const em = $("#wlEmail"), msg = $("#wlMsg"), ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim());
   em.classList.toggle("is-bad", !ok);
@@ -714,6 +762,7 @@ const paintHud = (step) => {
   if (hudK()) { hudK().textContent = step.hudK; hudT().textContent = step.hudT; hudS().textContent = step.hudS; }
 };
 const paintLadder = () => {
+  if (!$("#ladderRungs")) return;
   const steps = LADDERS[ladderSkill];
   const cols = steps.length;
   $("#ladderRungs").dataset.cols = cols;
@@ -723,17 +772,17 @@ const paintLadder = () => {
       <span><b>${s.n}</b><small>${s.note}</small></span>
     </button>`).join("");
   const s = steps[ladderIdx];
-  $("#ladderDetail").innerHTML = `<p><strong>${s.n}.</strong> ${s.s}</p><div class="ladder__hud">${s.hudK}\n${s.hudT}\n${s.hudS}</div>`;
+  const det = $("#ladderDetail"); if (det) det.innerHTML = `<p><strong>${s.n}.</strong> ${s.s}</p><div class="ladder__hud">${s.hudK}\n${s.hudT}\n${s.hudS}</div>`;
   paintHud(s);
 };
-$("#ladderTabs").addEventListener("click", e => {
+if ($("#ladderTabs")) $("#ladderTabs").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   $$("#ladderTabs button").forEach(x => x.setAttribute("aria-selected", x === b));
   ladderSkill = b.dataset.skill;
   ladderIdx = ladderSkill === "cooking" ? 1 : 0;
   paintLadder();
 });
-$("#ladderRungs").addEventListener("click", e => {
+if ($("#ladderRungs")) $("#ladderRungs").addEventListener("click", e => {
   const b = e.target.closest(".rung"); if (!b) return;
   ladderIdx = +b.dataset.i;
   paintLadder();

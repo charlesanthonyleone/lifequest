@@ -50,7 +50,7 @@ labelled as such on the page; nothing here is a partnership — these are public
 
 ## Open questions before any public launch
 - Garmin, Oura and WHOOP all require approved developer access beyond small test caps (Garmin Starter: 1,000 users; Oura: 10 users until approval).
-- Health data (HRV, sleep, cycle tracking) may fall under HIPAA-adjacent, FTC Health Breach Notification and state privacy laws (e.g. Washington My Health My Data Act). Needs a lawyer before collection at scale.
+- Health data (HRV, sleep, cycle tracking) may fall under federal and state consumer and health-privacy laws (for example the FTC Health Breach Notification Rule, and state statutes such as the Washington My Health My Data Act). Needs a lawyer before collection at scale.
 - Meta Ray-Ban Display third-party apps are a developer preview (May 2026); distribution terms are not final.
 - Accuracy claims for AI verification must come from our own testing; no vendor claims are reused as ours.
 
@@ -78,3 +78,33 @@ Two planned trees: **Cooking** and **Reading**. Nothing here is treated as a shi
 - **Challenge ladder.** Cooking: recipe visible → steps hidden → from memory → improvise. Reading: quiz per chapter → per book → synthesis (connect this book to others on your shelf). The ladder is how skills grow: the challenge is raised slowly. The same ladder can run on a phone today; glasses make the hiding of the list feel natural.
 
 Snap Specs (consumer launch 16 Sep 2026) and Vision Pro (hand tracking; no app access to eye-tracking) are later glasses and headset options, still tagged Coming next. LifeQuest will not claim gaze-based reading skills on Vision Pro.
+
+
+## Data-sale design (planned, not built)
+
+The public site describes how LifeQuest is *designing* a data pipe. None of the techniques below are a claim that a live product already ships them. They are standard methods we are designing toward. The written data agreement and the terms are in legal review; this file is not legal advice and is not those terms.
+
+- **Encryption in transit and at rest.** Transport Layer Security for data in motion is specified in NIST SP 800-52 Rev. 2, *Guidelines for the Selection, Configuration, and Use of Transport Layer Security (TLS) Implementations* (2020/2022). Storage encryption, as a design pattern for data at rest, is treated in NIST SP 800-111, *Guide to Storage Encryption Technologies for End User Devices*.
+  https://csrc.nist.gov/pubs/sp/800/52/r2/final
+  https://csrc.nist.gov/pubs/sp/800/111/final
+- **Process a live stream on-device or in memory, then discard the raw video or audio.** This is data minimisation: keep only what the feature needs, and do not store the raw capture. It is a design choice, not a finished audit. A clear public statement of the same idea (process on the device, limit what leaves it) is Apple's *Platform Security* guide, “About App privacy and data use” / on-device processing discussion, and the ICO's data-minimisation principle under UK GDPR (the principle, not a claim that LifeQuest is in that regime).
+  https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/
+- **Sell only aggregated or de-identified statistics, never raw video, audio, location or biometric data from individuals.** De-identification as a technical program — and its limits — is described in NIST SP 800-188, *De-Identifying Government Datasets: Techniques and Governance* (2023). We use “de-identified” in that sense, and we do not treat de-identification as a guarantee against re-identification.
+  https://csrc.nist.gov/pubs/sp/800/188/final
+- **Differential privacy, or similar noise, to scramble a sale so it is a statistic rather than a portrait of one person.** The formal idea is Cynthia Dwork's work on differential privacy; a current practical reference for evaluating it is NIST SP 800-226, *Guidelines for Evaluating Differential Privacy Guarantees* (2025), and the U.S. Census Bureau's published use of differential privacy for the 2020 Census.
+  https://csrc.nist.gov/pubs/sp/800/226/final
+  https://www.census.gov/programs-surveys/decennial-census/decade/2020/planning-management/process/disclosure-avoidance.html
+- **Short retention, and the ability to see, export, or delete your data.** Short retention follows the same minimisation idea as above. Access, export and deletion are ordinary consumer-privacy rights in several U.S. state laws (for example the California Consumer Privacy Act / CPRA). Citing them is not a claim that LifeQuest is already certified under any of them.
+  https://cppa.ca.gov/regulations/pdf/cppa_regs.pdf
+
+LifeQuest sells some data only with opt-in consent. Selling is off by default and the app is designed to work without it. If a sale happens, the public copy is that it would go only to vetted top US vendors under a written data agreement, which is in legal review.
+
+
+## Ages and families (designed for COPPA compliance)
+
+LifeQuest is designed for COPPA compliance. That is not a claim that the product is COPPA-certified, and it is not legal advice. The Children's Online Privacy Protection Act (15 U.S.C. §§ 6501–6506) and the FTC's COPPA Rule (16 C.F.R. part 312) require verifiable parental consent before collecting personal information from a child under 13, and they restrict what can be done with that information. The FTC's current COPPA guidance is the public reference we are designing toward:
+
+https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa
+https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions
+
+The public site describes three planned tiers: under 13 (parent-managed accounts, verifiable parental consent, kids' data is not sold, all-time mode and the camera are off, parents can see and delete the data); 13–17 (full game, data selling permanently off, all-time mode locked); 18+ (full game, including an opt-in data sale that stays off by default). The written terms are in legal review.

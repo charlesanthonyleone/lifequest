@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="lifequest-build" content="r12-life-quest-multipage">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pricing — LifeQuest planned tiers, Quest Energy, and a straight talk about data</title>
+<meta name="description" content="Planned prices, not live, and no checkout. Adventurer is free. Initiate, Champion, and a $70 lifetime base game are the current plan. Straight talk about selling data, and a GitHub Sponsors link.">
+<meta name="theme-color" content="#0a0910">
+<meta property="og:title" content="Pricing — LifeQuest planned tiers, Quest Energy, and a straight talk about data">
+<meta property="og:description" content="Planned prices, not live, and no checkout. Adventurer is free. Initiate, Champion, and a $70 lifetime base game are the current plan. Straight talk about selling data, and a GitHub Sponsors link.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="styles.css" as="style">
+<style>@font-face{font-family:"Cinzel";src:url(fonts/Cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{--bg:#0a0910;--bg2:#0f0d15;--text:#f4ede3;--gold:#e8b86c;--gold2:#f8dfa8}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-pricing">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e2b0"/><stop offset=".55" stop-color="#e3ae5f"/><stop offset="1" stop-color="#a8702f"/></linearGradient>
+<linearGradient id="gGoldM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".35" stop-color="#e8b458"/><stop offset=".65" stop-color="#a8681c"/><stop offset="1" stop-color="#f4d081"/></linearGradient>
+<symbol id="i-cooking" viewBox="0 0 24 24"><path d="M4 11.5h16v2.5a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2.5 11.5H4M20 11.5h1.5"/><path d="M9 3.8c-.9 1.1.9 1.9 0 3.4M12 3c-.9 1.1.9 1.9 0 3.4M15 3.8c-.9 1.1.9 1.9 0 3.4"/></symbol>
+<symbol id="i-baking" viewBox="0 0 24 24"><path d="M4.5 13.5c0-4 3.4-7 7.5-7s7.5 3 7.5 7v1.5a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/><path d="M8.5 10.5l1.5 2M12 9.5v2.6M15.5 10.5l-1.5 2"/><path d="M6 20h12"/></symbol>
+<symbol id="i-running" viewBox="0 0 24 24"><path d="M3 16.8h12.6a5 5 0 0 0 5-5c0-.6-.4-1.1-1-1.2l-4.2-.7-2.6-3.7-2.6 1.3.8 2.6-4 1.6-3 .4c-.6.1-1 .6-1 1.2z"/><path d="M3 20h17.5"/><path d="M5.5 7.5h3.5M3 4.8h4.5"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.3l11-2.1v12.6"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.4" cy="15.8" r="2.6"/><path d="M9 9.2l11-2.1"/></symbol>
+<symbol id="i-coding" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4l-3.2 16"/></symbol>
+<symbol id="i-reading" viewBox="0 0 24 24"><path d="M12 6.2C10 4.6 7 4.1 3.5 4.6v13.6c3.5-.5 6.5 0 8.5 1.6 2-1.6 5-2.1 8.5-1.6V4.6C17 4.1 14 4.6 12 6.2z"/><path d="M12 6.2v13.6"/></symbol>
+<symbol id="i-language" viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.8 5.8 6 7.2M10 5c-.7 3.5-3 6.3-6.5 7.8"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/></symbol>
+<symbol id="u-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="u-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+<symbol id="u-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="wordmark" href="index.html" aria-label="LifeQuest home">
+      <svg class="sigil" viewBox="0 0 40 40" aria-hidden="true">
+        <path class="sigil__frame" d="M20 2.5L36.5 20 20 37.5 3.5 20z"/>
+        <path class="sigil__frame sigil__frame--inner" d="M20 7L32 20 20 33 8 20z"/>
+        <path class="sigil__tree" d="M20 11.5v17M20 17.5l-4.6-4.2M20 17.5l4.6-4.2M20 21.5l-3.2-2.2M20 21.5l3.2-2.2M20 28.5l-4 2.6M20 28.5l4 2.6"/>
+        <circle class="sigil__node" cx="20" cy="10.6" r="1.6"/><circle class="sigil__node" cx="15" cy="12.9" r="1.1"/><circle class="sigil__node" cx="25" cy="12.9" r="1.1"/>
+      </svg>
+      <span class="wordmark__text"><span class="wm-life">Life</span><span class="wm-quest">Quest</span></span>
+    </a>
+        <nav class="nav__links" id="navlinks" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="quests.html">Quests</a>
+      <a href="skills.html">Skills</a>
+      <a href="habits.html">Habits</a>
+      <a href="dogs.html">Dogs</a>
+      <a href="prestige.html">Prestige</a>
+      <a href="pricing.html" aria-current="page">Pricing</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--gold btn--sm" href="index.html#waitlist">Join the waitlist</a>
+      <button class="nav__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><svg><use href="#u-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="page-hero__world" aria-hidden="true"><div class="hw-rays"></div></div>
+  <div class="wrap">
+    <p class="hero__kicker"><span class="rune-l" aria-hidden="true"></span>Planned prices<span class="rune-r" aria-hidden="true"></span></p>
+    <h1 id="page-title">Play what you can, <em>pay when it costs us.</em></h1>
+    <p class="hero__lede">These are planned tiers, not live prices, and there is no checkout on this page. Adventurer is free for the parts that don't need a device. The paid tiers exist because storage, devices, and AI quests cost real money.</p>
+    
+  </div>
+</section>
+<section class="section" id="plans" aria-labelledby="plans-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Tiers · planned, not live</p>
+      <h2 id="plans-title" class="reveal">Four ways in, <em>and Quest Energy on top.</em></h2>
+      <p class="section__lede reveal">Nothing here can be purchased today. The names and numbers are the current plan, so you can see the shape of it.</p>
+    </header>
+    <div class="plans">
+      <article class="plan reveal">
+        <h3>Adventurer</h3>
+        <div class="plan__price">Free <small>planned</small></div>
+        <ul>
+          <li>Non-device play: coding, reading logs, the WoW Forever add-on.</li>
+          <li>It can count WoW Forever. It cannot count real-life Running, Hiking, or Trails — those need a device.</li>
+          <li>Self-made quests, the trees you can fill without sensors, and the habit board.</li>
+        </ul>
+        <span class="tag plan__tag">Planned · not for sale</span>
+      </article>
+      <article class="plan reveal">
+        <h3>Initiate</h3>
+        <div class="plan__price">~$5/mo <small>trial · planned</small></div>
+        <ul>
+          <li>Devices: glasses, rings, and the watches that can judge a run or a hike.</li>
+          <li>Your first AI quest, plus weekly and group quests.</li>
+          <li>Capped, like a WoW trial: no subtrees, and a level cap.</li>
+        </ul>
+        <span class="tag plan__tag">Planned · not for sale</span>
+      </article>
+      <article class="plan plan--feat reveal">
+        <span class="plan__badge">Daily use</span>
+        <h3>Champion</h3>
+        <div class="plan__price">~$15/mo <small>planned</small></div>
+        <ul>
+          <li>For daily, heavy play: more storage, more tokens, the full device set.</li>
+          <li>Subtrees and the uncapped climb, as far as the plan currently goes.</li>
+          <li>AI quests still spend Quest Energy credits.</li>
+        </ul>
+        <span class="tag plan__tag">Planned · not for sale</span>
+      </article>
+      <article class="plan reveal">
+        <h3>Lifetime Base Game</h3>
+        <div class="plan__price">$70 <small>one-time · planned</small></div>
+        <ul>
+          <li>All subtrees, making trees, and devices, without a monthly base fee.</li>
+          <li>AI quests still use Quest Energy credits after that.</li>
+          <li>A one-time door into the base game, not a promise that AI is free forever.</li>
+        </ul>
+        <span class="tag plan__tag">Planned · not for sale</span>
+      </article>
+    </div>
+    <div class="credits reveal">
+      <h3>Quest Energy credits</h3>
+      <p>Personalized AI quests spend credits. Re-rolls are free. Self-made quests are free. Credits roll over for three months, and you can top them up. This is the planned meter, not a live wallet, and no amounts are billed from this site.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="data" aria-labelledby="data-title">
+  <div class="wrap">
+    <div class="data-talk">
+      <p class="eyebrow"><span class="eyebrow__rune"></span>Data, straight</p>
+      <p class="data-notice">NOTICE: We may sell your sensitive personal data.</p>
+      <h2 id="data-title">Yes, we sell data.</h2>
+      <p class="lead">LifeQuest sells some data, only with your opt-in. Selling is off by default, and the app works without it.</p>
+      <p>We offer that choice because the watches and glasses we work with already collect data and sell it. Pretending we wouldn't, while we still use those partners, would be fake purity.</p>
+      <p>The goal we're building toward is our own LifeQuest glasses and watches, where that sale is not part of the deal. That takes a vast amount of money. All profits go first toward our own glasses and watches.</p>
+      <p>Want those data-free devices, and data-free play, sooner? You can donate through GitHub Sponsors.</p>
+      <p><a class="sponsor" href="https://github.com/sponsors/charlesanthonyleone" rel="noopener" target="_blank">Sponsor · Donate</a></p>
+      <p>Sorry it isn't perfect yet. This is a one-man hobby project.</p>
+      <p>Health and activity data is only ever shared with your clear opt-in consent, and you can see, export, or delete yours.</p>
+      <p>If you do opt in to a sale, we would sell only aggregated or de-identified statistics, never raw video, audio, location or biometric data from individuals, and only to vetted top US vendors under a written data agreement. The data agreement and the terms are in legal review. We are not writing legal terms on this page.</p>
+      <p>Here is how we're designing the pipe — planned, not built. None of this is a claim that the live product already does it.</p>
+      <ul class="tech">
+        <li>Encryption in transit and at rest, as the way the system is being designed.</li>
+        <li>Live video and audio processed on the device or in memory, then discarded. Raw footage is not stored.</li>
+        <li>Differential privacy, or similar noise, to scramble what a sale would contain, so it is a statistic, not a portrait of one person.</li>
+        <li>Short retention: we keep what we need to run the game, then we let it go.</li>
+        <li>You can see, export, or delete yours.</li>
+      </ul>
+            <p>Accounts are designed in three age tiers, and designed for COPPA compliance — not claimed as COPPA-certified. Under 13, parents register and manage the account with verifiable parental consent; kids' data is not sold; all-time mode and the camera are off; parents can see and delete the data. From 13 to 17, the full game is open, but data selling is permanently off and all-time mode is locked. At 18 and over, the opt-in sale is available, still off by default. The detail is in <a href="#ages">Ages and families</a>.</p>
+      <p class="data-legal">Sources for those techniques are listed in <a href="RESEARCH.md">Research &amp; sources</a>. This is a design preview, not a finished compliance program.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="ages" aria-labelledby="ages-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Ages and families</p>
+      <h2 id="ages-title" class="reveal">Three tiers. <em>Designed for COPPA compliance.</em></h2>
+      <p class="section__lede reveal">This is how accounts are designed to work. It is not a claim that LifeQuest is COPPA-certified. The terms are in legal review.</p>
+    </header>
+    <div class="ages">
+      <article class="age-tier reveal">
+        <p class="age-rule">Under 13</p>
+        <h3>Parents run the account</h3>
+        <p>Parents register and manage kids' accounts, with verifiable parental consent, designed for COPPA compliance. Kids' data is not sold. All-time mode is off, and the camera is off. Parents can see and delete the data.</p>
+      </article>
+      <article class="age-tier reveal">
+        <p class="age-rule">13–17</p>
+        <h3>The full game, with locks</h3>
+        <p>Quests, trees and play are open. Data selling is permanently off. All-time mode is locked. The opt-in sale does not appear on these accounts.</p>
+      </article>
+      <article class="age-tier reveal">
+        <p class="age-rule">18+</p>
+        <h3>Everything, if you choose it</h3>
+        <p>The full game, including the opt-in data sale — which is still off by default, and the app works without it. All-time mode can be turned on, with a visible recording light, if you want it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="sorry-title">
+  <div class="wrap">
+    <div class="apology">
+      <h2 id="sorry-title">A sincere note on why this can't be fully free.</h2>
+      <p>I would like it to be. Data storage and AI cost real money, and this is a one-man hobby project. The prices above are planned, not live; there is no checkout here, and nothing will be billed from this page. If you still want to help the data-free devices arrive sooner, the <a href="#data">Data</a> section is the honest version of how, including a sponsor link. Thank you for reading it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="waitlist-page" aria-labelledby="wl-mini-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Waitlist</p>
+      <h2 id="wl-mini-title" class="reveal">Plant your first root.</h2>
+      <p class="section__lede reveal">Join the waitlist for early access. This preview stores and sends nothing.</p>
+    </header>
+    <form class="wl-form" id="wlForm" novalidate>
+      <label class="field"><span>Email</span><input type="email" name="email" id="wlEmail" placeholder="you@example.com" autocomplete="email" required></label>
+      <label class="field"><span>First root</span>
+        <select name="root" id="wlRoot">
+          <option>Cooking</option><option>Running</option><option>Reading</option><option>Coding</option><option>Music</option><option>WoW Forever</option><option>Something else</option>
+        </select>
+      </label>
+      <button class="btn btn--gold" type="submit">Enlist · Join the waitlist</button>
+    </form>
+    <p class="wl-msg" id="wlMsg" role="status"></p>
+    <p class="fine">Preview only: this form stores and sends nothing yet. The real waitlist opens once the backend exists.</p>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a class="wordmark wordmark--foot" href="index.html" aria-label="LifeQuest home">
+      <svg class="sigil" viewBox="0 0 40 40" aria-hidden="true"><path class="sigil__frame" d="M20 2.5L36.5 20 20 37.5 3.5 20z"/><path class="sigil__tree" d="M20 11.5v17M20 17.5l-4.6-4.2M20 17.5l4.6-4.2M20 28.5l-4 2.6M20 28.5l4 2.6"/></svg>
+      <span class="wordmark__text"><span class="wm-life">Life</span><span class="wm-quest">Quest</span></span>
+    </a>
+    <ul class="footer__nav"><li><a href="index.html">Home</a></li> <li><a href="quests.html">Quests</a></li> <li><a href="skills.html">Skills</a></li> <li><a href="habits.html">Habits</a></li> <li><a href="dogs.html">Dogs</a></li> <li><a href="prestige.html">Prestige</a></li> <li><a href="pricing.html" aria-current="page">Pricing</a></li> <li><a href="pricing.html#data">Data</a></li> <li><a href="pricing.html#ages">Ages</a></li> <li><a href="index.html#waitlist">Waitlist</a></li> <li><a href="RESEARCH.md">Research</a></li></ul>
+    <p>A concept from <a href="https://inteloasis.com/#/IdeaDetail?id=idea-22" rel="noopener" target="_blank">IntelOasis</a> by Charles Leone. Preview build: every player, figure, quest and trail shown is demo data. Device capabilities are real and linked to their sources. Prices and partnerships described here are planned, not live.</p>
+    <p class="fine">Third-party names describe planned compatibility only. <a href="RESEARCH.md">Research &amp; sources</a>. LifeQuest sells some data, only with your opt-in — off by default, and only on 18+ accounts. Under 18, selling stays off. <a href="pricing.html#ages">Ages and families</a>. <a href="pricing.html#data">How we talk about data</a>.</p>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

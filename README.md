@@ -1,7 +1,7 @@
-# LifeQuest landing page (local preview, r4)
+# LifeQuest (multi-page preview, r12)
 Static site: index.html + styles.css + app.js + fonts/ (self-hosted Cinzel, Inter, Geist Mono) + assets/favicon.svg.
 Run: `python3 -m http.server 8765 --bind 127.0.0.1 -d /workspace/lifequest` → http://127.0.0.1:8765/
-Screenshots: `python3 shot.py` → /workspace/qualor-lifequest/r4/
+Screenshots: `python3 shot.py` → /workspace/qualor-lifequest/r12/
 Research & sources: RESEARCH.md. Not published or pushed anywhere. All player data is demo.
 
 ## r4 changes
@@ -87,3 +87,18 @@ Everything new lives in `motion.css` + `motion.js`. app.js injects motion.js aft
 - Replaced the portal's mushy repeating letter-like glyphs with a deliberate geometric chevron and diamond-lattice moulding. No faces or figures. The parchment map was already clean and was left unchanged.
 - The reserved `.ach-slot` keeps its height so the achievement toast cannot cover a badge, but the dashed empty rectangle is hidden at rest.
 - Build marker: `<meta name="lifequest-build" content="r11-faceless-altar-deliberate-runes">`.
+
+
+## r12 — LIFE + QUEST multi-page (2026-11-28)
+- Six pages with a shared nav and footer: Home (index.html), Quests, Skills, Habits, Prestige, Pricing.
+- Home is a one-scroll trailer. The centerpiece is LIFE + QUEST ("Lifing and questing") with a live quest box demo (local curated pool, no API). Personalized AI quests use credits; re-rolls are free. Deeper rooms are linked from a five-card gate row.
+- quests.html: play styles per skill, anti-burnout rules (easy wins, back off after missed days, no streak-shaming), self-made quests free, AI quests use credits, weekly community quests, and the full interactive box.
+- skills.html: the real branching talent tree lives here. Subtree hours flow upward (WoW Forever fishing feeds Fishing; Inn Cooking feeds Cooking, Video Games, and WoW Forever). Users can hide subtrees. Collections sit on this page too.
+- habits.html: optional Habitica-like habit builder, tasks, and a day organizer behind an opt-in toggle. Checking a box ticks the demo XP. Stores nothing.
+- prestige.html: Mastery is the 10,000-hour badge, separate from prestige. Prestige is a 1–10 colour ladder from XP and quest completion, capped at ten per root so people branch.
+- pricing.html: planned tiers, not live, and no checkout — Adventurer (free, non-device play), Initiate (~$5/mo trial, devices, first AI quest, caps), Champion (~$15/mo, daily use), Lifetime Base Game ($70 one-time). Quest Energy credits roll over 3 months. A sincere apology sits under the plans.
+- DATA (pricing.html#data): a straight talk in the project author's voice. LifeQuest sells some data, only with your opt-in; selling is off by default and the app works without it. Texas-style notice: “NOTICE: We may sell your sensitive personal data.” All profits go first toward our own glasses and watches. Data-free devices are the goal being built toward. A live Sponsor · Donate button points at https://github.com/sponsors/charlesanthonyleone. If you opt in, the design is to sell only aggregated or de-identified statistics, never raw video, audio, location or biometric data from individuals, and only to vetted top US vendors under a written data agreement (in legal review). Encryption, on-device stream-and-discard, differential privacy and short retention are described as how the pipe is being *designed*, not as already built. Sources are in RESEARCH.md. Accounts use three age tiers, designed for COPPA compliance (not claimed as certified): under 13 (parent-managed, kids' data is not sold, all-time and camera off), 13–17 (full game, selling permanently off, all-time locked), 18+ (opt-in sale still off by default). See pricing.html#ages. No data-sale dollar figures.
+- Home showcases: Cooking, Gaming and Dogs, each linking deeper. Gaming: WoW Forever add-on branches into WoW Running, WoW Fishing and WoW Cooking (WoW Cooking also feeds Cooking and Video Games). FPS play (Call of Duty, Halo) is logged from public stat-tracker websites; LifeQuest never reads game memory and never looks like cheat software.
+- dogs.html: the dog has its own skill tree (listening, Sit and Spin as whole branches, recall, a Work tree for working breeds such as a Belgian Malinois), prestige, daily/weekly training quests, and a relationship meter for the work of the partnership — not a medical score. Planned inputs: a biometric collar and the glasses camera. Interactive demo. No cartoon dogs; no human faces. Featured cat case study (hunting/fighting trees auto-built from personality) framed as a funded experiment, with a Donate button to GitHub Sponsors. Community trees are mocked on skills.html.
+- Settings (quests.html, habits.html, dogs.html): Nag mode and All-time mode, both off by default. All-time is never pushed, has a visible recording light when on, never records conversation audio, never runs face recognition on bystanders (faces blurred or discarded and never sold), auto-pauses in private places, and includes a respect-other-people's-rights note.
+- Build marker: `<meta name="lifequest-build" content="r12-life-quest-multipage">` on every page.
