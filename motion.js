@@ -32,7 +32,8 @@ await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield()
 /* ---------- site-wide sky: dusk -> night -> dawn, stars, constellations, shooting stars, clouds ---------- */
 const dusk = document.createElement("div"); dusk.id = "lqDusk"; dusk.setAttribute("aria-hidden", "true");
 const sky = document.createElement("canvas"); sky.id = "lqSky"; sky.setAttribute("aria-hidden", "true");
-document.body.prepend(sky); document.body.prepend(dusk);
+/* r16: no site-wide starfield — it was the sparkle tell on the hero */
+if (false) { document.body.prepend(sky); document.body.prepend(dusk); }
 const sctx = sky.getContext("2d");
 let SW = 0, SH = 0, stars = [], links = [], shoots = [], clouds = [], nextShoot = 0;
 const sizeSky = () => {
@@ -101,8 +102,7 @@ const scrollSky = () => {
   r.setProperty("--dawn", (.12 * Math.max(0, (p - .6) / .4)).toFixed(3));
 };
 addEventListener("scroll", scrollSky, { passive: true }); scrollSky();
-if (reduce) { drawSky(0, 0); } else jobs.add(drawSky);
-requestAnimationFrame(() => sky.classList.add("is-on"));
+/* r16: starfield draw disabled */
 
 await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* ---------- bursts ---------- */
@@ -245,7 +245,7 @@ await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield()
       const y = scrollY;
       pars.forEach(p => { const d = +p.dataset.depth || .2; p.style.transform = `translate3d(${(-mx * d * 90).toFixed(1)}px,${(y * d).toFixed(1)}px,0)`; });
       if (sig) { sig.style.transform = `translate3d(${(mx * 26).toFixed(1)}px,${(y * .42 + my * 18).toFixed(1)}px,0) scale(${(1 + y / 2600).toFixed(4)})`; sig.style.opacity = Math.max(0, 1 - y / (innerHeight * .9)).toFixed(3); }
-      if (stage) { stage.style.transform = `translate3d(0,${(y * .18).toFixed(1)}px,0)`; stage.style.opacity = Math.max(0, 1 - y / (innerHeight * .8)).toFixed(3); }
+      if (stage) { /* r16: keep title still and fully readable */ }
       if (rays) rays.style.translate = `${(mx * -40).toFixed(1)}px 0`;
     });
   }
@@ -308,73 +308,22 @@ await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield()
   }
 
 await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
-  // 4) bloom stars across the sky, kept off the copy
-  const hc = document.createElement("canvas"); hc.className = "lq-herocv"; hc.setAttribute("aria-hidden", "true");
-  const world = $(".hero__world", hero); world && world.insertBefore(hc, $(".hw-par", world));
-  const c2 = hc.getContext("2d");
-  let HW = 0, HH = 0, hs = [];
-  const layout = () => {
-    const r = hero.getBoundingClientRect(); HW = r.width; HH = r.height;
-    hc.width = HW * DPR; hc.height = HH * DPR; c2.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const n = small ? 14 : 30;
-    hs = Array.from({ length: n }, (_, i) => ({ x: rnd(8, HW - 8), y: rnd(8, HH * .62), r: rnd(1, 1.7), p: rnd(0, 6.28), s: rnd(.5, 1.4), d: .15 + i / n * 1.3, hue: Math.random() < .35 ? "190,215,255" : "255,232,190" }));
-  };
-  layout(); addEventListener("resize", layout);
-  const star = (x, y, r, a, rgb, bloom) => {
-    glow(c2, rgb, x, y, r * bloom, a * .55);
-    c2.globalAlpha = a; c2.fillStyle = `rgb(${rgb})`; c2.beginPath(); c2.arc(x, y, r, 0, 6.283); c2.fill();
-    c2.globalAlpha = a * .5; c2.fillRect(x - r * 6, y - .5, r * 12, 1); c2.fillRect(x - .5, y - r * 6, 1, r * 12); c2.globalAlpha = 1;
-  };
-  const drawStars = t => {
-    if (!hVis) return;
-    const s = (t - T0) / 1000;
-    c2.clearRect(0, 0, HW, HH); c2.globalCompositeOperation = "lighter";
-    for (const h of hs) {
-      const ign = reduce ? 1 : ease((s - h.d) / .5), flash = reduce ? 0 : Math.max(0, 1 - Math.abs(s - h.d - .35) * 3);
-      if (ign <= 0) continue;
-      const tw = .65 + .35 * Math.sin(t / 1000 * h.s + h.p);
-      star(h.x, h.y - scrollY * .06, h.r * (1 + flash * .8), Math.min(1, (.5 + .5 * tw) * ign + flash * .4), h.hue, 9 + flash * 10);
-    }
-    c2.globalCompositeOperation = "source-over";
-  };
-  if (reduce) drawStars(T0 + 1e5); else jobs.add(drawStars);
+  // 4) r16: bloom stars removed (sparkle tell)
 
 await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
-  // 5) the title catches the light every few seconds
+    // 5) the title catches the light every few seconds
   const ht = $(".ht", hero);
-  if (ht && !reduce) setInterval(() => { if (hidden || !hVis) return; replay(ht, "is-sweep"); }, 6500);
+  /* r16: no recurring title sheen */
 
 await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
   // 6) level-up beat on the character sheet the first time it is on screen
-  if (!reduce) {
-    const sh = $(".sheet"); let fired = false;
-    if (sh) new IntersectionObserver((e, o) => {
-      if (fired || e[0].intersectionRatio < .5) return; fired = true; o.disconnect();
-      setTimeout(() => {
-        replay(sh, "lq-flare");
-        const cr = $(".sheet__crest", sh) || sh, r = cr.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        burst(cx, cy, "#ffd98a", small ? 26 : 40, small ? 110 : 160);
-        setTimeout(() => burst(cx, cy, "#8fd2ee", small ? 12 : 18, small ? 70 : 100), 140);
-        const up = document.createElement("div"); up.className = "lq-bigup"; up.setAttribute("aria-hidden", "true");
-        up.innerHTML = "<b>Level up</b><small>Cooking · demo</small>"; sh.append(up);
-        setTimeout(() => up.remove(), 2600);
-      }, 350);
-    }, { threshold: [0, .5, 1] }).observe(sh);
-  }
+  /* r16: no first-view particle burst or Level Up overlay */
 }
 
 await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
 /* ---------- section ambience: drifting arcane fog and a slow rune circle behind every screen ---------- */
 const secs = $$("main > section:not(.hero)");
-secs.forEach(s => { const fx = document.createElement("div"); fx.className = "sec-fx"; fx.setAttribute("aria-hidden", "true"); fx.innerHTML = "<i></i><i></i><i></i>"; s.prepend(fx); });
-if (!reduce) {
-  let sq = 0;
-  const parSec = () => {
-    sq = 0; const H = innerHeight;
-    secs.forEach(s => { if (!s.classList.contains("lq-live")) return; const r = s.getBoundingClientRect(), fx = s.firstElementChild; if (fx && fx.classList.contains("sec-fx")) fx.style.transform = `translate3d(0,${((r.top + r.height / 2 - H / 2) * -.18).toFixed(1)}px,0)`; });
-  };
-  addEventListener("scroll", () => { if (!sq) sq = requestAnimationFrame(parSec); }, { passive: true });
-}
+/* r16: no section rune-circle / arcane fog overlay */
 
 
 
@@ -389,8 +338,8 @@ if (sheet) {
       const cr = $(".crest", row), r = cr.getBoundingClientRect(), col = getComputedStyle(row.querySelector(".bar")).getPropertyValue("--c").trim() || "#f8dfa8";
       const tag = document.createElement("span"); tag.className = "lq-xp lq-xp--crest"; tag.textContent = feedXp();
       // the chip rises off the skill's crest, never over the hours, bar or level text
-      cr.append(tag);
-      if (r.width) burst(r.left + r.width / 2, r.top + r.height / 2, col, 10, 34);
+      if (cr) cr.append(tag); else row.append(tag);
+      /* r16: no chip burst */
     }
   })).observe(sheet, { subtree: true, attributes: true, attributeFilter: ["class"] });
   const lastL = new Map();
@@ -399,7 +348,7 @@ if (sheet) {
     if (old && v > old) {
       const row = b.closest(".srow"), up = document.createElement("span");
       up.className = "lq-lvlup lq-lvlup--crest"; up.textContent = "Lv " + v; ($(".crest", row) || row).append(up);
-      const r = row.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, "#ffd98a", 26, 90);
+      /* r16: no level-up burst */
     }
     lastL.set(b, v);
   })).observe(sheet, { subtree: true, childList: true, characterData: true });

@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="lifequest-build" content="r15-studio-inner">
+<meta name="lifequest-build" content="r16-quiet-hero">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dogs — LifeQuest: your dog gets its own skill tree</title>
-<meta name="description" content="Your dog gets its own skill profile tree. Biometric collars and the glasses camera watch behaviour. Sit and Spin become whole branches. Work trees exist for working breeds. Training becomes quests, with a relationship meter. Accounts follow age tiers, designed for COPPA compliance. Demo data.">
+<meta name="description" content="Your dog gets its own skill profile tree. When LifeQuest launches, planned inputs are a biometric collar and, later, the glasses camera. Sit and Spin become whole branches. This is not a live product, and nothing is collected yet.">
 <meta name="theme-color" content="#0a0910">
 <meta property="og:title" content="Dogs — LifeQuest: your dog gets its own skill tree">
-<meta property="og:description" content="Your dog gets its own skill profile tree. Biometric collars and the glasses camera watch behaviour. Sit and Spin become whole branches. Work trees exist for working breeds. Training becomes quests, with a relationship meter. Accounts follow age tiers, designed for COPPA compliance. Demo data.">
+<meta property="og:description" content="Your dog gets its own skill profile tree. When LifeQuest launches, planned inputs are a biometric collar and, later, the glasses camera. Sit and Spin become whole branches. This is not a live product, and nothing is collected yet.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/og.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -239,6 +239,15 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;margin:0
 .rollout__name{font-size:clamp(18px,2vw,24px);color:var(--text)}
 .rollout li.is-now .rollout__name{font-size:clamp(22px,2.4vw,30px)}
 #phone-title{font-family:var(--serif);font-size:clamp(28px,3.6vw,48px);line-height:1.12;margin:0}
+
+/* r16 page palettes on first paint */
+.page-skills{--bg:#120c08;--bg2:#1b120c;--gold:#d9894a;--gold2:#f0c49a;--muted:#cbb3a0;--dim:#a89280;--line:rgba(255,190,140,.14);--line2:rgba(255,190,140,.28);--text:#f6ece2}
+.page-dogs{--bg:#061015;--bg2:#0a181e;--gold:#6eb8b2;--gold2:#c6ece7;--muted:#a9c2c0;--dim:#7e9997;--line:rgba(160,220,220,.14);--line2:rgba(160,220,220,.28);--text:#e7f2f1}
+.page-habits{--bg:#140c0b;--bg2:#1c1211;--gold:#c98a5c;--gold2:#f0d2b4;--muted:#c8b09f;--dim:#9a8778;--line:rgba(255,200,160,.14);--line2:rgba(255,200,160,.28);--text:#f6eee6}
+.page-quests{--bg:#0c0b12;--bg2:#15141c;--gold:#c4b089;--gold2:#efe4c8;--muted:#b7b0a3;--dim:#90897c;--line:rgba(230,214,180,.14);--line2:rgba(230,214,180,.28);--text:#f3efe6}
+.page-prestige{--bg:#140808;--bg2:#1d0c0c;--gold:#e06a30;--gold2:#f6b284;--muted:#cbb0a4;--dim:#9a7f74;--line:rgba(255,150,110,.16);--line2:rgba(255,150,110,.3);--text:#f8ece6}
+.page-pricing{--bg:#0a0c10;--bg2:#12151c;--gold:#b7b3a8;--gold2:#e6e0d4;--muted:#a8aeb6;--dim:#7e858e;--line:rgba(200,210,220,.14);--line2:rgba(200,210,220,.26);--text:#eef0f2}
+.page-skills,.page-dogs,.page-habits,.page-quests,.page-prestige,.page-pricing{background:var(--bg);color:var(--text)}
 </style>
 <link rel="stylesheet" href="styles.css" media="print" onload="this.onload=null;this.media='all'">
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
@@ -326,7 +335,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;margin:0
     <header class="section__head">
       <p class="eyebrow reveal"><span class="eyebrow__rune"></span>How it is judged</p>
       <h2 id="how-dogs-title" class="reveal">A collar, the glasses, <em>and an honest log.</em></h2>
-      <p class="section__lede reveal">The planned inputs are a biometric dog collar, and the glasses camera watching behaviour. Nothing here is a live product, and nothing on this page is a medical or training-outcome claim. Hours in the demo are illustrative.</p>
+      <p class="section__lede reveal">When LifeQuest launches, planned inputs are a biometric collar and, later, the glasses camera. Nothing here is a live product, nothing is collected yet, and nothing on this page is a medical or training-outcome claim. Hours in the demo are illustrative.</p>
     </header>
     <div class="qmodes">
       <article class="qmode reveal">

@@ -2286,3 +2286,492 @@ p a,
   #hab{min-height:1547px !important}
   .hab-board{min-height:926px !important}
 }
+
+/* === r16-quiet-hero ===
+   Quiet asymmetric home hero, future-tense launch copy hooks,
+   slate/etched HUD, and stronger per-page palettes. */
+
+/* —— Home hero: one painted vista, title left, no wheel —— */
+.page-home .hero{
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(72vh, 820px);
+  padding: 120px 0 100px;
+  text-align: left;
+}
+.page-home .hero__world{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #0a0c10;
+}
+.hero__vista{
+  position: absolute;
+  inset: 0;
+  background: #0a0c10 url(assets/art/hero-vista.webp) right center / cover no-repeat;
+  overflow: hidden;
+}
+@media (max-width: 640px){
+  /* Mobile art is a frieze so the title can stay LCP (same pattern as inner pages). */
+  .hero__vista{
+    inset: 0 0 auto 0;
+    height: 72px;
+    background-image: url(assets/art/hero-vista-sm.webp);
+    background-position: 72% 30%;
+  }
+  .hero__vista::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 10%, #0a0910 100%);
+    pointer-events: none;
+  }
+  .page-home .hero{ min-height: 0; padding: 96px 0 80px; }
+}
+.hero__scrim{
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8,9,12,.88) 0%, rgba(8,9,12,.62) 34%, rgba(8,9,12,.22) 58%, rgba(8,9,12,.28) 100%),
+    linear-gradient(180deg, rgba(8,9,12,.28) 0%, transparent 28%, rgba(8,9,12,.55) 100%);
+}
+.hero__fog{
+  position: absolute;
+  inset: -8% -10%;
+  pointer-events: none;
+  background: radial-gradient(50% 40% at 28% 58%, rgba(200,210,220,.16), transparent 70%);
+  animation: lqQuietFog 48s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+.hero__fog--b{
+  background: radial-gradient(45% 35% at 18% 70%, rgba(180,190,200,.1), transparent 68%);
+  animation-duration: 64s;
+  animation-delay: -12s;
+}
+.hero__shaft{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 52%, rgba(255,236,200,.08) 62%, transparent 72%);
+  animation: lqQuietShaft 28s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+@keyframes lqQuietFog{
+  0%{ transform: translate3d(0,0,0); opacity: .45; }
+  100%{ transform: translate3d(-3%,1.5%,0); opacity: .8; }
+}
+@keyframes lqQuietShaft{
+  0%,100%{ opacity: .28; }
+  50%{ opacity: .55; }
+}
+.page-home .hero__stage{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  max-width: 720px;
+  margin-left: 0;
+  margin-right: auto;
+}
+.page-home .hero__stage::before{ content: none !important; background: none !important; }
+.page-home .hero__title,
+.page-home .hero__title--lq{
+  justify-content: flex-start;
+  text-align: left;
+}
+.page-home .hero__title::before{ display: none !important; }
+
+/* First-fold typography locked (must also live in index first-paint) */
+.page-home{ font-size: 15.5px; }
+.page-home .hero__kicker{
+  display: block;
+  margin: 0 0 12px;
+  font: italic 400 16px/1.3 var(--serif);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--gold2);
+}
+.page-home .hero__kicker .rune-l,
+.page-home .hero__kicker .rune-r{ display: none; }
+.page-home .hero__title--lq{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: .12em .22em;
+  letter-spacing: -.035em;
+  margin: 0;
+}
+.page-home .hero__title--lq .ht-life,
+.page-home .hero__title--lq .ht-quest{
+  font-size: clamp(52px, 9vw, 108px);
+  line-height: .9;
+}
+.page-home .hero__title--lq .ht-plus{
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(36px, 6vw, 72px);
+  color: var(--gold);
+  text-shadow: 0 0 24px rgba(232,184,108,.55);
+  transform: translateY(-.08em);
+}
+@media (max-width: 640px){
+  .page-home .hero__title--lq .ht-life,
+  .page-home .hero__title--lq .ht-quest{ font-size: clamp(44px, 16vw, 64px); }
+  .page-home .hero__actions{ flex-direction: column; align-items: stretch; gap: 12px; width: 100%; }
+  .page-home .gbtn{ width: 100%; max-width: 340px; }
+}
+.page-home .hero__tag{
+  margin: 16px 0 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(18px, 2.1vw, 28px);
+  letter-spacing: .03em;
+  line-height: 1.3;
+  color: #f1e6d4;
+}
+.page-home .hero__lede{
+  margin: 16px 0 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #d9cfbf;
+}
+.page-home .hero__actions{
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 34px;
+  gap: 18px;
+}
+.page-home .gbtn,
+.page-home .gbtn--primary{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  min-width: 200px;
+  padding: 0 28px;
+  border-radius: 0;
+  border: 1px solid currentColor;
+  font: 500 13px/1 var(--serif);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  background: transparent;
+  clip-path: none;
+  color: var(--gold2);
+  box-shadow: none;
+}
+.page-home .gbtn::before,
+.page-home .gbtn::after{ content: none !important; display: none !important; }
+
+.page-home .hero__tag,
+.page-home .hero__lede{
+  margin-left: 0;
+  margin-right: 0;
+  max-width: 38rem;
+  text-align: left;
+}
+.page-home .hero__lede::before{ display: none !important; }
+.page-home .hero__actions{
+  justify-content: flex-start;
+}
+/* Quiet typographic facts, not a 3-stat marketing row */
+.page-home .hero__facts{
+  display: block;
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(255,226,190,.22);
+  background: none !important;
+  max-width: 38rem;
+  color: var(--muted);
+  font: italic 400 16px/1.5 var(--serif);
+  text-align: left;
+}
+.page-home .hero__facts::before,
+.page-home .hero__facts::after{ content: none !important; }
+.page-home .hero__facts li{
+  display: inline;
+  padding: 0;
+  max-width: none;
+  border: 0 !important;
+  color: inherit;
+}
+.page-home .hero__facts li + li::before{ content: " · "; color: var(--gold2); font-style: italic; }
+.page-home .hero__facts strong{
+  font: italic 500 16px/1.5 var(--serif);
+  color: var(--gold2);
+  text-shadow: none;
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .hero__fog, .hero__shaft{ animation: none !important; }
+}
+
+/* —— Slate / etched HUD (character sheet, XP feed, skill roots, prestige ladder) —— */
+.sheet{
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line2) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 8px 0 0 !important;
+}
+.sheet__glow{ display: none !important; }
+.sheet__crest{
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 1px solid var(--line2);
+  width: 48px;
+  height: 48px;
+  flex-basis: 48px;
+}
+.srow{
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0 !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid var(--line);
+  background: none !important;
+}
+.srow .crest,
+.srow .crestsig{
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.bar{
+  height: 2px !important;
+  border-radius: 0 !important;
+  background: var(--line2) !important;
+  box-shadow: none !important;
+  max-width: none;
+}
+.bar__fill{
+  border-radius: 0 !important;
+  background: var(--gold2) !important;
+  box-shadow: none !important;
+}
+.srow__lvl{
+  font-family: var(--serif);
+  font-style: italic;
+}
+.srow__lvl span{ text-transform: none; letter-spacing: 0; }
+.feed{
+  margin-top: 16px;
+  padding: 14px 0 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line2) !important;
+}
+.feed__label{
+  font-family: var(--serif) !important;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--gold2);
+}
+.pulse{ display: none !important; }
+.feed__item{ min-height: 44px; }
+
+/* Skills root tabs: inscriptions, not icon pills */
+.roots{
+  gap: 0 !important;
+  padding: 0 8px !important;
+  border-bottom: 1px solid var(--line2);
+  background: transparent !important;
+}
+.root-tab{
+  border: 0 !important;
+  border-bottom: 1px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 10px 12px 8px !important;
+  color: var(--text);
+}
+.root-tab .crest{
+  display: none;
+}
+.root-tab span:not(.crest){
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.root-tab[aria-selected="true"]{
+  background: transparent !important;
+  border-bottom: 2px solid var(--gold2) !important;
+  box-shadow: none !important;
+  color: var(--gold2);
+}
+
+/* Prestige 1–10: typographic rungs, not hex cards */
+.ladder10{
+  display: grid;
+  gap: 0 !important;
+  border-top: 1px solid var(--line2);
+}
+.ladder10 .tier,
+.tier{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 12px 10px 14px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.tier::before,
+.tier__ring,
+.ladder10 .tier::before,
+.ladder10.is-lit .tier__ring{
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+  background: none !important;
+}
+.tier b,
+.tier small{
+  font-family: var(--serif);
+  font-style: italic;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+.tier[aria-checked="true"],
+.tier:hover{
+  background: transparent !important;
+  box-shadow: inset 0 -2px 0 var(--gold2);
+}
+
+/* Master demo: no circular crest glow */
+.master, .master__skill .crest, .crest--lg{
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* —— Stronger per-page palettes (rooms should not all read gold-on-dark) —— */
+.page-skills{
+  --bg:#120c08; --bg2:#1b120c;
+  --gold:#d9894a; --gold2:#f0c49a;
+  --accent:#b44a22; --wash:rgba(180,74,34,.22);
+  --muted:#cbb3a0; --dim:#a89280;
+  --line:rgba(255,190,140,.14); --line2:rgba(255,190,140,.28);
+  --text:#f6ece2;
+}
+.page-dogs{
+  --bg:#061015; --bg2:#0a181e;
+  --gold:#6eb8b2; --gold2:#c6ece7;
+  --accent:#2f6f6c; --wash:rgba(70,160,165,.22);
+  --muted:#a9c2c0; --dim:#7e9997;
+  --line:rgba(160,220,220,.14); --line2:rgba(160,220,220,.28);
+  --text:#e7f2f1;
+}
+.page-habits{
+  --bg:#140c0b; --bg2:#1c1211;
+  --gold:#c98a5c; --gold2:#f0d2b4;
+  --accent:#9a4e3c; --wash:rgba(154,78,60,.2);
+  --muted:#c8b09f; --dim:#9a8778;
+  --line:rgba(255,200,160,.14); --line2:rgba(255,200,160,.28);
+  --text:#f6eee6;
+}
+.page-quests{
+  --bg:#0c0b12; --bg2:#15141c;
+  --gold:#c4b089; --gold2:#efe4c8;
+  --accent:#5d6e80; --wash:rgba(93,110,128,.2);
+  --muted:#b7b0a3; --dim:#90897c;
+  --line:rgba(230,214,180,.14); --line2:rgba(230,214,180,.28);
+  --text:#f3efe6;
+}
+.page-prestige{
+  --bg:#140808; --bg2:#1d0c0c;
+  --gold:#e06a30; --gold2:#f6b284;
+  --accent:#8a1c14; --wash:rgba(224,80,40,.22);
+  --muted:#cbb0a4; --dim:#9a7f74;
+  --line:rgba(255,150,110,.16); --line2:rgba(255,150,110,.3);
+  --text:#f8ece6;
+}
+.page-pricing{
+  --bg:#0a0c10; --bg2:#12151c;
+  --gold:#b7b3a8; --gold2:#e6e0d4;
+  --accent:#5d6a78; --wash:rgba(93,106,120,.18);
+  --muted:#a8aeb6; --dim:#7e858e;
+  --line:rgba(200,210,220,.14); --line2:rgba(200,210,220,.26);
+  --text:#eef0f2;
+}
+.page-skills, .page-dogs, .page-habits, .page-quests, .page-prestige, .page-pricing{
+  background: var(--bg);
+  color: var(--text);
+}
+.page-dogs .nav{ background: rgba(6,16,21,.9); }
+.page-prestige .nav{ background: rgba(20,8,8,.9); }
+.page-skills .nav{ background: rgba(18,12,8,.9); }
+.page-habits .nav{ background: rgba(20,12,11,.9); }
+.page-quests .nav{ background: rgba(12,11,18,.9); }
+.page-pricing .nav{ background: rgba(10,12,16,.9); }
+
+/* Italics follow the room, not a shared gold */
+.page-skills h1 em, .page-skills h2 em, .page-skills h3 em,
+.page-dogs h1 em, .page-dogs h2 em, .page-dogs h3 em,
+.page-habits h1 em, .page-habits h2 em, .page-habits h3 em,
+.page-quests h1 em, .page-quests h2 em, .page-quests h3 em,
+.page-prestige h1 em, .page-prestige h2 em, .page-prestige h3 em,
+.page-pricing h1 em, .page-pricing h2 em, .page-pricing h3 em{
+  color: var(--gold2) !important;
+}
+.page-skills .wm-quest, .page-dogs .wm-quest, .page-habits .wm-quest,
+.page-quests .wm-quest, .page-prestige .wm-quest, .page-pricing .wm-quest{
+  color: var(--gold2) !important;
+}
+
+/* Demo chrome borrows the page line color instead of a hardcoded gold */
+.page-skills .tree-demo,
+.page-skills .node-card,
+.page-dogs .dog-tree,
+.page-dogs .dog-card,
+.page-dogs .rel-meter,
+.page-habits .hab-board,
+.page-quests .qbox,
+.page-prestige .master,
+.page-pricing .data-notice{
+  border-color: var(--line2) !important;
+}
+
+.hero__sigil, .sg-energy, .hw-gl, .hero__embers, .hw-sky, .hw-par, .hw-rays{display:none!important}
+
+#lqSky, #lqDusk, .lq-herocv{ display:none !important; }
+.page-home .gbtn span::before,
+.page-home .gbtn span::after{ content:none !important; display:none !important; }
+.page-home .ht::after{ display:none !important; }
+.page-home .ht{ animation:none !important; filter:none !important; }
+
+/* Flatten remaining sheet HUD icons; typographic level-up */
+.srow{ grid-template-columns: 1fr auto !important; }
+.srow .crest, .srow .crestsig{ display: none !important; }
+.sheet > .lq-bigup, .lq-bigup{
+  clip-path: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--gold2) !important;
+  border-radius: 0 !important;
+  color: var(--gold2);
+  font-family: var(--serif);
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+}

@@ -1,4 +1,15 @@
 
+## r16 — quiet hero, future-tense launch, etched HUD
+
+Marker: `r16-quiet-hero`.
+
+- Home hero is a single off-axis painted trail vista, title set left, slow fog and light only. The centred wheel, sparkles, site-wide starfield, bloom-star canvas, and mirrored mountains/castles are gone.
+- Launch copy is future tense, modelled on Pricing: when LifeQuest launches, the phone can verify hours; nothing is collected yet. Applied to the hero, home/pricing phone path, Habits watch line, Skills glasses-camera foot, and the Dogs meta and intro.
+- Character-sheet bars, the XP feed, Skills root tabs, and the Prestige 1–10 ladder use the slate/etched language of the quest box.
+- Per-page palettes are stronger, including on first paint, so inner rooms do not all read as gold on dark.
+- The three Charles-pending legal lines are unchanged.
+
+
 ## r15 — studio inner pages, CLS locks, phone-first launch
 
 Marker: `r15-studio-inner`.
