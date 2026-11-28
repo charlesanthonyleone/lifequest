@@ -1,0 +1,23 @@
+<svg class="topo" viewBox="0 0 320 150" role="img" aria-label="Illustrated ridge with a trail and summit flags, demo">
+          <defs>
+            <linearGradient id="tSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16243a"/><stop offset=".7" stop-color="#3e4a66"/><stop offset="1" stop-color="#d79a66"/></linearGradient>
+            <linearGradient id="tFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6b8f"/><stop offset="1" stop-color="#2c3452"/></linearGradient>
+            <linearGradient id="tNear" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4a6a"/><stop offset=".6" stop-color="#1f2a44"/><stop offset="1" stop-color="#121a2e"/></linearGradient>
+            <linearGradient id="tFore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2b2e"/><stop offset="1" stop-color="#0d1517"/></linearGradient>
+          </defs>
+          <rect width="320" height="150" fill="url(#tSky)"/>
+          <circle cx="262" cy="52" r="15" fill="#ffe3b0" opacity=".9"/><circle cx="262" cy="52" r="34" fill="#ffd48a" opacity=".16"/>
+          <path d="M0 98 L40 62 L70 84 L112 40 L158 88 L204 58 L250 92 L290 66 L320 84 V150 H0Z" fill="url(#tFar)"/>
+          <path d="M112 40 L100 56 L108 52 L114 58 L120 51Z M204 58 L195 70 L202 66 L207 72 L213 65Z" fill="#f3e7d2" opacity=".85"/>
+          <path d="M0 122 L36 92 L66 108 L108 64 L150 110 L196 84 L240 116 L284 90 L320 112 V150 H0Z" fill="url(#tNear)"/>
+          <path d="M108 64 L96 80 L104 76 L110 82 L116 75Z" fill="#f3e7d2"/>
+          <path d="M0 138 C60 124 110 140 170 130 S270 122 320 134 V150 H0Z" fill="url(#tFore)"/>
+          <path class="topo__trail" d="M26 142 C54 132 60 116 84 106 S98 84 108 70 S130 100 150 108 S178 98 196 90 S226 112 240 118 S272 100 284 94"/>
+          <g stroke="#2a1a0c" stroke-width="1" stroke-linejoin="round">
+            <g transform="translate(108 64)"><path d="M0 0 V-17" stroke="#e9d9bd" stroke-width="1.6" stroke-linecap="round"/><path d="M0 -17 L11 -13.500 L0 -10Z" fill="url(#gGoldM)"/></g>
+            <g transform="translate(196 84)"><path d="M0 0 V-15" stroke="#e9d9bd" stroke-width="1.6" stroke-linecap="round"/><path d="M0 -15 L10 -11.800 L0 -8.500Z" fill="url(#gGoldM)"/></g>
+            <g transform="translate(284 90)"><path d="M0 0 V-14" stroke="#7d8aa6" stroke-width="1.6" stroke-linecap="round"/><path d="M0 -14 L9 -11 L0 -8Z" fill="none" stroke="#9aa6c0" stroke-dasharray="2 1.600"/></g>
+          </g>
+          <g stroke="#2a1a0c" stroke-width=".8"><ellipse cx="26" cy="142" rx="7" ry="2.600" fill="#6a6258"/><path d="M21 142 L24 135 H29 L31 142Z" fill="url(#gStone)"/><path d="M23.500 135 L25 130 H28 L28.800 135Z" fill="url(#gStone)"/></g>
+          <path d="M0 0H320V150H0Z" fill="none" stroke="rgba(255,235,200,.12)"/>
+        </svg>

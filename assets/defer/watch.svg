@@ -1,0 +1,80 @@
+<svg class="watch-svg" viewBox="20 40 240 400" width="240" height="400" role="img" aria-label="A LifeQuest watch. The face shows a trail run: heart rate 148, VO2 max 52, HRV 68, sleep score 82.">
+      <defs>
+        <linearGradient id="fqBand" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#16110d"/><stop offset=".18" stop-color="#3a2c22"/>
+          <stop offset=".5" stop-color="#624c38"/><stop offset=".82" stop-color="#3a2c22"/><stop offset="1" stop-color="#16110d"/>
+        </linearGradient>
+        <linearGradient id="fqBandHi" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".2" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="fqCase" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f3e0b0"/><stop offset=".18" stop-color="#b08948"/>
+          <stop offset=".42" stop-color="#2a2218"/><stop offset=".68" stop-color="#c4a060"/><stop offset="1" stop-color="#3a2a16"/>
+        </linearGradient>
+        <linearGradient id="fqBezel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f4dfb0"/><stop offset=".45" stop-color="#7a6238"/><stop offset="1" stop-color="#1a140e"/>
+        </linearGradient>
+        <radialGradient id="fqFace" cx="38%" cy="28%" r="75%">
+          <stop offset="0" stop-color="#221c16"/><stop offset="1" stop-color="#070605"/>
+        </radialGradient>
+        <linearGradient id="fqGlass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="fqDialGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#e8b86c" stop-opacity=".28"/><stop offset="1" stop-color="#e8b86c" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="fqSoft" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.5"/>
+        </filter>
+      </defs>
+      <!-- upper band -->
+      <path d="M96 2h88c6 0 10 4 10 10v96c-18 8-38 12-54 12s-36-4-54-12V12c0-6 4-10 10-10z" fill="url(#fqBand)"/>
+      <path d="M106 2h68c5 0 8 3 8 8v20H98V10c0-5 3-8 8-8z" fill="url(#fqBandHi)"/>
+      <path d="M110 8v96M170 8v96" fill="none" stroke="rgba(232,200,140,.18)" stroke-width=".8"/>
+      <circle cx="116" cy="22" r="3.2" fill="#0a0806" stroke="#2a2018" stroke-width=".6"/><circle cx="164" cy="22" r="3.2" fill="#0a0806" stroke="#2a2018" stroke-width=".6"/><circle cx="116" cy="44" r="3.2" fill="#0a0806" stroke="#2a2018" stroke-width=".6"/><circle cx="164" cy="44" r="3.2" fill="#0a0806" stroke="#2a2018" stroke-width=".6"/><circle cx="116" cy="66" r="3.2" fill="#0a0806" stroke="#2a2018" stroke-width=".6"/><circle cx="164" cy="66" r="3.2" fill="#0a0806" stroke="#2a2018" stroke-width=".6"/><circle cx="116" cy="414" r="3.2" fill="#0a0806" stroke="#2a2018" stroke-width=".6"/><circle cx="164" cy="414" r="3.2" fill="#0a0806" stroke="#2a2018" stroke-width=".6"/>
+      <!-- lower band -->
+      <path d="M86 372c18-8 38-12 54-12s36 4 54 12v96c0 6-4 10-10 10H96c-6 0-10-4-10-10V372z" fill="url(#fqBand)"/>
+      <path d="M110 376v96M170 376v96" fill="none" stroke="rgba(232,200,140,.18)" stroke-width=".8"/>
+      <circle cx="116" cy="436" r="3.2" fill="#0a0806" stroke="#2a2018" stroke-width=".6"/><circle cx="164" cy="436" r="3.2" fill="#0a0806" stroke="#2a2018" stroke-width=".6"/><circle cx="116" cy="458" r="3.2" fill="#0a0806" stroke="#2a2018" stroke-width=".6"/><circle cx="164" cy="458" r="3.2" fill="#0a0806" stroke="#2a2018" stroke-width=".6"/>
+      <path d="M100 472h80" stroke="rgba(0,0,0,.5)" stroke-width="6" stroke-linecap="round"/>
+      <!-- case shadow -->
+      <ellipse cx="140" cy="252" rx="108" ry="108" fill="#000" opacity=".4" filter="url(#fqSoft)"/>
+      <!-- lugs -->
+      <path d="M86 148h28l-6 28H92zM166 148h28l-8 28h-26z" fill="#1a1612" stroke="url(#fqCase)" stroke-width="1.2"/>
+      <path d="M92 332h26l6 28H86zM166 332h26l-8 28h-26z" fill="#1a1612" stroke="url(#fqCase)" stroke-width="1.2"/>
+      <!-- case -->
+      <circle cx="140" cy="240" r="100" fill="url(#fqCase)"/>
+      <circle cx="140" cy="240" r="93" fill="#0c0a08"/>
+      <circle cx="140" cy="240" r="91" fill="none" stroke="url(#fqBezel)" stroke-width="5.5"/>
+      <g><line x1="140.00" y1="164.00" x2="140.00" y2="154.00" stroke="#e8c98a" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><line x1="148.47" y1="159.44" x2="148.99" y2="154.47" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="156.84" y1="160.77" x2="157.88" y2="155.88" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="165.03" y1="162.96" x2="166.58" y2="158.21" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="172.95" y1="166.00" x2="174.98" y2="161.44" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="178.00" y1="174.18" x2="183.00" y2="165.52" stroke="#e8c98a" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><line x1="187.61" y1="174.47" x2="190.55" y2="170.42" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="194.20" y1="179.81" x2="197.55" y2="176.09" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="200.19" y1="185.80" x2="203.91" y2="182.45" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="205.53" y1="192.39" x2="209.58" y2="189.45" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="205.82" y1="202.00" x2="214.48" y2="197.00" stroke="#e8c98a" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><line x1="214.00" y1="207.05" x2="218.56" y2="205.02" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="217.04" y1="214.97" x2="221.79" y2="213.42" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="219.23" y1="223.16" x2="224.12" y2="222.12" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="220.56" y1="231.53" x2="225.53" y2="231.01" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="216.00" y1="240.00" x2="226.00" y2="240.00" stroke="#e8c98a" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><line x1="220.56" y1="248.47" x2="225.53" y2="248.99" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="219.23" y1="256.84" x2="224.12" y2="257.88" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="217.04" y1="265.03" x2="221.79" y2="266.58" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="214.00" y1="272.95" x2="218.56" y2="274.98" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="205.82" y1="278.00" x2="214.48" y2="283.00" stroke="#e8c98a" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><line x1="205.53" y1="287.61" x2="209.58" y2="290.55" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="200.19" y1="294.20" x2="203.91" y2="297.55" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="194.20" y1="300.19" x2="197.55" y2="303.91" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="187.61" y1="305.53" x2="190.55" y2="309.58" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="178.00" y1="305.82" x2="183.00" y2="314.48" stroke="#e8c98a" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><line x1="172.95" y1="314.00" x2="174.98" y2="318.56" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="165.03" y1="317.04" x2="166.58" y2="321.79" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="156.84" y1="319.23" x2="157.88" y2="324.12" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="148.47" y1="320.56" x2="148.99" y2="325.53" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="140.00" y1="316.00" x2="140.00" y2="326.00" stroke="#e8c98a" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><line x1="131.53" y1="320.56" x2="131.01" y2="325.53" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="123.16" y1="319.23" x2="122.12" y2="324.12" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="114.97" y1="317.04" x2="113.42" y2="321.79" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="107.05" y1="314.00" x2="105.02" y2="318.56" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="102.00" y1="305.82" x2="97.00" y2="314.48" stroke="#e8c98a" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><line x1="92.39" y1="305.53" x2="89.45" y2="309.58" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="85.80" y1="300.19" x2="82.45" y2="303.91" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="79.81" y1="294.20" x2="76.09" y2="297.55" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="74.47" y1="287.61" x2="70.42" y2="290.55" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="74.18" y1="278.00" x2="65.52" y2="283.00" stroke="#e8c98a" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><line x1="66.00" y1="272.95" x2="61.44" y2="274.98" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="62.96" y1="265.03" x2="58.21" y2="266.58" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="60.77" y1="256.84" x2="55.88" y2="257.88" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="59.44" y1="248.47" x2="54.47" y2="248.99" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="64.00" y1="240.00" x2="54.00" y2="240.00" stroke="#e8c98a" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><line x1="59.44" y1="231.53" x2="54.47" y2="231.01" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="60.77" y1="223.16" x2="55.88" y2="222.12" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="62.96" y1="214.97" x2="58.21" y2="213.42" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="66.00" y1="207.05" x2="61.44" y2="205.02" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="74.18" y1="202.00" x2="65.52" y2="197.00" stroke="#e8c98a" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><line x1="74.47" y1="192.39" x2="70.42" y2="189.45" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="79.81" y1="185.80" x2="76.09" y2="182.45" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="85.80" y1="179.81" x2="82.45" y2="176.09" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="92.39" y1="174.47" x2="89.45" y2="170.42" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="102.00" y1="174.18" x2="97.00" y2="165.52" stroke="#e8c98a" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><line x1="107.05" y1="166.00" x2="105.02" y2="161.44" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="114.97" y1="162.96" x2="113.42" y2="158.21" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="123.16" y1="160.77" x2="122.12" y2="155.88" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/><line x1="131.53" y1="159.44" x2="131.01" y2="154.47" stroke="#e8c98a" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/></g>
+      <!-- face -->
+      <circle cx="140" cy="240" r="74" fill="url(#fqFace)"/>
+      <circle class="watch-glow" cx="140" cy="240" r="70" fill="url(#fqDialGlow)"/>
+      <!-- progress track -->
+      <circle cx="140" cy="240" r="68" fill="none" stroke="rgba(232,184,108,.12)" stroke-width="3.2"/>
+      <circle class="watch-arc" cx="140" cy="240" r="68" fill="none" stroke="#e8b86c" stroke-width="3.2" stroke-linecap="round" transform="rotate(-90 140 240)"/>
+      <!-- thin second hand as a tick -->
+      <g class="watch-sec">
+        <line x1="140" y1="240" x2="140" y2="178" stroke="#f8dfa8" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+      </g>
+      <!-- typography on the face -->
+      <text x="140" y="186" text-anchor="middle" fill="#b08948" font-family="Inter,system-ui,sans-serif" font-size="8" letter-spacing="2.4">LIFEQUEST</text>
+      <text class="watch-hr" x="140" y="236" text-anchor="middle" fill="#f8efa8" font-family="Fraunces,Georgia,serif" font-size="44" font-weight="450">148</text>
+      <text x="140" y="254" text-anchor="middle" fill="#c4a060" font-family="Inter,system-ui,sans-serif" font-size="8.5" letter-spacing="1.8">BPM</text>
+      <!-- pulse heart -->
+      <path class="watch-pulse" d="M88 228c0-4 3-7 7-7 2.4 0 4.5 1.2 5.5 3 1-1.8 3.1-3 5.5-3 4 0 7 3 7 7 0 8-13 14-13 14s-13-6-13-14z" fill="#e8b86c" opacity=".95"/>
+      <!-- metrics row -->
+      <text x="88" y="280" fill="#d8c4a0" font-family="Inter,system-ui,sans-serif" font-size="8" letter-spacing=".4">VO₂</text>
+      <text x="88" y="292" fill="#f4ede3" font-family="Geist Mono,ui-monospace,monospace" font-size="11">52</text>
+      <text x="140" y="280" text-anchor="middle" fill="#d8c4a0" font-family="Inter,system-ui,sans-serif" font-size="8" letter-spacing=".4">HRV</text>
+      <text x="140" y="292" text-anchor="middle" fill="#f4ede3" font-family="Geist Mono,ui-monospace,monospace" font-size="11">68</text>
+      <text x="192" y="280" text-anchor="end" fill="#d8c4a0" font-family="Inter,system-ui,sans-serif" font-size="8" letter-spacing=".4">SLEEP</text>
+      <text x="192" y="292" text-anchor="end" fill="#f4ede3" font-family="Geist Mono,ui-monospace,monospace" font-size="11">82</text>
+      <text x="140" y="306" text-anchor="middle" fill="#e8b86c" font-family="Inter,system-ui,sans-serif" font-size="8" letter-spacing="1.2">TRAIL RUN  ·  6.14 MI</text>
+      <!-- glass -->
+      <path d="M70 200a74 74 0 0 1 140-8 74 74 0 0 1-140 20z" fill="url(#fqGlass)"/>
+      <!-- crown & pusher -->
+      <rect x="238" y="226" width="11" height="30" rx="3" fill="url(#fqCase)" stroke="#2a2218" stroke-width=".6"/>
+      <path d="M247 229.5v23M249.5 229.5v23M244.5 229.5v23" stroke="#1a140e" stroke-width=".6" opacity=".7"/>
+      <rect x="236" y="198" width="9" height="16" rx="2.2" fill="url(#fqCase)"/>
+    </svg>

@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LifeQuest — The best RPG you'll ever play is your own life</title>
+<meta name="description" content="LifeQuest turns real life into a skill system. Every part of life is a root skill that branches as deep as you go, verified by the devices you already own.">
+<meta name="theme-color" content="#0a0910">
+<meta property="og:title" content="LifeQuest — The best RPG you'll ever play is your own life">
+<meta property="og:description" content="A skill system for real life. It begins with a watch, and a pair of glasses. Master takes 10,000 hours. Then you prestige.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LifeQuest wordmark with a watch and a pair of glasses on a dark gold field.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LifeQuest — The best RPG you'll ever play is your own life">
+<meta name="twitter:description" content="A skill system for real life, beginning with a watch and a pair of glasses.">
+<meta name="twitter:image" content="assets/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="preload" href="fonts/Fraunces-Italic.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<style>@font-face{font-family:"Fraunces";src:url(fonts/Fraunces.woff2) format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:"Fraunces";src:url(fonts/Fraunces-Italic.woff2) format("woff2");font-weight:400 600;font-style:italic;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono.woff2) format("woff2");font-weight:400 600;font-display:swap}:root{--bg:#0a0910;--bg2:#0f0d15;--bg3:#15121c;--panel:rgba(255,240,220,.035);--panel2:rgba(255,240,220,.06);--line:rgba(255,226,190,.10);--line2:rgba(255,226,190,.18);--text:#f4ede3;--muted:#b0a698;--dim:#988f81;--gold:#e8b86c;--gold2:#f8dfa8;--gold3:#a8702f;--teal:#66d9c6;--ok:#7fd8a0;--r:18px;--r-sm:12px;--serif:"Fraunces",ui-serif,Georgia,serif;--sans:"Inter",ui-sans-serif,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,monospace;--ease:cubic-bezier(.2,.7,.2,1);--wrap:1200px}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;font-feature-settings:"ss01","cv11";-webkit-font-smoothing:antialiased;overflow-x:hidden;background-image:radial-gradient(1200px 700px at 78% -10%,rgba(232,160,90,.13),transparent 60%),radial-gradient(900px 600px at -10% 20%,rgba(120,90,210,.10),transparent 60%),radial-gradient(800px 800px at 50% 120%,rgba(80,170,160,.07),transparent 60%);background-attachment:fixed}body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .8 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}main,header,footer{position:relative;z-index:1}a{color:var(--gold2);text-decoration:none}a:hover{color:#fff}img,svg{display:block}svg use{pointer-events:none}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#1a1206;padding:8px 14px;border-radius:8px;z-index:100}.skip:focus{left:12px}.mono{font-family:var(--mono);font-feature-settings:"tnum";letter-spacing:-.01em}.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.btn svg,.nav__menu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.center{text-align:center}h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;margin:0;font-variation-settings:"SOFT" 50,"WONK" 0}h2 em,h1 em{font-style:italic;font-weight:400;background:linear-gradient(100deg,var(--gold2),var(--gold) 50%,#d98a4a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}.tag{display:inline-flex;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap;line-height:1.3;font-weight:500}.demo-note.center{justify-content:center}.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid transparent;transition:transform .25s var(--ease),box-shadow .25s,background .25s,color .2s;white-space:nowrap}.btn svg{width:18px;height:18px}.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);background:rgba(10,9,16,.66);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}.nav.is-scrolled{border-bottom-color:var(--line);background:rgba(10,9,16,.82)}.wordmark{display:inline-flex;align-items:center;gap:12px;color:var(--text)}.wordmark:hover{color:var(--text)}.sigil{width:34px;height:34px;overflow:visible}.wm-life{font-weight:400;font-variation-settings:"SOFT" 100,"opsz" 72}.wm-quest{font-style:italic;font-weight:560;background:linear-gradient(100deg,var(--gold2),var(--gold) 60%,#d48a45);-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:1px;padding-right:2px}.hero{position:relative;padding:72px 0 110px;overflow:hidden}.sheet{position:relative;border-radius:24px;padding:24px;background:linear-gradient(180deg,rgba(28,23,34,.86),rgba(16,13,21,.92));border:1px solid var(--line2);box-shadow:0 40px 100px -40px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,240,220,.07)}.sheet::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(248,223,168,.55),transparent 35%,transparent 70%,rgba(232,140,80,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}.avatar{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#3b2c1f,#1a1410);border:1px solid rgba(232,184,108,.45);box-shadow:inset 0 0 0 3px rgba(10,9,16,.7),0 0 24px -6px rgba(232,184,108,.6)}.avatar span{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--gold2)}.dot{width:3px;height:3px;border-radius:9px;background:var(--dim)}.srow{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:8px 6px;border-radius:12px;transition:background .3s}.srow.is-hit{background:rgba(255,240,220,.045)}.crest{--c:var(--gold);position:relative;width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:11px;color:var(--c);background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),linear-gradient(180deg,#1d1822,#121017);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 18px -8px var(--c)}.crest svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.bar{--c:var(--gold);position:relative;height:7px;border-radius:99px;background:rgba(255,240,220,.06);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}@keyframes shine{from{background-position:150% 0}to{background-position:-50% 0}}.feed{margin-top:10px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid var(--line)}.pulse{width:7px;height:7px;border-radius:9px;background:var(--ok);box-shadow:0 0 0 0 rgba(127,216,160,.6);animation:pulse 2s infinite}@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(127,216,160,0)}100%{box-shadow:0 0 0 0 rgba(127,216,160,0)}}.root-tab .crest{width:32px;height:32px;border-radius:9px}.root-tab .crest svg{width:17px;height:17px}.tree .crest,.tree .bar{--c:inherit}.tnode__barrow .bar{flex:1;height:5px;max-width:260px}.nc__master .bar{height:8px}.filter button{border:1px solid var(--line2);background:transparent;color:var(--muted);font-size:14px;font-weight:550;padding:8px 16px;border-radius:999px;display:inline-flex;gap:8px;align-items:center;transition:all .2s}.filter button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}.filter button:hover{color:var(--text)}.filter button[aria-selected="true"]{color:#1d1306;background:linear-gradient(180deg,#f6dca6,#e2ad63);border-color:transparent}.master__hours .mono{font-family:var(--serif);font-size:44px;font-weight:450;color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}.master__hours .tag{align-self:center}.trails .mono{font-size:12px;color:var(--dim)}.prow .bar{height:4px;margin-top:6px}.quest__prog .mono{color:var(--muted)}.wl-form .btn{flex:0 0 auto}.footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:24px}.footer p{color:var(--dim);font-size:14px;max-width:720px}.footer .fine{margin-top:0}@media (max-width:980px){.wrap,.nav__inner{padding:0 24px}.hero{padding:48px 0 90px}.sheet{max-width:560px}.sheet{max-width:640px}}@media (max-width:640px){body{font-size:15.5px}.wrap,.nav__inner{padding:0 18px}.nav__cta .btn{display:none}.sigil{width:30px;height:30px}.hero{padding:36px 0 72px}.hero__actions .btn{flex:1 1 100%;justify-content:center}.sheet{padding:18px;border-radius:20px}.srow{grid-template-columns:34px 1fr auto;gap:10px;padding:7px 2px}.srow .crest{width:34px;height:34px}.tnode .crest{width:30px;height:30px;border-radius:9px}.tnode .crest svg{width:16px;height:16px}.tnode__barrow .bar{max-width:140px}.filter button{flex:none}.master__hours .mono{font-size:34px}.wl-form .btn{flex:1 1 100%;justify-content:center}}.crest.is-prism{color:#fff3dc;border-color:transparent;background:linear-gradient(#17131d,#17131d) padding-box,conic-gradient(#ff7a6b,#f6c35e,#7fe0a6,#62c7e6,#b48cff,#ff7ab8,#ff7a6b) border-box;border:2px solid transparent;box-shadow:0 0 30px -6px rgba(246,195,94,.7)}.master__skill .crest{transition:color .4s,border-color .4s,box-shadow .4s}@keyframes wpulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.12);opacity:1}}.ladder__tabs button{border:1px solid var(--line2);background:transparent;color:var(--muted);font-size:14.5px;font-weight:600;padding:9px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;transition:all .2s}.ladder__tabs button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7}.ladder__tabs button:hover{color:var(--text)}.ladder__tabs button[aria-selected="true"]{color:#1d1306;background:linear-gradient(180deg,#f6dca6,#e2ad63);border-color:transparent}.nb{white-space:nowrap}@media (max-width:640px){.hero{padding:26px 0 44px}.sig__head .tag{display:none}.sig.is-open .sig__head .tag{display:none}.node-card .nc__top .crest{width:42px;height:42px}.nc__master .nc__label,.nc__master .bar{display:none}.footer{padding:36px 0 40px}}@media (max-width:640px){.col-card__foot .tag{margin-right:2px}}@media (min-width:641px) and (max-width:980px){.sig__head .tag{display:none}}@media (max-width:640px){.srow{padding:5px 2px}.feed{margin-top:8px;padding:12px 14px}}@media (max-width:640px){body{font-size:15px;line-height:1.55}.footer{padding:30px 0 34px}}main>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 1100px}</style>
+<link rel="preload" href="styles.css" as="style">
+<link rel="stylesheet" href="styles.css" media="print" onload="this.onload=null;this.media='all'">
+<noscript><link rel="stylesheet" href="styles.css"></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e2b0"/><stop offset=".55" stop-color="#e3ae5f"/><stop offset="1" stop-color="#a8702f"/></linearGradient>
+<linearGradient id="gGoldM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".35" stop-color="#e8b458"/><stop offset=".65" stop-color="#a8681c"/><stop offset="1" stop-color="#f4d081"/></linearGradient>
+<symbol id="i-cooking" viewBox="0 0 24 24"><path d="M4 11.5h16v2.5a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2.5 11.5H4M20 11.5h1.5"/><path d="M9 3.8c-.9 1.1.9 1.9 0 3.4M12 3c-.9 1.1.9 1.9 0 3.4M15 3.8c-.9 1.1.9 1.9 0 3.4"/></symbol>
+<symbol id="i-baking" viewBox="0 0 24 24"><path d="M4.5 13.5c0-4 3.4-7 7.5-7s7.5 3 7.5 7v1.5a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/><path d="M8.5 10.5l1.5 2M12 9.5v2.6M15.5 10.5l-1.5 2"/><path d="M6 20h12"/></symbol>
+<symbol id="i-running" viewBox="0 0 24 24"><path d="M3 16.8h12.6a5 5 0 0 0 5-5c0-.6-.4-1.1-1-1.2l-4.2-.7-2.6-3.7-2.6 1.3.8 2.6-4 1.6-3 .4c-.6.1-1 .6-1 1.2z"/><path d="M3 20h17.5"/><path d="M5.5 7.5h3.5M3 4.8h4.5"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.3l11-2.1v12.6"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.4" cy="15.8" r="2.6"/><path d="M9 9.2l11-2.1"/></symbol>
+<symbol id="i-coding" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.6 4l-3.2 16"/></symbol>
+<symbol id="i-reading" viewBox="0 0 24 24"><path d="M12 6.2C10 4.6 7 4.1 3.5 4.6v13.6c3.5-.5 6.5 0 8.5 1.6 2-1.6 5-2.1 8.5-1.6V4.6C17 4.1 14 4.6 12 6.2z"/><path d="M12 6.2v13.6"/></symbol>
+<symbol id="i-language" viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.8 5.8 6 7.2M10 5c-.7 3.5-3 6.3-6.5 7.8"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/></symbol>
+<symbol id="u-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="u-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+<symbol id="u-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </defs>
+</svg>
+
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="wordmark" href="#top" aria-label="LifeQuest home">
+      <svg class="sigil" viewBox="0 0 40 40" aria-hidden="true">
+        <path class="sigil__frame" d="M20 2.5L36.5 20 20 37.5 3.5 20z"/>
+        <path class="sigil__frame sigil__frame--inner" d="M20 7L32 20 20 33 8 20z"/>
+        <path class="sigil__tree" d="M20 11.5v17M20 17.5l-4.6-4.2M20 17.5l4.6-4.2M20 21.5l-3.2-2.2M20 21.5l3.2-2.2M20 28.5l-4 2.6M20 28.5l4 2.6"/>
+        <circle class="sigil__node" cx="20" cy="10.6" r="1.6"/><circle class="sigil__node" cx="15" cy="12.9" r="1.1"/><circle class="sigil__node" cx="25" cy="12.9" r="1.1"/>
+      </svg>
+      <span class="wordmark__text"><span class="wm-life">Life</span><span class="wm-quest">Quest</span></span>
+    </a>
+    <nav class="nav__links" id="navlinks" aria-label="Sections">
+      <a href="#trees">Skill trees</a>
+      <a href="#flagships">Watch &amp; glasses</a>
+      <a href="#signals">What it can see</a>
+      <a href="#mastery">Mastery</a>
+      <a href="#rewards">Rewards</a>
+      <a href="#resume">Resume</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <div class="nav__cta">
+      <a class="btn btn--gold btn--sm" href="#waitlist">Join the waitlist</a>
+      <button class="nav__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><svg><use href="#u-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="hero__embers" id="embers" aria-hidden="true"></canvas>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow"><span class="eyebrow__rune"></span>A skill system for real life</p>
+      <h1 id="hero-title" class="hero__title">The best RPG you'll ever play is <em>your own life.</em></h1>
+      <p class="hero__lede">Every part of your life is a root skill. Cooking branches into baking, then cookies, then the cookie specialist only you could become. The watch, ring, phone and apps you already use verify the hours, and AI grows the tree around how you actually live.</p>
+      <div class="hero__actions">
+        <a class="btn btn--gold" href="#waitlist">Join the waitlist <svg><use href="#u-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="#trees">Explore a skill tree</a>
+      </div>
+      <ul class="hero__facts" aria-label="Key ideas">
+        <li><strong>10,000</strong><span>hours to Master a root</span></li>
+        <li><strong>∞</strong><span>branches, grown by AI</span></li>
+        <li><strong>0</strong><span>data shared without <span class="nb">your permission</span></span></li>
+      </ul>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+<linearGradient id="wSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f1733"/><stop offset=".5" stop-color="#5b3446"/><stop offset="1" stop-color="#e08f50"/></linearGradient>
+<radialGradient id="wHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd48a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd48a" stop-opacity="0"/></radialGradient>
+<linearGradient id="wHill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f2f4d"/><stop offset="1" stop-color="#2a1a30"/></linearGradient>
+<linearGradient id="wHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e1d3a"/><stop offset="1" stop-color="#171024"/></linearGradient>
+<linearGradient id="wCloak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c5f5a"/><stop offset=".5" stop-color="#1f4744"/><stop offset="1" stop-color="#112a2a"/></linearGradient>
+<linearGradient id="wCloakRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc47a" stop-opacity="0"/><stop offset="1" stop-color="#ffc47a" stop-opacity=".75"/></linearGradient>
+<linearGradient id="wHood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b4140"/><stop offset=".55" stop-color="#2d6460"/><stop offset="1" stop-color="#3f8079"/></linearGradient>
+<radialGradient id="wHoodIn" cx="50%" cy="58%" r="55%"><stop offset=".55" stop-color="#0b1c1d" stop-opacity=".92"/><stop offset="1" stop-color="#0b1c1d" stop-opacity="0"/></radialGradient>
+<radialGradient id="wSkin" cx="64%" cy="38%" r="78%"><stop offset="0" stop-color="#f4cba2"/><stop offset=".5" stop-color="#e2a97d"/><stop offset="1" stop-color="#b06f54"/></radialGradient>
+<linearGradient id="wSkinShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b2a45" stop-opacity=".5"/><stop offset=".5" stop-color="#5b2a45" stop-opacity="0"/></linearGradient>
+<linearGradient id="wBrowShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1020" stop-opacity=".55"/><stop offset="1" stop-color="#2b1020" stop-opacity="0"/></linearGradient>
+<linearGradient id="wNeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d4a46"/><stop offset=".5" stop-color="#c58a66"/><stop offset="1" stop-color="#d9a27a"/></linearGradient>
+<radialGradient id="wIris" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#c88a4c"/><stop offset=".55" stop-color="#7a4624"/><stop offset="1" stop-color="#2e1608"/></radialGradient>
+<radialGradient id="wBlush" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e8715e" stop-opacity=".45"/><stop offset="1" stop-color="#e8715e" stop-opacity="0"/></radialGradient>
+<linearGradient id="wHair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4224"/><stop offset=".55" stop-color="#4a2512"/><stop offset="1" stop-color="#2a130a"/></linearGradient>
+<linearGradient id="wLip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c26a5c"/><stop offset="1" stop-color="#8f3f3c"/></linearGradient>
+<linearGradient id="wScarf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8c46e"/><stop offset=".6" stop-color="#d9772f"/><stop offset="1" stop-color="#a24b1d"/></linearGradient>
+<linearGradient id="wBottom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120f18" stop-opacity="0"/><stop offset="1" stop-color="#120f18" stop-opacity=".95"/></linearGradient>
+<g id="wHills">
+    <path d="M0 170 L48 128 L84 156 L130 112 L182 160 L236 124 L290 164 L344 118 L420 168 V232 H0Z" fill="url(#wHill1)"/>
+    <path d="M130 112 L121 124 L128 121 L133 126 L137 120Z M344 118 L336 129 L343 126 L348 131 L353 124Z" fill="#ffe3b8" opacity=".4"/>
+    <path d="M0 196 L60 166 L120 190 L200 160 L280 192 L350 168 L420 194 V232 H0Z" fill="url(#wHill2)"/>
+  </g>
+<g id="wrenBg">
+    <rect x="-640" width="1700" height="232" fill="url(#wSky)"/>
+    <circle cx="150" cy="118" r="130" fill="url(#wHalo)"/>
+    <g fill="#ffe9c0"><circle cx="30" cy="30" r="1.2"/><circle cx="68" cy="18" r="1"/><circle cx="212" cy="26" r="1.3"/><circle cx="262" cy="14" r="1"/><circle cx="388" cy="34" r="1.2"/><circle cx="350" cy="14" r="1"/><circle cx="104" cy="44" r=".9"/><circle cx="-60" cy="40" r="1.1"/><circle cx="-180" cy="22" r="1"/><circle cx="-300" cy="50" r="1.2"/><circle cx="480" cy="26" r="1.1"/><circle cx="560" cy="48" r="1"/><circle cx="690" cy="20" r="1.2"/></g>
+    <use href="#wHills" x="-840"/><use href="#wHills" x="-420"/><use href="#wHills"/><use href="#wHills" x="420"/><use href="#wHills" x="840"/>
+  </g>
+<g id="wrenChar">
+    <!-- hood: back -->
+    <path d="M90 180 C84 106 110 60 150 60 C190 60 216 106 210 180Z" fill="url(#wHood)"/>
+    <path d="M90 180 C84 106 110 60 150 60 C190 60 216 106 210 180" fill="none" stroke="#e8b86c" stroke-width="1.4" stroke-opacity=".7"/>
+    <path d="M206 96 C212 124 211 150 209 176" fill="none" stroke="#ffd29a" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+    <!-- cloak -->
+    <path d="M48 236 C52 188 90 166 122 160 L178 160 C210 166 248 188 252 236Z" fill="url(#wCloak)"/>
+    <path d="M178 160 C210 166 248 188 252 236 L236 236 C234 196 210 176 182 168Z" fill="url(#wCloakRim)"/>
+    <path d="M122 162 C116 190 108 214 102 236 M178 162 C186 190 194 214 200 236 M80 190 C72 206 68 222 66 236 M222 192 C228 208 232 222 234 236" fill="none" stroke="#0b2020" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+    <path d="M122 162 C118 190 110 214 106 236" fill="none" stroke="#6bb5a8" stroke-opacity=".28" stroke-width="1.2"/>
+    <path d="M58 222 C62 194 92 174 122 166" fill="none" stroke="#e8b86c" stroke-width="1.6" stroke-opacity=".9" stroke-linecap="round"/>
+    <path d="M242 222 C238 194 208 174 178 166" fill="none" stroke="#e8b86c" stroke-width="1.6" stroke-opacity=".9" stroke-linecap="round"/>
+    <!-- neck -->
+    <path d="M135 134 H165 V165 Q150 176 135 165Z" fill="url(#wNeck)"/>
+    <path d="M135 150 Q150 162 165 150 V158 Q150 170 135 158Z" fill="#6a3a3e" opacity=".5"/>
+    <!-- staff -->
+    <path d="M100 238 L200 170" stroke="#24150a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M100 238 L200 170" stroke="#7a4e24" stroke-width="3.4" stroke-linecap="round" opacity=".8"/>
+    <path d="M102 235 L198 171" stroke="#e9b672" stroke-width="1" stroke-linecap="round" stroke-dasharray="2 6" opacity=".7"/>
+    <!-- scarf -->
+    <path d="M114 158 C130 178 170 178 186 158 L190 178 C172 194 128 194 110 178Z" fill="url(#wScarf)"/>
+    <path d="M114 158 C130 178 170 178 186 158" fill="none" stroke="#ffe0a0" stroke-width="1.2" opacity=".7"/>
+    <path d="M122 172 C136 182 164 182 178 172 M118 180 C134 190 166 190 182 180" fill="none" stroke="#a24b1d" stroke-width="1.2" opacity=".6"/>
+    <path d="M166 180 Q184 182 191 195 Q193 217 183 229 Q172 224 168 216 Q173 198 166 180Z" fill="url(#wScarf)"/>
+    <path d="M172 196 Q182 198 188 202 M171 208 Q181 210 187 214 M170 219 Q178 220 184 223" fill="none" stroke="#8c3d16" stroke-width="1.6" opacity=".55"/>
+    <path d="M168 182 Q172 198 170 214" fill="none" stroke="#ffe0a0" stroke-width="1" opacity=".5"/>
+    <!-- clasp -->
+    <g transform="translate(120 191)"><circle r="9.5" fill="url(#gGoldM)" stroke="#6a3c10" stroke-width="1"/><circle r="6.6" fill="none" stroke="#6a3c10" stroke-width=".8" opacity=".7"/><path d="M0 -4.8 V5.2 M0 -1 L-3.6 -4.2 M0 -1 L3.6 -4.2 M0 3 L-2.8 5.2 M0 3 L2.8 5.2" stroke="#4a2a0a" stroke-width="1.2" stroke-linecap="round" fill="none"/><circle cx="-3" cy="-5" r="1.4" fill="#fff6d8" opacity=".9"/></g>
+    <!-- ears + earring -->
+    <ellipse cx="121" cy="114" rx="5" ry="8.200" fill="#cf966c"/><ellipse cx="179" cy="114" rx="5" ry="8.200" fill="#e0a77c"/>
+    <path d="M119 111 Q122 114 119.500 118" fill="none" stroke="#a8684a" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M181 111 Q178 114 180.500 118" fill="none" stroke="#b9764f" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="179.500" cy="123.500" r="2.200" fill="url(#gGoldM)" stroke="#6a3c10" stroke-width=".5"/><circle cx="178.800" cy="122.800" r=".7" fill="#fff"/>
+    <!-- face -->
+    <ellipse cx="150" cy="108" rx="29.500" ry="34" fill="url(#wSkin)"/>
+    <ellipse cx="150" cy="108" rx="29.500" ry="34" fill="url(#wSkinShade)"/>
+    <path d="M127 128 Q150 150 173 128 Q168 143 150 143 Q132 143 127 128Z" fill="#8c4a48" opacity=".22"/>
+    <path d="M173 96 C178 108 176 124 168 133" fill="none" stroke="#ffd7a0" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>
+    <!-- hair -->
+    <path d="M121 112 C113 76 134 60 154 61 C177 62 190 84 180 112 C178 98 170 89 160 86 C150 92 132 92 121 112Z" fill="url(#wHair)"/>
+    <path d="M123 108 C119 123 123 132 129 136 C125 123 126 114 129 104Z" fill="url(#wHair)"/>
+    <path d="M178 104 C184 124 182 140 176 150 C172 142 176 128 174 114Z" fill="url(#wHair)"/>
+    <ellipse cx="150" cy="96" rx="27" ry="10" fill="url(#wBrowShade)"/>
+    <path d="M136 69 C145 62 162 62 172 70 M130 78 C136 71 142 68 148 67 M148 66 C158 64 168 68 175 76 M126 92 C128 84 132 78 137 74" fill="none" stroke="#c98a58" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
+    <path d="M170 74 C180 84 181 98 178 110" fill="none" stroke="#ffc88a" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+    <!-- braid over right shoulder -->
+    <g transform="translate(182 130)"><path d="M0 0 C6 10 8 24 5 38" fill="none" stroke="#3b1c0d" stroke-width="9" stroke-linecap="round"/><path d="M0 0 C6 10 8 24 5 38" fill="none" stroke="#7a4224" stroke-width="7" stroke-linecap="round"/><path d="M-1 4 L6 7 M1 12 L8 15 M3 20 L9 23 M3 28 L8 31" stroke="#3b1c0d" stroke-width="1.2" opacity=".7"/><path d="M2 2 C7 12 8 22 7 32" fill="none" stroke="#e1a066" stroke-width="1" opacity=".6" stroke-linecap="round"/><circle cx="5" cy="40" r="3" fill="url(#gGoldM)" stroke="#6a3c10" stroke-width=".6"/></g>
+    <!-- eyebrows -->
+    <path d="M132.500 102.500 Q139 97.500 148 101 Q140 99.800 133.500 104Z" fill="#4a2814"/>
+    <path d="M152 101 Q161 97.500 168 102.500 Q161 100.300 153 104Z" fill="#4a2814"/>
+    <!-- eyes -->
+    <g>
+      <path d="M134.500 111.500 Q141 106.500 148 111.500 Q141 117.500 134.500 111.500Z" fill="#fff7ee"/>
+      <path d="M134.500 111.500 Q141 106.500 148 111.500 Q141 107 134.500 111.500Z" fill="#c7967a" opacity=".5"/>
+      <circle cx="141.500" cy="111.300" r="3.500" fill="url(#wIris)"/><circle cx="141.500" cy="111.300" r="1.500" fill="#14080a"/>
+      <circle cx="142.700" cy="109.900" r="1.100" fill="#fff"/><circle cx="140.200" cy="112.700" r=".5" fill="#fff" opacity=".8"/>
+      <path d="M133.500 111.600 Q141 105 148.500 111.400" fill="none" stroke="#2a1208" stroke-width="1.25" stroke-linecap="round"/>
+      <path d="M136 114.600 Q141 117.600 146 114.600" fill="none" stroke="#9a5a44" stroke-width=".8" opacity=".6" stroke-linecap="round"/>
+      <path d="M136 106.300 Q141 103.300 147 106.500" fill="none" stroke="#a8684a" stroke-width=".9" opacity=".55" stroke-linecap="round"/>
+    </g>
+    <g>
+      <path d="M152 111.500 Q159 106.500 166 111.500 Q159 117.500 152 111.500Z" fill="#fff7ee"/>
+      <path d="M152 111.500 Q159 106.500 166 111.500 Q159 107 152 111.500Z" fill="#c7967a" opacity=".5"/>
+      <circle cx="159.500" cy="111.300" r="3.500" fill="url(#wIris)"/><circle cx="159.500" cy="111.300" r="1.500" fill="#14080a"/>
+      <circle cx="160.700" cy="109.900" r="1.100" fill="#fff"/><circle cx="158.200" cy="112.700" r=".5" fill="#fff" opacity=".8"/>
+      <path d="M151.500 111.400 Q159 105 166.500 111.600" fill="none" stroke="#2a1208" stroke-width="1.25" stroke-linecap="round"/>
+      <path d="M154 114.600 Q159 117.600 164 114.600" fill="none" stroke="#9a5a44" stroke-width=".8" opacity=".6" stroke-linecap="round"/>
+      <path d="M153 106.500 Q159 103.300 164 106.300" fill="none" stroke="#a8684a" stroke-width=".9" opacity=".55" stroke-linecap="round"/>
+    </g>
+    <!-- nose -->
+    <path d="M150.500 112 Q147 122 148.800 125.500 Q152.500 127 156 125" fill="none" stroke="#a8684a" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+    <path d="M152.500 113 L153.300 121" stroke="#ffe3c0" stroke-width="1.3" stroke-linecap="round" opacity=".4"/>
+    <ellipse cx="153.300" cy="124.300" rx="2.200" ry="1.300" fill="#fff0d8" opacity=".5"/>
+    <path d="M148.200 126.200 Q149.500 127.500 151 126.600 M153.600 126.800 Q155 127.200 156 126" fill="none" stroke="#7a3a34" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+    <!-- freckles + blush -->
+    <ellipse cx="134" cy="123" rx="8" ry="6" fill="url(#wBlush)"/><ellipse cx="167" cy="123" rx="8" ry="6" fill="url(#wBlush)"/>
+    <g fill="#a8643f" opacity=".5"><circle cx="136" cy="120" r=".7"/><circle cx="139" cy="122" r=".7"/><circle cx="134" cy="123.500" r=".6"/><circle cx="164" cy="120.500" r=".7"/><circle cx="167" cy="122.500" r=".7"/><circle cx="162" cy="123" r=".6"/></g>
+    <!-- mouth -->
+    <path d="M142 132 Q146 130.200 150 131.600 Q154 130.200 158 132 Q150 136.300 142 132Z" fill="url(#wLip)"/>
+    <path d="M143 132.300 Q150 135.500 157 132.300 Q150 140 143 132.300Z" fill="#b25a52"/>
+    <path d="M145.500 135.600 Q150 137.600 154.500 135.600" fill="none" stroke="#ffd0bc" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+    <path d="M141.500 131.500 Q140.500 130.500 140.700 129.500 M158.500 131.500 Q159.500 130.500 159.300 129.500" fill="none" stroke="#a8604c" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
+    <path d="M147 140 Q150 141.600 153 140" fill="none" stroke="#a8684a" stroke-width="1" opacity=".35" stroke-linecap="round"/>
+    <!-- hood front rim over forehead -->
+    <path d="M118 120 C108 84 124 62 150 61 C176 61 194 84 182 120" fill="none" stroke="#d9a85c" stroke-width="1.1" stroke-opacity=".5" stroke-dasharray="1.5 3"/>
+  </g>
+<g id="wrenTree">
+    <g stroke="#f0cf86" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".85">
+      <path d="M318 176 L286 132 M318 176 L322 126 M318 176 L360 140"/>
+      <path d="M286 132 L262 98 M286 132 L292 92 M322 126 L330 84 M322 126 L356 98 M360 140 L388 112 M360 140 L384 164"/>
+      <path d="M292 92 L282 62 M330 84 L346 54"/>
+    </g>
+    <g fill="#ffe6ac">
+      <circle cx="262" cy="98" r="3.5"/><circle cx="292" cy="92" r="3.5"/><circle cx="330" cy="84" r="3.5"/><circle cx="356" cy="98" r="3.5"/><circle cx="388" cy="112" r="3.5"/><circle cx="384" cy="164" r="3.5"/>
+      <circle cx="282" cy="62" r="2.8"/><circle cx="346" cy="54" r="2.8"/>
+    </g>
+    <g fill="#ffe6ac" opacity=".35"><circle cx="262" cy="98" r="8"/><circle cx="330" cy="84" r="8"/><circle cx="346" cy="54" r="7"/></g>
+    <g>
+      <g transform="translate(318 176)"><circle r="17" fill="#1a1410" stroke="url(#gGoldM)" stroke-width="2"/><svg x="-10" y="-10" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f0a35e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-cooking"/></svg></g>
+      <g transform="translate(286 132)"><circle r="12.500" fill="#1a1410" stroke="#f0a35e" stroke-width="1.6"/><svg x="-7.500" y="-7.500" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f0a35e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-baking"/></svg></g>
+      <g transform="translate(322 126)"><circle r="12.500" fill="#1a1410" stroke="#62c7e6" stroke-width="1.6"/><svg x="-7.500" y="-7.500" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#62c7e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-running"/></svg></g>
+      <g transform="translate(360 140)"><circle r="12.500" fill="#1a1410" stroke="#ec8bb5" stroke-width="1.6"/><svg x="-7.500" y="-7.500" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ec8bb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-music"/></svg></g>
+    </g>
+  </g>
+  </defs>
+</svg>
+    <aside class="sheet" aria-label="Demo character sheet">
+      <div class="sheet__glow" aria-hidden="true"></div>
+      <div class="sheet__banner">
+        <svg viewBox="0 36 420 194" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Illustration of Wren, a demo adventurer in a teal hooded cloak, with a glowing skill tree behind her"><use href="#wrenBg"/><use href="#wrenTree"/><use href="#wrenChar"/><rect x="-640" y="150" width="1700" height="82" fill="url(#wBottom)"/></svg>
+      </div>
+      <div class="sheet__head">
+        <div class="sheet__who">
+          <div class="sheet__name">Wren <span class="tag tag--demo">Demo character</span></div>
+          <div class="sheet__meta"><span class="mono" id="totalLevel">Total level 312</span><span class="dot"></span><span class="mono" id="totalHours">6,904 h</span> verified</div>
+        </div>
+      </div>
+      <ul class="sheet__skills" id="sheetSkills"></ul>
+      <p class="sheet__note">Showing 6 of Wren's 13 roots. Total level adds these six.</p>
+      <div class="feed" aria-live="polite">
+        <div class="feed__label"><span class="pulse"></span>Live XP feed <span class="feed__note">simulated</span></div>
+        <div class="feed__item" id="feedItem"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- TREE DEMO -->
+<section class="section" id="trees" aria-labelledby="trees-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Interactive demo</p>
+      <h2 id="trees-title" class="reveal">Every root branches <em>as deep as you go.</em></h2>
+      <p class="section__lede reveal">Pick a root and open its branches. Each level is a real specialty with its own hours, XP and collections. When you start something new, a branch grows. No two players end up with the same tree.</p>
+    </header>
+
+    <div class="tree-demo reveal">
+      <div class="roots" role="tablist" aria-label="Root skills" id="rootTabs"></div>
+      <div class="tree-demo__body">
+        <div class="tree-panel">
+          <div class="tree-panel__bar">
+            <div class="crumbs" id="crumbs" aria-live="polite"></div>
+            <div class="tree-panel__tools">
+              <button class="chip-btn" id="expandAll" type="button">Expand all</button>
+              <button class="chip-btn" id="collapseAll" type="button">Collapse</button>
+            </div>
+          </div>
+          <ul class="tree" id="tree" role="tree" aria-label="Skill tree"></ul>
+          <p class="demo-note"><span class="tag tag--demo">Demo data</span> Hours and levels are a sample profile, not real players.</p>
+        </div>
+        <aside class="node-card" id="nodeCard" aria-live="polite"></aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FLAGSHIPS -->
+<section class="section section--tint" id="flagships" aria-labelledby="flag-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>The two flagships</p>
+      <h2 id="flag-title" class="reveal">It begins with a watch, <em>and a pair of glasses.</em></h2>
+      <p class="section__lede reveal">These are the two devices LifeQuest is built around first. The watch already judges the body — every physical skill a modern watch can see. The glasses, coming next, watch you cook and read, and slowly raise the challenge until you can do the work without the list in front of you.</p>
+    </header>
+
+    <div class="devices">
+      <article class="device device--watch reveal">
+        <div class="device__stage">
+          <div class="device__art">
+    <div data-defer-svg="assets/defer/watch.svg"></div>
+          </div>
+        </div>
+        <div class="device__head">
+          <h3>The Watch</h3>
+          <span class="tag status status--live">Sensors work today</span>
+        </div>
+        <p class="device__lede">It judges physical skill with the sensors watches already ship: GPS, heart, recovery and sleep. One metric is a journal. Several that agree become a verified session.</p>
+        <button type="button" class="device__tog" aria-expanded="false"><span>See what it judges</span><svg class="ic"><use href="#u-chev"/></svg></button>
+        <div class="device__groups">
+          <div class="dgroup">
+            <h4><svg><use href="#i-running"/></svg>What it judges</h4>
+            <div class="dchips">
+              <span class="dchip">Running</span>
+              <span class="dchip">Cycling</span>
+              <span class="dchip">Swimming &amp; stroke type</span>
+              <span class="dchip">Workouts</span>
+              <span class="dchip">Heart rate</span>
+              <span class="dchip">HRV &amp; recovery</span>
+              <span class="dchip">VO₂ max</span>
+              <span class="dchip">Sleep stages</span>
+              <span class="dchip">Climbing sessions</span>
+            </div>
+          </div>
+        </div>
+        <p class="device__foot">The sensors work today: Apple Watch, Garmin, WHOOP and Oura already record this data, and each one can be connected once you grant it. LifeQuest itself is not shipping yet, and none of these companies is a partner. Fall and crash detection are safety features, and never award XP. <a href="RESEARCH.md">Sources</a></p>
+      </article>
+
+      <article class="device device--glasses reveal">
+        <div class="device__stage">
+          <div class="device__art">
+    <div data-defer-svg="assets/defer/glasses.svg"></div>
+          </div>
+        </div>
+        <div class="device__head">
+          <h3>The Glasses</h3>
+          <span class="tag status status--next">Coming next</span>
+        </div>
+        <p class="device__lede">A private display in the lens can hide the list, cue the next step, and quiz you when you're done. The camera can look at a plate or a page — as one piece of evidence, never as proof on its own.</p>
+        <button type="button" class="device__tog" aria-expanded="false"><span>See what it cooks and reads</span><svg class="ic"><use href="#u-chev"/></svg></button>
+        <div class="device__groups">
+          <div class="dgroup">
+            <h4><svg><use href="#i-cooking"/></svg>Cooking</h4>
+            <ul class="dlist">
+              <li>Whether you followed the instructions, and how far you got without the list in front of you</li>
+              <li>The visual result, as one signal among others</li>
+              <li>Your own feedback, plus a short quiz on the method</li>
+            </ul>
+          </div>
+          <div class="dgroup">
+            <h4><svg><use href="#i-reading"/></svg>Reading</h4>
+            <ul class="dlist">
+              <li>Page-turn rate as a hint of a genuine session. It is never enough alone, because flipping pages proves nothing, so a quiz always backs it up</li>
+              <li>Comprehension quizzes — per chapter, then per book, then a synthesis across your shelf</li>
+            </ul>
+          </div>
+        </div>
+        <p class="device__foot">In-lens apps are still a developer preview (Meta Ray-Ban Display). The camera can already see ingredients, but reviewers found it can miss what you actually did, so LifeQuest will never treat a glance as proof. Quizzes work on a phone today. <a href="RESEARCH.md">Sources</a></p>
+      </article>
+    </div>
+
+    <div class="ladder reveal" id="ladder">
+      <div class="ladder__top">
+        <div>
+          <h3>The challenge ladder</h3>
+          <p>Skills grow by slowly raising the challenge. You start with help in front of you, then the help recedes, then you work from memory, then you improvise. Pick a rung.</p>
+        </div>
+        <div class="ladder__tabs" role="tablist" aria-label="Challenge ladders" id="ladderTabs">
+          <button type="button" role="tab" aria-selected="true" data-skill="cooking"><svg><use href="#i-cooking"/></svg>Cooking</button>
+          <button type="button" role="tab" aria-selected="false" data-skill="reading"><svg><use href="#i-reading"/></svg>Reading</button>
+        </div>
+      </div>
+      <ol class="rungs" id="ladderRungs" role="radiogroup" aria-label="Challenge rungs"></ol>
+      <div class="ladder__detail" id="ladderDetail"></div>
+      <p class="ladder__note"><span class="ladder__short">Glasses ladders are coming next. A phone can run the same idea today, with a quiz at the end.</span><span class="ladder__full">The cooking and reading ladders on glasses are coming next. The same idea can run on a phone today, with the list hidden and a quiz at the end. Page-turn watching needs the glasses camera, with your permission, and is always paired with a quiz — rate alone is not enough. Figures on the devices above are illustrative.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="section section--tint" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>How it works</p>
+      <h2 id="how-title" class="reveal">Connect. Live. <em>Level up.</em></h2>
+    </header>
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step__num">01</span>
+        <div class="step__icon"><svg><use href="#u-watch"/></svg></div>
+        <h3>Connect what you already use</h3>
+        <p>Watch, ring, phone, code editor, music app, kitchen thermometer, MIDI keyboard. You grant each source on its own, one data type at a time, and can revoke any of them whenever you like.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__num">02</span>
+        <div class="step__icon"><svg><use href="#u-user"/></svg></div>
+        <h3>Live your day</h3>
+        <p>Run the trail, bake the loaf, finish the book, push the commit. Nothing to grind and nothing to fake. The time you put into your life is the game.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step__num">03</span>
+        <div class="step__icon"><svg><use href="#u-up"/></svg></div>
+        <h3>Level up, branch out</h3>
+        <p>XP lands on the right branch. When you keep doing something new, AI proposes a new sub-skill, and you accept, rename or reject it. You shape the tree.</p>
+      </li>
+    </ol>
+
+    <div class="judge reveal">
+      <div class="judge__copy">
+        <div class="judge__badge"><svg><use href="#u-spark"/></svg>The AI judge</div>
+        <h3>Proof comes from evidence that agrees.</h3>
+        <p>One signal is a journal entry. Several independent signals that agree are a verified session. Only verified time counts toward Mastery and your public resume. Everything else still counts in your private journal.</p>
+      </div>
+      <div class="judge__demo" aria-label="Example verification, demo">
+        <div class="judge__row"><span class="judge__src"><svg><use href="#u-watch"/></svg>GPS route</span><span class="judge__val">6.1 mi along a mapped trail</span><span class="ok"><svg><use href="#u-check"/></svg></span></div>
+        <div class="judge__row"><span class="judge__src"><svg><use href="#u-watch"/></svg>Heart rate</span><span class="judge__val">Zone 2–3, matches the pace</span><span class="ok"><svg><use href="#u-check"/></svg></span></div>
+        <div class="judge__row"><span class="judge__src"><svg><use href="#u-watch"/></svg>Cadence</span><span class="judge__val">164 spm, running not cycling</span><span class="ok"><svg><use href="#u-check"/></svg></span></div>
+        <div class="judge__result"><span>Verified · 3 of 3 sources agree</span><strong class="mono">+1 h 04 m → Running › Trail › Mountain</strong></div>
+        <p class="demo-note"><span class="tag tag--demo">Example</span> Illustrative session.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNALS -->
+<section class="section" id="signals" aria-labelledby="signals-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Sensor → skill</p>
+      <h2 id="signals-title" class="reveal">What today's tech <em>can already see.</em></h2>
+      <p class="section__lede reveal">Every signal below is something a shipping device or public API measures today, linked to its source. Each card is tagged as working with today's tools, developer preview, or coming next, so you can see what's real.</p>
+    </header>
+    <div class="filter reveal" role="tablist" aria-label="Filter by device type" id="sigFilter"></div>
+    <div class="signals" id="signalGrid"></div>
+    <p class="swipe-hint">Swipe for more sources →</p>
+    <p class="fine reveal">Brand names belong to their owners and are listed to describe compatibility we plan to build. None of them is a partner or endorses LifeQuest. Full notes and sources: <a href="RESEARCH.md">RESEARCH.md</a>.</p>
+  </div>
+</section>
+
+<!-- MASTERY -->
+<section class="section section--tint" id="mastery" aria-labelledby="mastery-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Mastery &amp; prestige</p>
+      <h2 id="mastery-title" class="reveal">Ten thousand hours. <em>Then the colour changes.</em></h2>
+      <p class="section__lede reveal">Master is earned, not bought. It takes at least 10,000 verified hours in one root, about two hours a day for fourteen years. Then you can prestige it. Only roots prestige, so your tree shows two things: how much effort you've put in and how deep you've gone.</p>
+    </header>
+
+    <div class="master reveal">
+      <div class="master__top">
+        <div class="master__skill"><span class="crest crest--lg" id="masterCrest" style="--c:#f0a35e"><svg><use href="#i-cooking"/></svg></span><div><div class="master__name">Cooking</div><div class="master__sub mono">Level <span id="masterLvl">84</span> · Expert</div></div></div>
+        <div class="master__hours"><span class="mono" id="masterHours">0</span><span> / 10,000 h</span><span class="tag tag--demo">Demo</span></div>
+      </div>
+      <div class="mbar" aria-hidden="true">
+        <div class="mbar__track"><div class="mbar__fill" id="mbarFill"></div></div>
+        <div class="mbar__ticks">
+          <span style="--x:0%"><b>Novice</b><i>0 h</i></span>
+          <span style="--x:10%"><b>Journeyman</b><i>1,000 h</i></span>
+          <span style="--x:50%"><b>Expert</b><i>5,000 h</i></span>
+          <span style="--x:100%" class="is-master"><b><svg><use href="#u-crown"/></svg>Master</b><i>10,000 h</i></span>
+        </div>
+      </div>
+      <p class="master__math"><span class="master__ladder">Novice 0 h · Journeyman 1,000 h · Expert 5,000 h · Master 10,000 h.</span> Hours are the honest unit. Levels run 1 to 99, front-loaded the way RuneScape's are, so the first wins come fast and every later level means more.</p>
+    </div>
+
+    <div class="prestige reveal">
+      <div class="prestige__copy">
+        <h3>Prestige tiers</h3>
+        <p>Each prestige gives the root crest a new colour, keeps every hour and branch, and starts the climb to the next 10,000. Pick a tier to preview it.</p>
+      </div>
+      <div class="tiers" id="tiers" role="radiogroup" aria-label="Prestige tiers"></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="section" id="collections" aria-labelledby="col-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Collections</p>
+      <h2 id="col-title" class="reveal">Every skill has <em>something to collect.</em></h2>
+      <p class="section__lede reveal">Recipes completed, books and volumes read, trails and summits finished. Each one is logged with its evidence and filed under the branch it belongs to.</p>
+    </header>
+    <p class="coll-hint">Swipe through the shelves →</p>
+    <div class="collections">
+      <article class="col-card reveal">
+        <div class="col-card__head"><span class="crest" style="--c:#f0a35e"><svg><use href="#i-cookie"/></svg></span><div><h3>Recipe book</h3><p class="mono">Cookie Specialist set · 9 / 24</p></div></div>
+        <ul class="recipes" id="recipes"></ul>
+        <div class="col-card__foot"><span class="tag tag--demo">Demo</span>Verified by thermometer, timer, photo or glasses camera</div>
+      </article>
+      <article class="col-card reveal">
+        <div class="col-card__head"><span class="crest" style="--c:#b7a1f0"><svg><use href="#i-reading"/></svg></span><div><h3>Library</h3><p class="mono">Epic fantasy shelf · 11 volumes</p></div></div>
+        <div class="shelf" id="shelf" aria-label="Book spines, demo"></div>
+        <div class="col-card__foot"><span class="tag tag--demo">Demo</span>Pages and sessions from e-reader logs or scanned pages</div>
+      </article>
+      <article class="col-card reveal">
+        <div class="col-card__head"><span class="crest" style="--c:#62c7e6"><svg><use href="#i-mountain"/></svg></span><div><h3>Trails &amp; summits</h3><p class="mono">Ridge collection · 6 / 15</p></div></div>
+        <div class="topo" data-defer-svg="assets/defer/trails.svg" role="img" aria-label="Illustrated ridge with a trail and summit flags, demo"></div>
+        <ul class="trails">
+          <li><span>Ridge Loop</span><span class="mono">7.4 mi · +2,180 ft</span><svg class="ok-i"><use href="#u-check"/></svg></li>
+          <li><span>Cedar Falls Climb</span><span class="mono">5.1 mi · +1,460 ft</span><svg class="ok-i"><use href="#u-check"/></svg></li>
+          <li class="is-locked"><span>North Spire</span><span class="mono">9.8 mi · +3,900 ft</span><svg class="ok-i"><use href="#u-lock"/></svg></li>
+        </ul>
+        <div class="col-card__foot"><span class="tag tag--demo">Demo</span>Fictional trails. GPS track matched to the mapped route</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- REWARDS -->
+<section class="section section--tint" id="rewards" aria-labelledby="rewards-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Rewards</p>
+      <h2 id="rewards-title" class="reveal">A reward system <em>as big as life.</em></h2>
+      <p class="section__lede reveal">Firsts, milestones, finished collections, depth, Mastery and prestige. Each of these eight carries its own drawn emblem and a rarity frame, and every achievement can be traced back to the sessions that earned it.</p>
+    </header>
+    <div class="rarity reveal" aria-label="Rarity tiers">
+      <span style="--r:#b9b2a6">Common</span><span style="--r:#62c7e6">Rare</span><span style="--r:#b48cff">Epic</span><span style="--r:#f0b95e">Legendary</span><span style="--r:#ff6f8e" class="is-mythic">Mythic</span>
+    </div>
+    <p class="coll-hint">Swipe through the trophy case →</p>
+    <div class="badges" id="badges"></div>
+    <p class="demo-note center reveal"><span class="tag tag--demo">Preview</span> Badge art and unlock rules are a design preview.</p>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section class="section" id="resume" aria-labelledby="resume-title">
+  <div class="wrap resume">
+    <div class="resume__copy">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>The living resume</p>
+      <h2 id="resume-title" class="reveal">Show what you've <em>actually done.</em></h2>
+      <p class="section__lede reveal">Your tree is a record of verified effort. Share a profile card that shows hours, depth and collections in place of claims. You pick every field that's public, and the rest stays private.</p>
+      <ul class="ticks reveal">
+        <li><svg><use href="#u-check"/></svg>Verified hours, kept apart from self-reported ones</li>
+        <li><svg><use href="#u-check"/></svg>Depth paths like Coding › TypeScript › React</li>
+        <li><svg><use href="#u-check"/></svg>A link for a job application, a portfolio or a bio</li>
+        <li><svg><use href="#u-check"/></svg>Sources whose terms forbid sharing, like Strava, stay private</li>
+      </ul>
+      <div class="toggles reveal" id="resumeToggles" aria-label="Choose what the card shows"></div>
+    </div>
+    <div class="pcard-wrap reveal">
+      <article class="pcard" id="pcard" aria-label="Sample profile card">
+        <div class="pcard__shine" aria-hidden="true"></div>
+        <header class="pcard__head">
+          <svg class="pavatar" viewBox="104 52 92 92" role="img" aria-label="Wren, demo character"><use href="#wrenChar"/></svg>
+          <div>
+            <div class="pcard__name">Wren Calder</div>
+            <div class="pcard__handle mono">lifequest / @wren · sample</div>
+          </div>
+          <svg class="sigil sigil--sm" viewBox="0 0 40 40" aria-hidden="true"><path class="sigil__frame" d="M20 2.5L36.5 20 20 37.5 3.5 20z"/><path class="sigil__tree" d="M20 11.5v17M20 17.5l-4.6-4.2M20 17.5l4.6-4.2M20 28.5l-4 2.6M20 28.5l4 2.6"/></svg>
+        </header>
+        <div class="pcard__stats">
+          <div><strong class="mono">6,904</strong><span>hours on this card</span></div>
+          <div><strong class="mono">5</strong><span>deepest branch</span></div>
+          <div><strong class="mono">48</strong><span>achievements</span></div>
+        </div>
+        <ul class="pcard__roots" id="pcardRoots"></ul>
+        <div class="pcard__deep">
+          <span class="pcard__label">Deepest path</span>
+          <span class="path">Cooking › Baking › Cookies › Cookie Specialist › Brown Butter</span>
+        </div>
+        <footer class="pcard__foot"><span class="tag tag--demo">Sample profile</span><span>All figures illustrative</span></footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GUILDS -->
+<section class="section section--tint" id="guilds" aria-labelledby="guilds-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Guilds</p>
+      <h2 id="guilds-title" class="reveal">Real quests <em>with real neighbours.</em></h2>
+      <p class="section__lede reveal">Join a guild near you and take on cooperative quests that move every member's tree: a run club logging miles together, a kitchen cooking for a shelter, a garden crew planting a block.</p>
+    </header>
+    <div class="guilds">
+      <div class="gmap reveal" role="img" aria-label="Neighbourhood map, illustrative">
+        <svg class="gmap__svg" viewBox="0 0 520 360" aria-hidden="true">
+          <defs>
+            <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="rgba(255,236,210,.05)"/></pattern>
+          </defs>
+          <rect width="520" height="360" fill="url(#grid)"/>
+          <path class="gmap__river" d="M-10 250 C80 220 140 290 230 260 S380 180 530 210"/>
+          <path class="gmap__zone" style="--z:#62c7e6" d="M40 60 L180 40 L210 150 L120 190 L50 160z"/>
+          <path class="gmap__zone" style="--z:#f0a35e" d="M210 150 L180 40 L330 60 L350 170 L260 200z"/>
+          <path class="gmap__zone" style="--z:#7fd8a0" d="M330 60 L480 80 L470 200 L350 170z"/>
+          <path class="gmap__zone gmap__zone--open" d="M120 190 L210 150 L260 200 L230 300 L110 300z"/>
+          <g class="gmap__labels">
+            <text x="112" y="108"><tspan x="112">Riverside</tspan><tspan x="112" dy="1.2em">Runners</tspan></text>
+            <text x="266" y="104"><tspan x="266">Second Street</tspan><tspan x="266" dy="1.2em">Kitchen</tspan></text>
+            <text x="408" y="124"><tspan x="408">Hill Garden</tspan><tspan x="408" dy="1.2em">Crew</tspan></text>
+            <text x="176" y="236" class="muted">Unclaimed</text>
+          </g>
+          <circle class="gmap__you" cx="236" cy="168" r="6"/>
+        </svg>
+        <p class="gmap__note"><svg><use href="#u-pin"/></svg>Location is opt-in and coarse: maps show neighbourhoods, never homes.</p>
+      </div>
+      <div class="quests" id="quests"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section" id="roadmap" aria-labelledby="road-title">
+  <div class="wrap">
+    <header class="section__head">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Roadmap</p>
+      <h2 id="road-title" class="reveal">Built in phases, <em>on tech that ships.</em></h2>
+      <p class="section__lede reveal">Phase one runs entirely on devices and APIs available today. Each later phase adds a new sense as the hardware matures. Nothing is promised before the platform behind it exists.</p>
+    </header>
+    <ol class="phases" id="phases"></ol>
+
+    <div class="integrations reveal">
+      <button type="button" class="int__tog" aria-expanded="false"><h3>Integrations we plan to build</h3><svg class="ic"><use href="#u-chev"/></svg></button>
+      <div class="int-groups" id="intGroups"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="section section--tint" id="privacy" aria-labelledby="privacy-title">
+  <div class="wrap privacy">
+    <div class="privacy__copy">
+      <p class="eyebrow reveal"><span class="eyebrow__rune"></span>Your data, your permission</p>
+      <h2 id="privacy-title" class="reveal">The most detailed record of a life <em>should belong to the one living it.</em></h2>
+      <p class="section__lede reveal">Your hours are personal data, so consent is built into the product from the start. Here's the plain version, and the full terms will say the same thing at length.</p>
+      <div class="perm reveal" aria-label="Permission example, demo">
+        <div class="perm__head"><span>Sources for <strong>Running</strong></span><span class="tag tag--demo">Demo controls</span></div>
+        <div id="permList"></div>
+      </div>
+    </div>
+    <ul class="promises">
+      <li class="promise reveal"><span class="promise__icon"><svg><use href="#u-eye-off"/></svg></span><h3>Anonymous by default</h3><p>Start playing without a name, email or account. A random identifier is all the game needs.</p></li>
+      <li class="promise reveal"><span class="promise__icon"><svg><use href="#u-lock"/></svg></span><h3>Encrypted by default</h3><p>Your data is encrypted in transit and at rest, and the raw sensor streams stay on your device wherever that's possible.</p></li>
+      <li class="promise reveal"><span class="promise__icon"><svg><use href="#u-user"/></svg></span><h3>Accounts are optional</h3><p>Make an account only if you want sync, guilds or a shareable resume.</p></li>
+      <li class="promise reveal"><span class="promise__icon"><svg><use href="#u-key"/></svg></span><h3>Per-source permission</h3><p>You switch on each device and each data type separately, and you can revoke any of them in one tap.</p></li>
+      <li class="promise reveal"><span class="promise__icon"><svg><use href="#u-flask"/></svg></span><h3>Research only with a separate yes</h3><p>Aggregate studies of how people learn only use de-identified data from players who opt in, and that yes can be withdrawn.</p></li>
+      <li class="promise reveal"><span class="promise__icon"><svg><use href="#u-export"/></svg></span><h3>Take it or delete it</h3><p>Export your whole tree and its evidence, or erase it, whenever you want.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="section waitlist" id="waitlist" aria-labelledby="wl-title">
+  <div class="wrap">
+    <div class="wl-card reveal">
+      <div class="wl-card__glow" aria-hidden="true"></div>
+      <svg class="sigil sigil--xl" viewBox="0 0 40 40" aria-hidden="true"><path class="sigil__frame" d="M20 2.5L36.5 20 20 37.5 3.5 20z"/><path class="sigil__frame sigil__frame--inner" d="M20 7L32 20 20 33 8 20z"/><path class="sigil__tree" d="M20 11.5v17M20 17.5l-4.6-4.2M20 17.5l4.6-4.2M20 21.5l-3.2-2.2M20 21.5l3.2-2.2M20 28.5l-4 2.6M20 28.5l4 2.6"/><circle class="sigil__node" cx="20" cy="10.6" r="1.6"/></svg>
+      <h2 id="wl-title">Plant your first root.</h2>
+      <p class="section__lede">Join the waitlist for early access. Tell us which skill you'd train first.</p>
+      <form class="wl-form" id="wlForm" novalidate>
+        <label class="field"><span>Email</span><input type="email" name="email" id="wlEmail" placeholder="you@example.com" autocomplete="email" required></label>
+        <label class="field"><span>First root</span>
+          <select name="root" id="wlRoot">
+            <option>Cooking</option><option>Running</option><option>Reading</option><option>Coding</option><option>Music</option><option>Languages</option><option>Climbing</option><option>Swimming</option><option>Mindfulness</option><option>Gardening</option><option>Art</option><option>Community</option><option>Something else</option>
+          </select>
+        </label>
+        <button class="btn btn--gold" type="submit">Join the waitlist</button>
+      </form>
+      <p class="wl-msg" id="wlMsg" role="status"></p>
+      <p class="fine center">Preview only: this form stores and sends nothing yet. The real waitlist opens once the backend exists.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a class="wordmark wordmark--foot" href="#top" aria-label="LifeQuest, back to top">
+      <svg class="sigil" viewBox="0 0 40 40" aria-hidden="true"><path class="sigil__frame" d="M20 2.5L36.5 20 20 37.5 3.5 20z"/><path class="sigil__tree" d="M20 11.5v17M20 17.5l-4.6-4.2M20 17.5l4.6-4.2M20 28.5l-4 2.6M20 28.5l4 2.6"/></svg>
+      <span class="wordmark__text"><span class="wm-life">Life</span><span class="wm-quest">Quest</span></span>
+    </a>
+    <p>A concept from <a href="https://inteloasis.com/#/IdeaDetail?id=idea-22" rel="noopener" target="_blank">IntelOasis</a> by Charles Leone. Preview build: every player, figure, quest and trail shown is demo data. Device capabilities are real and linked to their sources.</p>
+    <p class="fine">Third-party names describe planned compatibility only. <a href="RESEARCH.md">Research &amp; sources</a></p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
