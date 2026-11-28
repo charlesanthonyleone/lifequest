@@ -352,7 +352,7 @@ const layoutTree = r => {
   };
   place(r);
   const maxD = Math.max(...out.map(o => o.y));
-  return { list: out, W: 70 + Math.max(0, leaf - 1) * COL + 70, H: maxD + 74, ph };
+  return { list: out, W: 70 + Math.max(0, leaf - 1) * COL + 70, H: maxD + 118, ph };
 };
 const countVis = n => 1 + visKids(n).reduce((s, k) => s + countVis(k), 0);
 const onPath = n => { for (let p = selected; p; p = p.parent) if (p === n) return true; return false; };
@@ -383,7 +383,7 @@ const drawTree = () => {
     const lit = onPath(child), nw = fresh.has(child.uid);
     edges.push(`<path class="te${lit ? " is-lit" : ""}${nw ? " is-new" : ""}" d="${d}" pathLength="1"/>${lit ? `<path class="te-flow" d="${d}"/>` : ""}`);
   });
-  const cw = treeEl.clientWidth, z = L.ph ? 1 : Math.min(1, Math.max(.74, cw / L.W));
+  const cw = treeEl.clientWidth, avail = Math.max(360, innerHeight - 250), z = L.ph ? 1 : Math.min(1, Math.max(.6, Math.min(cw / L.W, avail / L.H)));
   const W = L.ph ? cw : Math.max(L.W, cw / z), H = L.H;
   treeEl.innerHTML = `<div class="ttree__stage" style="zoom:${z.toFixed(3)};width:${W}px;height:${H}px${L.ph ? "" : `;--ox:${Math.max(0, (W - L.W) / 2)}px`}">
     <svg class="ttree__edges" width="${W}" height="${H}" aria-hidden="true"><g style="transform:translateX(var(--ox,0))">${edges.join("")}</g></svg>

@@ -1,4 +1,4 @@
-@font-face{font-family:"Fraunces";src:url(fonts/Fraunces.woff2) format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:"Fraunces";src:url(fonts/Fraunces-Italic.woff2) format("woff2");font-weight:400 600;font-style:italic;font-display:swap}@font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono.woff2) format("woff2");font-weight:400 600;font-display:swap}:root{
+@font-face{font-family:"Inter";src:url(fonts/Inter.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono.woff2) format("woff2");font-weight:400 600;font-display:swap}:root{
   --bg:#0a0910; --bg2:#0f0d15; --bg3:#15121c;
   --panel:rgba(255,240,220,.035); --panel2:rgba(255,240,220,.06);
   --line:rgba(255,226,190,.10); --line2:rgba(255,226,190,.18);
@@ -486,3 +486,109 @@ main>section{overflow-x:clip}
 @media (max-width:980px){.sheetwrap{grid-template-columns:minmax(0,1fr)}.sheetwrap>*{min-width:0}}
 .portal{width:min(860px,150vw)}#waitlist{padding-top:170px;padding-bottom:170px}@media (max-width:640px){.portal{width:150vw}#waitlist{padding-top:110px;padding-bottom:110px}}
 .lq-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* ===== r10 ===== */
+/* XP chips ride the crest */
+.srow .crest{position:relative;overflow:visible}
+.lq-xp.lq-xp--crest{left:50%;right:auto;top:-6px;transform:translate(-50%,0);font-size:11px;padding:1px 5px;z-index:4;animation:xpCrest 1.6s cubic-bezier(.2,.8,.2,1) forwards;border:1px solid rgba(240,185,94,.5)}
+@keyframes xpCrest{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}18%{opacity:1;transform:translate(-50%,-4px) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-16px)}}
+.lq-lvlup.lq-lvlup--crest{left:50%;top:50%;font-size:13px;font-style:normal;font-weight:800;font-family:var(--serif);z-index:4}
+/* achievement toast parks in a reserved slot above the loot */
+.ach-slot{position:relative;height:78px;display:flex;justify-content:center;align-items:center;margin:4px 0 14px}
+.ach-slot::before{content:"";position:absolute;left:50%;top:50%;width:min(360px,92%);height:62px;transform:translate(-50%,-50%);border:1px dashed rgba(232,184,108,.18);border-radius:3px}
+.ach-slot .lq-ach{position:relative;left:auto;right:auto;top:auto;bottom:auto;z-index:2}
+@media (max-width:640px){.ach-slot .lq-ach{left:auto;right:auto;width:min(340px,100%)}}
+.ttree{padding-bottom:18px}
+/* ---- painted art: plinths ---- */
+.plinth__img{position:absolute;left:50%;bottom:-2px;width:min(64%,360px);height:auto;transform:translateX(-50%);z-index:1;-webkit-mask:radial-gradient(70% 80% at 50% 45%,#000 62%,transparent 100%);mask:radial-gradient(70% 80% at 50% 45%,#000 62%,transparent 100%)}
+#flagships .device__art{height:auto;position:absolute;left:0;right:0;top:10px;bottom:calc(min(64%,360px) * .71 * .62)}
+#flagships .device__art svg{filter:drop-shadow(0 20px 18px rgba(0,0,0,.75)) drop-shadow(0 0 30px rgba(120,230,215,.12))}
+.device--glasses .device__art svg{filter:drop-shadow(0 20px 18px rgba(0,0,0,.75)) drop-shadow(0 0 30px rgba(255,190,110,.14))}
+.plinth__spot{z-index:2}.plinth__fog{z-index:3}
+/* ---- painted art: altar ---- */
+.altar__img{position:absolute;left:50%;bottom:-30px;width:min(1180px,120%);height:auto;transform:translateX(-50%);opacity:.95;-webkit-mask:radial-gradient(60% 70% at 50% 60%,#000 55%,transparent 100%);mask:radial-gradient(60% 70% at 50% 60%,#000 55%,transparent 100%)}
+.altar-wrap{padding-bottom:210px}
+.altar__beam{z-index:1}.altar__embers{z-index:2}
+@media (max-width:640px){.altar-wrap{padding-bottom:120px}.altar__img{width:170%}}
+/* ---- painted art: map ---- */
+.scene-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.scene-bg__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;-webkit-mask:radial-gradient(75% 70% at 50% 55%,#000 50%,transparent 100%);mask:radial-gradient(75% 70% at 50% 55%,#000 50%,transparent 100%)}
+/* ---- painted art: portal ---- */
+.portal__img{position:absolute;inset:0;width:100%;height:100%;border-radius:0!important;animation:portalBreath 8s ease-in-out infinite}
+@keyframes portalBreath{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.12)}}
+.portal i.portal__swirl,.portal i.portal__tunnel,.portal i.portal__core{mix-blend-mode:screen}
+.portal i.portal__swirl{inset:24%}.portal i.portal__swirl--b{inset:28%}.portal i.portal__tunnel{inset:26%}.portal i.portal__core{inset:36%}
+@media (prefers-reduced-motion:reduce){.portal__img{animation:none}}
+.plinth__img,.portal__img{mix-blend-mode:lighten}.plinth__img{-webkit-mask:radial-gradient(closest-side,#000 75%,transparent);mask:radial-gradient(closest-side,#000 75%,transparent)}.portal__img{-webkit-mask:radial-gradient(closest-side,#000 88%,transparent);mask:radial-gradient(closest-side,#000 88%,transparent)}
+/* ---- scene: Signals as a scrying-table HUD ---- */
+#signals{background:radial-gradient(40% 40% at 18% 30%,rgba(60,200,190,.12),transparent 70%),linear-gradient(180deg,#04080b,#061013 50%,#05070a)}
+.scry{position:relative}
+.scry__pool{position:absolute;left:-120px;top:-60px;width:560px;height:560px;pointer-events:none;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(20,60,64,.55),rgba(8,24,28,.4) 60%,transparent 72%)}
+.scry__pool i{position:absolute;inset:0;border-radius:50%}
+.scry__pool i:nth-child(1){background:repeating-conic-gradient(rgba(95,227,208,.4) 0 .6deg,transparent .6deg 6deg);-webkit-mask:radial-gradient(closest-side,transparent 88%,#000 89%,#000 91%,transparent 92%);mask:radial-gradient(closest-side,transparent 88%,#000 89%,#000 91%,transparent 92%);animation:sgSpin 60s linear infinite}
+.scry__pool i:nth-child(2){inset:12%;border:1px solid rgba(95,227,208,.3);animation:ripple 4.5s ease-out infinite}
+.scry__pool i:nth-child(3){inset:12%;border:1px solid rgba(95,227,208,.3);animation:ripple 4.5s ease-out 2.25s infinite}
+@keyframes ripple{0%{transform:scale(.2);opacity:0}20%{opacity:1}100%{transform:scale(1.05);opacity:0}}
+.scry__pool i:nth-child(4){inset:6%;background:conic-gradient(from 0deg,rgba(95,227,208,.28),transparent 22%);-webkit-mask:radial-gradient(closest-side,#000 98%,transparent);mask:radial-gradient(closest-side,#000 98%,transparent);animation:sgSpin 6s linear infinite}
+#signals .eyebrow,#signals h2 em{color:#7ee8da}
+#signals .sig{border-color:rgba(95,227,208,.28);background:linear-gradient(180deg,rgba(8,26,30,.88),rgba(5,12,15,.92));box-shadow:inset 0 0 0 1px rgba(0,0,0,.7),0 0 30px -18px rgba(95,227,208,.6)}
+#signals .sig::before{background:var(--hTL) left top no-repeat,var(--hTR) right top no-repeat,var(--hBL) left bottom no-repeat,var(--hBR) right bottom no-repeat}
+#signals .sig__name{font-family:var(--mono);letter-spacing:.02em}
+#signals .filter button[aria-selected="true"]{background:rgba(95,227,208,.16);border-color:rgba(95,227,208,.6);color:#bff6ee}
+@media (min-width:1100px){
+  .scry{display:grid;grid-template-columns:330px 1fr;gap:48px;align-items:start}
+  .scry__side{position:sticky;top:100px}
+  #signals .section__head{text-align:left;margin:0}
+  #signals .section__head .eyebrow{justify-content:flex-start}
+  #signals .section__head .eyebrow::before{display:none}
+  #signals .section__head h2{font-size:clamp(32px,3vw,44px)}
+  #signals .section__head h2::after{margin-left:0}
+  #signals .section__head .section__lede{margin-left:0;font-size:15.5px}
+  #signals .filter{flex-direction:column;align-items:stretch;gap:6px;margin-top:26px;padding:14px;border:1px solid rgba(95,227,208,.25);background:rgba(4,14,16,.7);position:relative}
+  #signals .filter::before{content:"SCRYING FILTER";display:block;font:600 10.5px/1 var(--mono);letter-spacing:.24em;color:#7ee8da;margin:0 0 8px 2px}
+  #signals .filter button{justify-content:flex-start;border-radius:2px;font-family:var(--mono);font-size:12.5px}
+  #signals .signals{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:1099px){.scry__pool{left:50%;margin-left:-280px;top:-80px}}
+/* ---- scene: Mastery as an ascending staircase of emblems ---- */
+@media (min-width:981px){
+  #mastery .tiers{align-items:end;position:relative;gap:8px;padding-top:10px}
+  #mastery .tier{--h:0px;padding-bottom:calc(14px + var(--h));border-radius:3px 3px 0 0;background:linear-gradient(0deg,#1d1622 0,#2b2231 calc(var(--h) - 2px),rgba(232,184,108,.5) calc(var(--h) - 2px),rgba(232,184,108,.5) var(--h),rgba(10,8,14,.6) var(--h));border-bottom:0}
+  #mastery .tier:nth-child(2){--h:22px}#mastery .tier:nth-child(3){--h:44px}#mastery .tier:nth-child(4){--h:66px}#mastery .tier:nth-child(5){--h:88px}#mastery .tier:nth-child(6){--h:110px}
+  #mastery .tiers::after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:120px;background:linear-gradient(to bottom right,transparent calc(50% - 1px),rgba(255,210,140,.45) 50%,transparent calc(50% + 1px));filter:drop-shadow(0 0 4px rgba(255,190,110,.8));pointer-events:none;-webkit-mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 14px);mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 14px);animation:stairGlow 3s linear infinite}
+  @keyframes stairGlow{to{-webkit-mask-position:28px 0;mask-position:28px 0}}
+}
+#mastery{background:radial-gradient(45% 50% at 80% 70%,rgba(255,170,80,.14),transparent 70%),linear-gradient(180deg,#09060a,#0e0909)}
+/* ---- scene: Guilds as banners in a hall ---- */
+#guilds{background:radial-gradient(30% 50% at 12% 30%,rgba(255,150,60,.10),transparent 70%),radial-gradient(30% 50% at 88% 30%,rgba(255,150,60,.10),transparent 70%),repeating-linear-gradient(90deg,transparent 0 160px,rgba(255,220,180,.025) 160px 200px,transparent 200px 240px),linear-gradient(180deg,#0a0708,#120c0b 60%,#080506)}
+@media (min-width:981px){
+  #guilds .quests{grid-template-columns:repeat(3,1fr);gap:14px;align-items:start;padding-top:14px}
+  #guilds .quest{position:relative;padding:30px 16px 54px;border:0;border-radius:0;background:
+    linear-gradient(180deg,#d4a24a 0 6px,#5a3d16 6px 8px,transparent 8px),
+    linear-gradient(90deg,rgba(0,0,0,.35),transparent 20%,rgba(255,255,255,.05) 50%,transparent 80%,rgba(0,0,0,.35)),
+    linear-gradient(180deg,color-mix(in srgb,var(--c) 40%,#1a0d0a),color-mix(in srgb,var(--c) 22%,#0d0706));
+    clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 30px),0 100%);transform-origin:50% 0;animation:bannerSway 7s ease-in-out infinite;box-shadow:none}
+  #guilds .quest:nth-child(2){animation-delay:-2.3s}#guilds .quest:nth-child(3){animation-delay:-4.6s}
+  #guilds .quest::before{display:none}
+  #guilds .quest::after{content:"";position:absolute;left:8px;right:8px;top:8px;bottom:36px;border-left:2px solid rgba(232,184,108,.45);border-right:2px solid rgba(232,184,108,.45);pointer-events:none}
+  #guilds .quest__top{flex-direction:column;align-items:center;text-align:center}
+  #guilds .quest h4,#guilds .quest h3{text-align:center}
+  @keyframes bannerSway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
+  #guilds .guilds{grid-template-columns:1fr 1.15fr}
+}
+@media (prefers-reduced-motion:reduce){.scry__pool i,#mastery .tiers::after,#guilds .quest{animation:none!important}}
+@media (min-width:1100px){#signals .sig__head .status{order:-1;flex-basis:100%;width:max-content;max-width:max-content;margin:0 0 12px}#signals .sig__id{min-width:60%}}
+.scry__pool i:nth-child(4){opacity:.55}
+@media (min-width:981px){#mastery .tiers::after{height:96px;bottom:-6px}}
+@media (min-width:981px){#mastery .tiers::after{left:calc(100%/12);right:calc(100%/12);bottom:2px;height:110px}}
+.ach-slot{height:104px}
+#rewards .altar-wrap~*{position:relative;z-index:3}
+@media (max-width:640px){.altar__img{bottom:0}.altar-wrap{padding-bottom:140px}}
+/* scrying table: show the first six readings, the rest on request */
+@media (min-width:1100px){
+  #signals .sig--over{display:none}
+  #signals .signals.is-all .sig--over{display:flex}
+  #signals .sig__more:not([hidden]){display:flex;grid-column:1/-1;align-items:center;justify-content:center;min-height:52px;border:1px dashed rgba(95,227,208,.45);background:rgba(4,14,16,.6);color:#bff6ee;font:600 12.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:2px}
+  #signals .sig__more:hover{background:rgba(95,227,208,.12)}
+}
+.sheet__who{min-width:0;flex:1}
+@media (max-width:640px){.sheet__name{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.sheet__name .tag{margin:0}}

@@ -1,5 +1,5 @@
 # LifeQuest landing page (local preview, r4)
-Static site: index.html + styles.css + app.js + fonts/ (self-hosted Fraunces, Inter, Geist Mono) + assets/favicon.svg.
+Static site: index.html + styles.css + app.js + fonts/ (self-hosted Cinzel, Inter, Geist Mono) + assets/favicon.svg.
 Run: `python3 -m http.server 8765 --bind 127.0.0.1 -d /workspace/lifequest` → http://127.0.0.1:8765/
 Screenshots: `python3 shot.py` → /workspace/qualor-lifequest/r4/
 Research & sources: RESEARCH.md. Not published or pushed anywhere. All player data is demo.
@@ -13,13 +13,13 @@ Research & sources: RESEARCH.md. Not published or pushed anywhere. All player da
 ## r4 changes
 - Wren: deeper face (shading, rim light, iris/lid/lash, lips, freckles, braid, earring), banner uses `meet` with an extended background so she is never cropped at any width; chip removed.
 - Total level is the sum of the six shown skills; all six show on phone.
-- Fonts subset (Latin + used glyphs, axes pinned/limited): 828 KB -> 156 KB; only Fraunces roman preloaded.
+- Fonts subset (Latin + used glyphs, axes pinned/limited): 828 KB -> 156 KB; only the display face preloaded.
 - Tablet (641-980) now shares the phone folds in columns; no clamps, nothing hidden at 390 apart from recipes beyond the sixth in the demo card.
 - Lighthouse mobile 85-92 across runs (median ~87), desktop 100; a11y/BP/SEO 100.
 
 ## r5 changes
 - First-fold text (H1, lede, actions, facts, sheet) no longer uses `.reveal` (no opacity 0).
-- Preload Fraunces roman and italic.
+- Preload the display face (Cinzel).
 - Critical first-fold CSS is inlined; `styles.css` loads non-blocking (`media=print` then `all`).
 - Below-fold SVGs (watch, glasses, trails, late icon sprite, badges, tree) hydrate after first paint via requestIdleCallback + IntersectionObserver.
 - app.js is deferred; art.js loads only when badges are drawn.
@@ -71,3 +71,12 @@ Everything new lives in `motion.css` + `motion.js`. app.js injects motion.js aft
 - Hero: boot sequence (rings spin up, title ignites, shockwave), paragraph scrim, stats plate. Level-up banner anchored to the sheet header.
 - TBT: motion.js start() yields between blocks, forced reflows replaced by double-rAF replays, sheet init deferred, tree lazy.
 - CSS source: tools/base-r8.css + tools/r9.css -> styles.css; tools/hero-r9.css is inlined in index.html.
+
+## r10 notes
+- Skill-tree nav jump and hero CTA now target `#play` (the graph itself); the stage zooms to fit the viewport (width and innerHeight - 250), so the whole tree, including the locked Miso Caramel socket, is framed at 1440x900.
+- Painted, character-free scene art (`assets/art/*.webp`, 26-74 KB each, lazy-loaded, explicit size) for the watch and glasses plinths, the loot altar, the roadmap parchment and the waitlist portal, blended with the CSS beams, embers and swirls (`mix-blend-mode:lighten` and radial masks).
+- "Achievement unlocked" toast now lives in a reserved `.ach-slot` above the badges, so it never covers a badge or the resume card.
+- +N min XP chips and "Lv N" pops rise off each row's crest, never over the hours, bar or level text.
+- New mid-page layouts: Signals as a teal scrying-table HUD (sticky side console with vertical filter, rippling pool and radar sweep, 2-column cards at >=1100 px), Mastery prestige tiers as an ascending staircase of emblems, Guild quests as swaying hall banners.
+- Removed the unused Fraunces @font-face rules and font files.
+- Build marker: `<meta name="lifequest-build" content="r10-framed-tree-painted-scenes">`.

@@ -386,12 +386,11 @@ if (sheet) {
   new MutationObserver(ms => ms.forEach(m => {
     const row = m.target;
     if (m.type === "attributes" && row.classList.contains("srow") && row.classList.contains("is-hit")) {
-      const fill = $(".bar__fill", row), r = fill.getBoundingClientRect(), rr = row.getBoundingClientRect(), col = getComputedStyle(row.querySelector(".bar")).getPropertyValue("--c").trim() || "#f8dfa8";
-      const tag = document.createElement("span"); tag.className = "lq-xp"; tag.textContent = feedXp();
-      // ride the end of the bar so it never covers the hours label
-      tag.style.cssText = `right:auto;left:${Math.max(0, r.right - rr.left - 30)}px;top:${r.top - rr.top - 8}px`;
-      row.append(tag);
-      if (r.width) burst(r.right, r.top + r.height / 2, col, 10, 34);
+      const cr = $(".crest", row), r = cr.getBoundingClientRect(), col = getComputedStyle(row.querySelector(".bar")).getPropertyValue("--c").trim() || "#f8dfa8";
+      const tag = document.createElement("span"); tag.className = "lq-xp lq-xp--crest"; tag.textContent = feedXp();
+      // the chip rises off the skill's crest, never over the hours, bar or level text
+      cr.append(tag);
+      if (r.width) burst(r.left + r.width / 2, r.top + r.height / 2, col, 10, 34);
     }
   })).observe(sheet, { subtree: true, attributes: true, attributeFilter: ["class"] });
   const lastL = new Map();
@@ -399,7 +398,7 @@ if (sheet) {
     const v = +b.textContent, old = lastL.get(b);
     if (old && v > old) {
       const row = b.closest(".srow"), up = document.createElement("span");
-      up.className = "lq-lvlup"; up.textContent = "Level up · " + v; row.append(up);
+      up.className = "lq-lvlup lq-lvlup--crest"; up.textContent = "Lv " + v; ($(".crest", row) || row).append(up);
       const r = row.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, "#ffd98a", 26, 90);
     }
     lastL.set(b, v);
@@ -542,7 +541,7 @@ whenEl("#badges .badge", () => {
   $$("#badges .badge--legendary, #badges .badge--mythic").forEach(b => { if (!$(".lq-beam", b)) b.insertAdjacentHTML("afterbegin", '<span class="lq-beam" aria-hidden="true"></span>'); });
   const host = $("#rewards .wrap"), sec = $("#rewards");
   if (!host || reduce) return;
-  const toast = document.createElement("div"); toast.className = "lq-ach"; toast.setAttribute("aria-hidden", "true"); document.body.append(toast);
+  const toast = document.createElement("div"); toast.className = "lq-ach"; toast.setAttribute("aria-hidden", "true"); ($("#rewards .ach-slot") || host).append(toast);
   const list = $$("#badges .badge"); let i = 0;
   setInterval(() => {
     if (hidden || !sec.classList.contains("lq-live")) return;
