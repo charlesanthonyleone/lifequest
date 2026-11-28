@@ -317,13 +317,32 @@ await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield()
     const r = hero.getBoundingClientRect(); HW = r.width; HH = r.height;
     hc.width = HW * DPR; hc.height = HH * DPR; c2.setTransform(DPR, 0, 0, DPR, 0, 0);
     const n = small ? 14 : 30;
-    hs = Array.from({ length: n }, (_, i) => ({ x: rnd(8, HW - 8), y: rnd(8, HH * .62), r: rnd(1, 1.7), p: rnd(0, 6.28), s: rnd(.5, 1.4), d: .15 + i / n * 1.3, hue: Math.random() < .35 ? "190,215,255" : "255,232,190" }));
+    hs = Array.from({ length: n }, (_, i) => {
+      const u = .08 + (i / (n - 1)) * .82 + rnd(-.04, .04);
+      const x0 = HW * (small ? .42 : .50), y0 = HH * .98;
+      const x1 = HW * (small ? .55 : .60), y1 = HH * .72;
+      const x2 = HW * (small ? .64 : .69), y2 = HH * .46;
+      const x3 = HW * (small ? .70 : .745), y3 = HH * .28;
+      const it = 1 - u, s2 = u * u, r2 = it * it;
+      const x = r2 * it * x0 + 3 * r2 * u * x1 + 3 * it * s2 * x2 + s2 * u * x3 + rnd(-14, 14);
+      const y = r2 * it * y0 + 3 * r2 * u * y1 + 3 * it * s2 * y2 + s2 * u * y3 + rnd(-16, 10);
+      return { x, y, r: rnd(1.1, 2.2), p: rnd(0, 6.28), s: rnd(.5, 1.4), d: .15 + i / n * 1.3, hue: Math.random() < .28 ? "255,210,140" : "255,232,190" };
+    });
   };
   layout(); addEventListener("resize", layout);
   const star = (x, y, r, a, rgb, bloom) => {
-    glow(c2, rgb, x, y, r * bloom, a * .55);
-    c2.globalAlpha = a; c2.fillStyle = `rgb(${rgb})`; c2.beginPath(); c2.arc(x, y, r, 0, 6.283); c2.fill();
-    c2.globalAlpha = a * .5; c2.fillRect(x - r * 6, y - .5, r * 12, 1); c2.fillRect(x - .5, y - r * 6, 1, r * 12); c2.globalAlpha = 1;
+    // emberfly: soft orb + a faint rune tick, not a stock four-point twinkle
+    glow(c2, rgb, x, y, r * bloom, a * .6);
+    c2.globalAlpha = a;
+    const g = c2.createRadialGradient(x, y, 0, x, y, r * 4);
+    g.addColorStop(0, `rgba(${rgb},1)`);
+    g.addColorStop(.45, `rgba(${rgb},.55)`);
+    g.addColorStop(1, `rgba(${rgb},0)`);
+    c2.fillStyle = g;
+    c2.beginPath(); c2.arc(x, y, r * 4, 0, 6.283); c2.fill();
+    c2.globalAlpha = a * .7; c2.strokeStyle = `rgba(${rgb},.85)`; c2.lineWidth = .7;
+    c2.beginPath(); c2.moveTo(x, y - r * 2.2); c2.lineTo(x, y + r * 1.2); c2.stroke();
+    c2.globalAlpha = 1;
   };
   const drawStars = t => {
     if (!hVis) return;
@@ -351,10 +370,10 @@ await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield()
     let TW = 0, TH = 0, embers = [];
     const trailAt = (u) => {
       // roughly follows the painted ridge (right half of the frame)
-      const x0 = TW * (small ? .42 : .52), y0 = TH * .92;
-      const x1 = TW * (small ? .62 : .68), y1 = TH * .62;
-      const x2 = TW * (small ? .74 : .78), y2 = TH * .38;
-      const x3 = TW * (small ? .70 : .72), y3 = TH * .22;
+      const x0 = TW * (small ? .42 : .50), y0 = TH * .98;
+      const x1 = TW * (small ? .55 : .60), y1 = TH * .72;
+      const x2 = TW * (small ? .64 : .69), y2 = TH * .46;
+      const x3 = TW * (small ? .70 : .745), y3 = TH * .28;
       const it = 1 - u, b = (a,c) => a * it + c * u;
       // cubic-ish via two midpoints
       const s = u * u, r = (1 - u) * (1 - u);

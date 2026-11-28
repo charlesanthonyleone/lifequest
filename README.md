@@ -1,3 +1,16 @@
+## r18 — authored ridge, lede, and etched Skills demo
+
+Marker: `r18-authored`.
+
+- The home vista is a particular painted ridge (the Raven Stair), with an organically branching skill-tree of light that still grows branch by branch. Trail embers and rune-sparks follow the path. Motion from r17 is fully kept.
+- Hero lede is one authored thought, then a separate phone-first line. On mobile the phone line is shortened so the world shows through the scrim. Cookie work moved to the character-sheet lede.
+- Skills demo uses incised copper branch seals, a scribed verification line, and a margin counsel note — not pills or a chat bubble. Tree animations stay.
+- Watch foot: those devices already record this kind of data; connecting them is coming with time. Launch verification is the phone.
+- `p.hab-note` is reserved so Habits CLS stays under 0.05. Hero CTAs and the Cooking/Reading ladder marks are typographic inscriptions. The LEVEL UP toast is a hand-lettered flare, still animated.
+- Index LCP: AVIF first frame plus a tiny painted LQIP that resolves to the full vista. Art is not shrunk or removed.
+- The three Charles-pending legal lines and Lexora legal wording are unchanged.
+
+
 ## r17 — epic motion restored, living painted hero
 
 Marker: `r17-epic-restored`.

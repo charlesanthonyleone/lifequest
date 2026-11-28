@@ -450,9 +450,9 @@ const select = (n, redraw = true) => {
     <div class="nc__master"><div class="nc__label">${n.depth ? "Share of a root's Mastery" : "Progress to Master"}</div><div class="bar" style="--c:${root.c}"><span class="bar__fill" style="width:${prog.toFixed(1)}%"></span></div>
       <p>${n.depth ? `These hours also count toward ${esc(root.n)}${(n.feeds && n.feeds.length) ? `, and they also feed ${n.feeds.map(esc).join(", ")}` : ""}. Only the root prestiges.` : `${rank(n.tot)} · ${fmt(Math.max(0, MASTER - n.tot))} h to Master`}</p></div>
     ${n.col ? `<div class="nc__col"><div class="nc__label">Collection</div><ul class="nc__list">${n.col.map(([t, d]) => `<li class="${d ? "" : "todo"}">${ico(d ? "u-check" : "u-lock")}${esc(t)}</li>`).join("")}</ul></div>` : ""}
-    <div class="nc__verif"><div class="nc__label">Verified by</div><div class="nc__src">${root.src.map(s => `<span>${esc(s)}</span>`).join("")}</div></div>
-    <div class="nc__ai">${ico("u-spark")}<span>${n.next ? `<b>AI suggestion:</b> your recent sessions look like ${esc(n.next)}. Add it as a new branch?` : `<b>AI watch:</b> a few sessions in a new direction and a sub-specialty of ${esc(n.n)} will be proposed here.`}</span></div>
-    <button type="button" class="nc__more" aria-expanded="${card.classList.contains("is-more")}">${card.classList.contains("is-more") ? "Hide details" : "Collections &amp; AI suggestion"}</button>
+    <div class="nc__verif"><p class="nc__scribe">Scribed for launch: ${root.src.filter(s => !/glasses camera/i.test(s)).map(esc).join(", ")}. The glasses camera comes with time.</p></div>
+    <aside class="nc__note">${n.next ? `<p>Counsel: your recent sessions look like ${esc(n.next)}. Add it as a new branch?</p>` : `<p>Counsel: a few sessions in a new direction and a sub-specialty of ${esc(n.n)} will be proposed here.</p>`}</aside>
+    <button type="button" class="nc__more" aria-expanded="${card.classList.contains("is-more")}">${card.classList.contains("is-more") ? "Hide details" : "Collections &amp; counsel"}</button>
     ${n.depth ? `<div class="nc__hide"><button type="button" data-hide="${n.uid}">Hide this subtree</button></div>` : ""}`;
   if (redraw) drawTree();
 };
