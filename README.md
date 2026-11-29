@@ -1,3 +1,9 @@
+## r24 — tablet inset
+
+Marker: `r24-tablet-inset`.
+
+The quest form sits inside the carved opening. Rule underlines are chiselled and stop short of the gold groove. The custom-rule field and its placeholder stay in the opening and wrap on a narrow phone.
+
 ## r23 — quest tablet
 
 Marker: `r23-quest-tablet`.

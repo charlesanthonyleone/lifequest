@@ -4985,3 +4985,114 @@ ul.hero__facts{ gap: 0; flex-wrap: nowrap; }
   .qbox__gleam{ opacity: .45; transform: translateX(40%); }
   .qbox__relief{ stroke: #e0c07a; opacity: 1; }
 }
+/* === r24-tablet-inset ===
+   Inset the quest form inside the carved opening. Rule underlines
+   become chiselled lines that stop short of the groove. The custom
+   rule field stays in the opening and its placeholder can wrap. */
+
+.qbox__opening{
+  position: relative;
+  z-index: 1;
+  margin-inline: max(12px, calc(16% - 48px));
+  padding-top: 64px;
+}
+@media (max-width: 640px){
+  .qbox__opening{
+    margin-inline: max(10px, calc(17% - 40px));
+    padding-top: 72px;
+  }
+}
+
+/* drop the full-width hairlines that ran through the groove */
+#qbox .qbox__chips,
+.page-home .qbox__chips,
+.page-quests .qbox__chips,
+.qbox .qbox__chips{
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  position: relative;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+#qbox .qbox__chips::before,
+#qbox .qbox__chips::after,
+.page-home .qbox__chips::before,
+.page-home .qbox__chips::after,
+.page-quests .qbox__chips::before,
+.page-quests .qbox__chips::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  background: rgba(12,8,6,.92);
+  box-shadow: 0 1px 0 rgba(255,236,200,.22);
+}
+#qbox .qbox__chips::before,
+.page-home .qbox__chips::before,
+.page-quests .qbox__chips::before{ top: 0; }
+#qbox .qbox__chips::after,
+.page-home .qbox__chips::after,
+.page-quests .qbox__chips::after{ bottom: 0; }
+
+/* per-rule marks, incised, only as wide as the word */
+#qbox .qchip,
+#qbox .qrule,
+.page-home .qbox .qchip,
+.page-home .qbox .qrule,
+.page-quests .qbox .qchip,
+.page-quests .qbox .qrule{
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow:
+    0 1px 0 0 rgba(12,8,6,.9),
+    0 2px 0 0 rgba(255,236,200,.22) !important;
+}
+#qbox .qchip[aria-pressed="true"],
+#qbox .qrule[aria-pressed="true"],
+.page-home .qbox .qchip[aria-pressed="true"],
+.page-quests .qbox .qchip[aria-pressed="true"]{
+  box-shadow:
+    0 1px 0 0 rgba(16,10,4,.9),
+    0 2px 0 0 #f8dfa8 !important;
+}
+
+#qbox .qbox__custom input,
+#qbox .qbox__custom textarea,
+.page-home .qbox__custom input,
+.page-home .qbox__custom textarea,
+.page-quests .qbox__custom input,
+.page-quests .qbox__custom textarea{
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  resize: none;
+  min-height: 64px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font: 15px/1.4 var(--sans) !important;
+  color: var(--text) !important;
+  background: rgba(0,0,0,.35) !important;
+  border: 1px solid rgba(255,226,190,.28) !important;
+  line-height: 1.4 !important;
+}
+
+.qbox,
+#qbox.qbox,
+.page-home .qbox,
+.page-quests .qbox{
+  min-height: 920px !important;
+}
+@media (max-width: 640px){
+  .qbox,
+  #qbox.qbox,
+  .page-home .qbox,
+  .page-quests .qbox{
+    min-height: 1240px !important;
+  }
+  /* r23 rules pad is superseded by opening pad */
+  .qbox__rules, #qbox .qbox__rules{ padding-top: 0; }
+}

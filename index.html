@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="lifequest-build" content="r23-quest-tablet">
+<meta name="lifequest-build" content="r24-tablet-inset">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LifeQuest — LIFE + QUEST. Lifing and questing.</title>
 <meta name="description" content="LIFE + QUEST. Lifing and questing. A skill system for real life. When LifeQuest launches, it starts with the phone in your pocket. Nothing is collected yet.">
@@ -281,6 +281,7 @@
     <p class="qbox__kicker">Quest box demo</p>
     <h2 id="qbox-heading">Set the rules. Get a quest.</h2>
   </div>
+  <div class="qbox__opening">
   <div class="qbox__rules" role="group" aria-label="Quest rules">
     <p class="qbox__label">Rules</p>
     <div class="qbox__chips" id="qboxChips">
@@ -291,7 +292,7 @@
       <button type="button" class="qchip qrule" aria-pressed="false" data-rule="cooking">only cooking</button>
     </div>
     <label class="qbox__custom"><span>Your own rule (optional)</span>
-      <input type="text" id="qboxText" placeholder="e.g. under 30 minutes, no special equipment" autocomplete="off">
+      <textarea id="qboxText" rows="2" placeholder="e.g. under 30 minutes, no special equipment" autocomplete="off"></textarea>
     </label>
   </div>
   <div class="qbox__actions">
@@ -302,6 +303,7 @@
     <p class="qbox__empty">Pick any rules you want — or none — then generate. This is a curated local pool, not a live AI, and nothing is sent.</p>
   </div>
   <p class="qbox__legal">Personalized AI quests use Quest Energy credits. Re-rolls are free. Self-made quests are free and verified by your devices. This demo uses a local list only — no API, nothing is stored or sent.</p>
+  </div>
 </div>
   </div>
 </section>
