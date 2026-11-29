@@ -1,3 +1,11 @@
+## r21 — original epic, reintegrated
+
+Marker: `r21-original-epic`.
+
+- The r8–r11 cosmic world is the site's visual identity again: violet portal hero, rotating rune wheel (boot reveal, then turning with life), dense starfield and shooting glows, giant LIFE + QUEST title, castle silhouettes, nebula, gold rune ring. Motion is richer than r11 — more stars, more sparks, deeper parallax, a living spiral of embers in the portal — and nothing is quieted.
+- It is reintegrated across all seven pages, not pasted on. Inner heroes are windows into the same night, each with its own scene. The character sheet stays first under the hero, the quest box below that; phone-first launch, COPPA, dogs/cats, Lexora and data lines, and Charles's three decided lines keep their meaning. Fast readable scroll stays. The painted Raven Stair is no longer the hero.
+- Plinths, the waitlist portal, the loot altar, the scrying board, and the staircase of prestige emblems live in this world again. Stat strip and CTAs are epic game-UI. Prefers-reduced-motion still settles the loops.
+
 ## r20 — carved Raven Stair
 
 Marker: `r20-carved`.

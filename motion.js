@@ -38,11 +38,11 @@ let SW = 0, SH = 0, stars = [], links = [], shoots = [], clouds = [], nextShoot 
 const sizeSky = () => {
   SW = innerWidth; SH = innerHeight;
   const SD = small ? DPR : 1; sky.width = SW * SD; sky.height = SH * SD; sctx.setTransform(SD, 0, 0, SD, 0, 0);
-  const n = Math.round((small ? 55 : 150) * Math.min(1.3, SW * SH / (1440 * 900)) + (small ? 10 : 0));
+  const n = Math.round((small ? 120 : 320) * Math.min(1.3, SW * SH / (1440 * 900)) + (small ? 24 : 48));
   stars = Array.from({ length: n }, () => ({ x: Math.random() * SW, y: Math.random() * SH * 1.6, r: rnd(.5, small ? 1.6 : 1.9), p: rnd(0, 6.28), s: rnd(.6, 1.8), d: rnd(.02, .12), c: Math.random() < .2 ? "200,220,255" : "255,236,200" }));
   links = [];
   stars.forEach((a, i) => { let k = 0; for (let j = i + 1; j < stars.length && k < 2; j++) { const b = stars[j], dx = a.x - b.x, dy = a.y - b.y; if (dx * dx + dy * dy < (small ? 4200 : 7000) && a.d === a.d) { links.push([a, b]); k++; } } });
-  clouds = Array.from({ length: small ? 3 : 5 }, (_, i) => ({ x: rnd(-300, SW), y: rnd(SH * .05, SH * .8), w: rnd(260, 560), v: rnd(4, 11), a: rnd(.025, .06), h: i % 2 ? "150,120,220" : "240,170,120" }));
+  clouds = Array.from({ length: small ? 5 : 8 }, (_, i) => ({ x: rnd(-300, SW), y: rnd(SH * .05, SH * .8), w: rnd(260, 560), v: rnd(4, 11), a: rnd(.03, .08), h: i % 2 ? "150,120,220" : "240,170,120" }));
 };
 sizeSky(); addEventListener("resize", sizeSky);
 const sprites = {};
@@ -78,7 +78,7 @@ const drawSky = (t, dt) => {
     if (s.r > 1.25 && tw > .9) { sctx.fillStyle = `rgba(${s.c},.18)`; sctx.fillRect(s.x - 5, y - .4, 10, .8); sctx.fillRect(s.x - .4, y - 5, .8, 10); }
   }
   if (t > nextShoot) {
-    nextShoot = t + rnd(2600, small ? 7000 : 5200);
+    nextShoot = t + rnd(1200, small ? 3800 : 2400);
     const fromLeft = Math.random() < .5, sp = rnd(.7, 1.1);
     shoots.push({ x: fromLeft ? rnd(-50, SW * .5) : rnd(SW * .5, SW + 50), y: rnd(-20, SH * .45), vx: (fromLeft ? 1 : -1) * sp, vy: sp * .42, life: 0, max: rnd(900, 1400) });
   }
@@ -266,7 +266,7 @@ await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield()
     let pulses = [];
     const kids = i => E.filter(e => e[0] === i).map(e => e[1]);
     const spawn = () => kids(0).length && pulses.push({ a: 0, b: 1, t: 0 });
-    const sparks = [{ r: 374, a: 0, v: .35, c: "255,220,150" }, { r: 374, a: Math.PI, v: .35, c: "255,220,150" }, { r: 300, a: 1, v: -.5, c: "200,170,255" }, { r: 240, a: 2, v: .7, c: "120,240,220" }, { r: 240, a: 5, v: .7, c: "120,240,220" }, { r: 324, a: 4, v: -.28, c: "255,200,120" }];
+    const sparks = [{ r: 374, a: 0, v: .42, c: "255,220,150" }, { r: 374, a: Math.PI, v: .42, c: "255,220,150" }, { r: 374, a: 1.6, v: .42, c: "255,200,140" }, { r: 300, a: 1, v: -.62, c: "200,170,255" }, { r: 300, a: 4.1, v: -.62, c: "200,170,255" }, { r: 240, a: 2, v: .85, c: "120,240,220" }, { r: 240, a: 5, v: .85, c: "120,240,220" }, { r: 324, a: 4, v: -.36, c: "255,200,120" }, { r: 180, a: .6, v: 1.05, c: "255,230,180" }, { r: 180, a: 3.7, v: 1.05, c: "190,165,255" }];
     let nextP = 0, lastS = 0;
     const draw = (t, dt) => {
       if (!hVis) return;
@@ -316,20 +316,20 @@ await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield()
   const layout = () => {
     const r = hero.getBoundingClientRect(); HW = r.width; HH = r.height;
     hc.width = HW * DPR; hc.height = HH * DPR; c2.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const n = small ? 14 : 30;
+    const n = small ? 22 : 48;
     const artToHeroH = (ax, ay) => {
-      const ar = 16 / 9, pos = small ? .68 : 1;
-      let dw, dh;
-      if (HW / HH > ar) { dw = HW; dh = HW / ar; } else { dh = HH; dw = HH * ar; }
-      return [(HW - dw) * pos + ax / 1600 * dw, (HH - dh) * .5 + ay / 900 * dh];
+      // r21: climb a living spiral in the cosmic portal (same motion, reintegrated)
+      const cx = HW * 0.5, cy = HH * 0.45;
+      const u = Math.max(0, Math.min(1, ax / 1600));
+      const turns = 1.35;
+      const r0 = Math.min(HW, HH) * 0.44, r1 = Math.min(HW, HH) * 0.07;
+      const ang = u * Math.PI * 2 * turns - Math.PI / 2;
+      const rad = r0 + (r1 - r0) * u;
+      return [cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad * 0.86];
     };
     hs = Array.from({ length: n }, (_, i) => {
       const u = .08 + (i / (n - 1)) * .82 + rnd(-.04, .04);
-      const x0 = 500, y0 = 880, x1 = 780, y1 = 620, x2 = 1040, y2 = 380, x3 = 1210, y3 = 210;
-      const it = 1 - u, s2 = u * u, r2 = it * it;
-      const ax = r2 * it * x0 + 3 * r2 * u * x1 + 3 * it * s2 * x2 + s2 * u * x3 + rnd(-14, 14);
-      const ay = r2 * it * y0 + 3 * r2 * u * y1 + 3 * it * s2 * y2 + s2 * u * y3 + rnd(-16, 10);
-      const [x, y] = artToHeroH(ax, ay);
+      const [x, y] = artToHeroH(u * 1600, 0);
       return { x, y, r: rnd(1.1, 2.2), p: rnd(0, 6.28), s: rnd(.5, 1.4), d: .15 + i / n * 1.3, hue: Math.random() < .28 ? "255,210,140" : "255,232,190" };
     });
   };
@@ -363,7 +363,7 @@ await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield()
   if (reduce) drawStars(T0 + 1e5); else jobs.add(drawStars);
 
 await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
-  // r17) living trail: embers climb the painted path (hand-crafted scene, not a UI widget)
+  // r21) living trail: embers climb a spiral through the cosmic portal (motion kept, reintegrated)
   const tw = $(".hero__world", hero);
   if (tw) {
     const tc = document.createElement("canvas");
@@ -372,28 +372,21 @@ await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield()
     tw.appendChild(tc);
     const tx = tc.getContext("2d");
     let TW = 0, TH = 0, embers = [];
-    const artToHeroT = (ax, ay) => {
-      // map 1600x900 painting space through the same cover + position as the vista
-      const ar = 16 / 9, pos = small ? .68 : 1;
-      let dw, dh;
-      if (TW / TH > ar) { dw = TW; dh = TW / ar; } else { dh = TH; dw = TH * ar; }
-      const ox = (TW - dw) * pos, oy = (TH - dh) * .5;
-      return [ox + ax / 1600 * dw, oy + ay / 900 * dh];
-    };
     const trailAt = (u) => {
-      // climbs the painted stair and ends at the pine, where the tree of light is rooted
-      const x0 = 500, y0 = 880, x1 = 780, y1 = 620, x2 = 1040, y2 = 380, x3 = 1210, y3 = 210;
-      const s = u * u, r = (1 - u) * (1 - u);
-      const ax = r * (1-u) * x0 + 3 * r * u * x1 + 3 * (1-u) * s * x2 + s * u * x3;
-      const ay = r * (1-u) * y0 + 3 * r * u * y1 + 3 * (1-u) * s * y2 + s * u * y3;
-      return artToHeroT(ax, ay);
+      // r21: the same climbing motion, spiraling through the cosmic portal
+      const cx = TW * 0.5, cy = TH * 0.45;
+      const turns = 1.35;
+      const r0 = Math.min(TW, TH) * 0.44, r1 = Math.min(TW, TH) * 0.07;
+      const ang = u * Math.PI * 2 * turns - Math.PI / 2;
+      const rad = r0 + (r1 - r0) * u;
+      return [cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad * 0.86];
     };
     const layoutT = () => {
       const r = hero.getBoundingClientRect();
       TW = r.width; TH = r.height;
       tc.width = TW * DPR; tc.height = TH * DPR;
       tx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      const n = small ? 28 : 48;
+      const n = small ? 36 : 64;
       embers = Array.from({ length: n }, (_, i) => ({
         u: (i / n) * .85, s: rnd(.35, 1), p: rnd(0, 6.28), w: rnd(.8, 2.2)
       }));

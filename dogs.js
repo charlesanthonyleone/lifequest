@@ -90,7 +90,7 @@
     });
   };
 
-  const paint = () => { stage.innerHTML = nodeBtn(TREE, 0); paintCard(); paintMeter(); };
+  const paint = (tree = true) => { if (tree) stage.innerHTML = nodeBtn(TREE, 0); paintCard(); paintMeter(); };
   stage.addEventListener("click", (e) => {
     const b = e.target.closest("[data-id]"); if (!b) return;
     const n = byId[b.dataset.id]; if (!n) return;
@@ -102,5 +102,6 @@
     selected = n;
     paint();
   });
-  paint();
+  // First paint is already in the HTML so hydration cannot shift the tree.
+  if (stage.querySelector(".dnode")) paint(false); else paint();
 })();
