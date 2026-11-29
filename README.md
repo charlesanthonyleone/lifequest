@@ -1,3 +1,9 @@
+## r23 — quest tablet
+
+Marker: `r23-quest-tablet`.
+
+The quest box is a carved stone tablet on a plinth: an uneven edge, a gold relief groove, a grazing gleam. It is no longer a chamfered panel. Function, copy, the credit disclaimer and all other motion stay.
+
 ## r22 — portal woven
 
 Marker: `r22-portal-woven`.

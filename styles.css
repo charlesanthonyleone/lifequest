@@ -4892,3 +4892,96 @@ ul.hero__facts{ gap: 0; flex-wrap: nowrap; }
 @media (max-width: 640px){
   .page-home .hero__sigil, .hero__sigil{ top: 38svh !important; }
 }
+/* === r23-quest-tablet ===
+   The quest box becomes a carved stone tablet on a plinth:
+   uneven edge, relief border, no rectangular frame.
+   Function, copy and existing motion stay. Gleam is added. */
+
+.qbox,
+#qbox.qbox,
+.page-home .qbox,
+.page-quests .qbox,
+.section--qbox .qbox{
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  overflow: visible !important;
+  padding: 44px 48px 92px !important;
+  min-height: 840px !important;
+  isolation: isolate;
+}
+.qbox::before,
+#qbox.qbox::before,
+.page-home .qbox::before,
+.page-quests .qbox::before,
+.qbox::after,
+#qbox.qbox::after,
+.page-home .qbox::after,
+.page-quests .qbox::after{
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+.qbox__stone{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+  filter: drop-shadow(0 22px 28px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(232,184,108,.35));
+}
+.qbox__head,
+.qbox__rules,
+.qbox__actions,
+.qbox__stage,
+.qbox__legal,
+.qbox__kicker,
+.qbox > *:not(.qbox__stone){
+  position: relative;
+  z-index: 1;
+}
+
+.qbox__gleam{
+  animation: qboxGleam 9s ease-in-out infinite;
+  transform-box: fill-box;
+}
+@keyframes qboxGleam{
+  0%{ transform: translateX(-20%); opacity: .35; }
+  45%{ transform: translateX(160%); opacity: 1; }
+  100%{ transform: translateX(160%); opacity: 0; }
+}
+.qbox__relief{
+  animation: qboxRelief 5.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 3px rgba(232,184,108,.55));
+}
+@keyframes qboxRelief{
+  0%,100%{ stroke: #c4a05a; opacity: .78; }
+  50%{ stroke: #f3d89a; opacity: 1; }
+}
+
+.qbox__head h2, #qbox .qbox__head h2{ margin-bottom: 40px !important; }
+@media (max-width: 640px){
+  .qbox__head h2, #qbox .qbox__head h2{ margin-bottom: 48px !important; }
+  .qbox,
+  #qbox.qbox,
+  .page-home .qbox,
+  .page-quests .qbox{
+    padding: 36px 40px 88px !important;
+    min-height: 1060px !important;
+  }
+  .qbox__rules, #qbox .qbox__rules{ padding-top: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .qbox__gleam, .qbox__relief{ animation: none !important; }
+  .qbox__gleam{ opacity: .45; transform: translateX(40%); }
+  .qbox__relief{ stroke: #e0c07a; opacity: 1; }
+}
