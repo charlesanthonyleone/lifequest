@@ -1,3 +1,12 @@
+## r22 — portal woven
+
+Marker: `r22-portal-woven`.
+
+- The launch sentence has an authored umbra through the wheel, so the gems no longer wash it out on a phone. The wheel itself is not dimmed.
+- The 10,000 / ∞ / 0 facts hang as incised castle-wall banners, with no panel.
+- Every inner hero inherits the portal world: a closer wheel sector, a starfield, a castle line, and a page-specific animated relic.
+- The quest box, challenge ladder and dogs meter are carved game-UI objects, not hairline boxes. Copy, legal lines and motion are unchanged.
+
 ## r21 — original epic, reintegrated
 
 Marker: `r21-original-epic`.

@@ -651,6 +651,62 @@ whenEl("#badges .badge", () => {
 
 });
 await new Promise(r => (window.scheduler && scheduler.yield) ? scheduler.yield().then(r) : setTimeout(r, 0));
+/* r22: local starfields woven into inner portal heroes (added; home sky untouched) */
+if (!reduce) {
+  $$(".phw-stars").forEach(cv => {
+    const host = cv.closest(".page-hero") || cv.parentElement;
+    const ctx = cv.getContext("2d");
+    if (!ctx || !host) return;
+    let W = 0, H = 0, stars = [], shoots = [], next = 0;
+    const layout = () => {
+      const r = host.getBoundingClientRect();
+      W = Math.max(2, r.width); H = Math.max(2, r.height);
+      const sd = Math.min(DPR, 1.5);
+      cv.width = W * sd; cv.height = H * sd;
+      ctx.setTransform(sd, 0, 0, sd, 0, 0);
+      const n = small ? 56 : 120;
+      stars = Array.from({ length: n }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: rnd(.45, 1.7), p: rnd(0, 6.28), s: rnd(.5, 1.8),
+        c: Math.random() < .22 ? "200,220,255" : "255,236,200"
+      }));
+    };
+    layout(); addEventListener("resize", layout);
+    cv.classList.add("is-on");
+    let vis = true;
+    new IntersectionObserver(e => vis = e[0].isIntersecting).observe(host);
+    jobs.add((t, dt) => {
+      if (!vis) return;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+      for (const s of stars) {
+        const tw = .4 + .6 * Math.sin(t / 1000 * s.s + s.p);
+        ctx.fillStyle = `rgba(${s.c},${.25 + .65 * tw})`;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r * (.7 + .4 * tw), 0, 6.283); ctx.fill();
+        if (s.r > 1.2 && tw > .88) {
+          ctx.fillStyle = `rgba(${s.c},.2)`;
+          ctx.fillRect(s.x - 4, s.y - .4, 8, .8);
+          ctx.fillRect(s.x - .4, s.y - 4, .8, 8);
+        }
+      }
+      if (t > next) {
+        next = t + rnd(1600, 4200);
+        const fromLeft = Math.random() < .5, sp = rnd(.6, 1);
+        shoots.push({ x: fromLeft ? rnd(-20, W * .4) : rnd(W * .6, W + 20), y: rnd(0, H * .45), vx: (fromLeft ? 1 : -1) * sp, vy: sp * .4, life: 0, max: rnd(700, 1200) });
+      }
+      shoots = shoots.filter(s => s.life < s.max);
+      for (const s of shoots) {
+        s.life += dt; s.x += s.vx * dt; s.y += s.vy * dt;
+        const k = Math.sin(Math.PI * s.life / s.max), len = 90;
+        const g = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * len, s.y - s.vy * len);
+        g.addColorStop(0, `rgba(255,246,220,${.9 * k})`); g.addColorStop(1, "rgba(255,200,140,0)");
+        ctx.strokeStyle = g; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * len, s.y - s.vy * len); ctx.stroke();
+      }
+      ctx.globalCompositeOperation = "source-over";
+    });
+  });
+}
+
 /* pause every CSS loop in sections that are off screen */
 document.documentElement.classList.add("lq-m");
 // finer gates on top of the per-section ones app.js sets up

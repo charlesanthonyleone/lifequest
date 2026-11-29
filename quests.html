@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="lifequest-build" content="r21-original-epic">
+<meta name="lifequest-build" content="r22-portal-woven">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quests — LifeQuest personal, self-made, and weekly quests</title>
 <meta name="description" content="The AI learns what you enjoy and want to improve, then gives personal quests. Self-made quests are free. AI quests use credits; re-rolls are free. Anti-burnout by design. Includes a live local quest box demo.">
@@ -282,6 +282,16 @@ html,body{background:#07060d}
 
 .page-hero h1 em,.page-hero--art h1 em{display:inline-block;line-height:1.08;padding-right:.14em}
 @media (max-width:640px){.page-hero--art h1,.page-hero h1{min-height:124px!important;line-height:1.08!important}}
+
+/* r22 first-paint: portal world in the inner hero, typography locks unchanged */
+.page-hero,.page-hero--art,.page-hero--cosmic{background:transparent!important}
+.page-hero__art,.page-hero--art .page-hero__art{background:transparent!important}
+.page-hero__art::before{content:none!important;background:none!important}
+.phw-sky,.phw-stars,.phw-wheel,.phw-castles,.phw-relic{position:absolute;pointer-events:none}
+.phw-sky,.phw-stars{inset:0}
+.phw-castles{left:-4%;right:-4%;bottom:0;height:min(36vh,340px)}
+.phw-castles svg{display:block;width:100%;height:100%}
+.page-hero__copy{z-index:3}
 </style>
 <link rel="stylesheet" href="styles.css" media="print" onload="this.onload=null;this.media='all'">
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
@@ -334,7 +344,13 @@ html,body{background:#07060d}
 </header>
 <main id="main">
 <section class="page-hero page-hero--art page-hero--slim page-hero--cosmic" aria-labelledby="page-title">
-  <div class="page-hero__art" aria-hidden="true"></div>
+  <div class="page-hero__art" aria-hidden="true">
+  <div class="phw-sky"></div>
+    <canvas class="phw-stars" aria-hidden="true"></canvas>
+    <div class="phw-wheel"><i></i><i></i><i></i><i></i><span class="phw-gems"><b></b><b></b><b></b><b></b><b></b><b></b></span></div>
+    <div class="phw-relic phw-relic--portal"><i></i><i></i><i></i></div>
+    <div class="phw-castles"><svg class="phw-castle-svg" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><g class="phw-castle-far" opacity=".95"><svg class="hw-layer hw-far" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path d="M0 500 L0 278.9 L72.7 221.6 L145.5 235.3 L218.2 274 L290.9 266.2 L363.6 139.5 L436.4 235.8 L509.1 172 L581.8 263.6 L654.5 207.6 L727.3 232.1 L800 173.1 L872.7 256.1 L945.5 155.6 L1018.2 258.2 L1090.9 190.5 L1163.6 277.4 L1236.4 224.3 L1309.1 219.2 L1381.8 236.5 L1454.5 225.5 L1527.3 178.9 L1600 254.9 L1600 500Z" fill="#2b1f4a" fill-opacity=".85"/><path d="M0 500 L0 325 L53.3 274.8 L106.7 323.6 L160 325.1 L213.3 309.4 L266.7 250 L320 321.7 L373.3 287.1 L426.7 340.7 L480 314.5 L533.3 307.2 L586.7 258.6 L640 312.9 L693.3 335.3 L746.7 332.2 L800 258.8 L853.3 343.7 L906.7 289.5 L960 346.9 L1013.3 283.5 L1066.7 304.5 L1120 293.1 L1173.3 332 L1226.7 306.6 L1280 350.3 L1333.3 297.8 L1386.7 311.4 L1440 303 L1493.3 307.8 L1546.7 242.4 L1600 321.6 L1600 500Z" fill="#231839"/></g><g class="phw-castle-mid"><svg class="hw-layer hw-mid" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path d="M0 500 L0 406.2 L61.5 362.9 L123.1 405.2 L184.6 397.3 L246.2 405.4 L307.7 398.1 L369.2 419.2 L430.8 366.6 L492.3 399.4 L553.8 377.6 L615.4 404.8 L676.9 374.4 L738.5 407.6 L800 403.6 L861.5 411 L923.1 384.1 L984.6 406.6 L1046.2 381.1 L1107.7 399.5 L1169.2 370.6 L1230.8 404.3 L1292.3 385.5 L1353.8 395.8 L1415.4 365.2 L1476.9 398.1 L1538.5 400.8 L1600 393.3 L1600 500Z" fill="#150f25"/><path d="M237.0 430V220L250 178.4L263.0 220V430Z" fill="#150f25"/><rect x="248" y="238" width="4" height="9" fill="#ffb45a" opacity=".55" class="win"/><path d="M291.0 430V280L300 251.2L309.0 280V430Z" fill="#150f25"/><rect x="298" y="298" width="4" height="9" fill="#ffb45a" opacity=".55" class="win"/><path d="M1225.0 430V190L1240 142.0L1255.0 190V430Z" fill="#150f25"/><rect x="1238" y="208" width="4" height="9" fill="#ffb45a" opacity=".55" class="win"/><path d="M1290.0 430V260L1300 228.0L1310.0 260V430Z" fill="#150f25"/><rect x="1298" y="278" width="4" height="9" fill="#ffb45a" opacity=".55" class="win"/><path d="M1177.0 430V300L1185 274.4L1193.0 300V430Z" fill="#150f25"/><rect x="1183" y="318" width="4" height="9" fill="#ffb45a" opacity=".55" class="win"/><path d="M753.0 430V310L760 287.6L767.0 310V430Z" fill="#150f25"/><rect x="758" y="328" width="4" height="9" fill="#ffb45a" opacity=".55" class="win"/><path d="M834.0 430V334L840 314.8L846.0 334V430Z" fill="#150f25"/><rect x="838" y="352" width="4" height="9" fill="#ffb45a" opacity=".55" class="win"/><path d="M520 440V330A60 60 0 0 1 640 330V440H616V340A36 36 0 0 0 544 340V440Z" fill="#150f25"/><path d="M1000 440V330A60 60 0 0 1 1120 330V440H1096V340A36 36 0 0 0 1024 340V440Z" fill="#150f25"/></g></svg></div>
+  </div>
   <div class="wrap page-hero__copy">
     <p class="hero__kicker"><span class="rune-l" aria-hidden="true"></span>Quests<span class="rune-r" aria-hidden="true"></span></p>
     <h1 id="page-title">Personal quests, <em>to enjoy more or to improve.</em></h1>
